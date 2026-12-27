@@ -1,0 +1,22 @@
+graph TD
+    subgraph Layer 1: Visual Perception
+        Webcam[Webcam Video Stream] --> MP[MediaPipe 21 3D Landmarks]
+        MP --> Norm[Wrist & Scale Normalization]
+        Norm --> ML[Static RF & Temporal Bi-LSTM]
+        ML --> Pred[Candidate Gesture Prediction]
+    end
+
+    subgraph Layer 2: Multimodal Intelligence
+        Pred --> Stabilizer[Hysteresis Frame Stabilizer]
+        Webcam -.->|Sampled Stabilized Frame| G4_Vision[Gemma 4 E4B Multimodal Visual Reasoner]
+        Stabilizer --> G4_Vision
+        G4_Vision --> Consistency{Consistent?}
+        Consistency -->|Yes| Approved[Validated Sign Token]
+        Consistency -->|No / Discrepancy| Review[Flag for Human Review / Disagreement Banner]
+    end
+
+    subgraph Layer 3: Language Intelligence
+        Approved --> G4_Lang[Gemma 4 Translation Engine]
+        G4_Lang --> Sentence[Natural English Sentence + Alternatives]
+        Sentence --> TTS[Zero-Cloud macOS Speech Engine]
+    end
