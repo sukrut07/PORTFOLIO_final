@@ -1,0 +1,5 @@
+.target-cursor{position:fixed;inset:0;z-index:2147483647;pointer-events:none}
+.target-cursor span{position:absolute;top:0;left:0;will-change:transform}
+.target-cursor__corner{box-sizing:border-box;border-style:solid;border-color:var(--target-cursor-color,#fff);transform-origin:0 0}
+.target-cursor__dot{border-radius:50%;background:var(--target-cursor-color,#fff)}
+.target-cursor__label{color:var(--target-cursor-color,#fff);font-size:12px;font-weight:500;line-height:1;white-space:nowrap;opacity:0}
