@@ -1,0 +1,14 @@
+
+Sukrut_Certificates.zip
+Credential_Sources.md
+
+components/projects/node_modules/
+assets/sukrut-garden-hd.mp4
+assets/optimized/sukrut-garden-hd.mp4
+assets/optimized/sukrut-garden-hd.webp
+performance-results/
+
+.freebuff/
+.hearts.sqlite3*
+**/__pycache__/
+.env*
