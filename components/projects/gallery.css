@@ -1,0 +1,93 @@
+body:is([data-page="projects"],[data-page="experience"]),body:is([data-page="projects"],[data-page="experience"]) :is(.banner,.portrait-stage,.navbar) {background:#000}
+#project-gallery {
+  position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(180px,1fr) auto auto;background:#000;color:white;
+  font:400 16px/1.45 Manrope,sans-serif;overflow:auto;
+}
+.catalog-bar,.browse {position:relative;display:flex;justify-content:center}
+.catalog-bar {padding:10px 0 clamp(14px,3.5vh,40px)}
+.catalog-bar .gooey-nav {--gn-muted:white!important;--gn-x:12px;--gn-y:7px;--gn-gap:2px;font-size:12px;background:#000;border-radius:30px}
+.catalog-bar .gooey-nav__link {font-weight:400}
+.showcase {overflow:hidden;position:relative}
+.project-transport {display:flex;align-items:center;gap:6px;font-size:12px;font-variant-numeric:tabular-nums;background:#000;border-radius:30px}
+.browse button,.study button {font:inherit;color:white;background:#000;border:none;cursor:pointer;padding:0}
+.project-transport button:hover,.study button:hover,.study a:hover {color:#ceff00}
+.project-transport button,.study button {border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:18px}
+.study {
+  margin:auto;padding:0;background:#000;color:white;width:min(1120px,94vw);
+  max-height:92dvh;max-width:none;overscroll-behavior:contain;
+  border:1px solid #ffffff40;border-radius:26px;scrollbar-width:thin;
+  font:400 16px/1.55 Manrope,sans-serif;
+}
+.study::backdrop {background:rgb(0 0 0 / 86%)}
+.study article {padding:0 12px 12px;position:relative}
+.study-toolbar {position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 4px 10px 10px;background:#000;color:#bbb;font-size:13px}
+.study .dismiss {border:1px solid #ffffff45;font-size:0}
+.study .dismiss:hover {border-color:currentColor}
+.study-grid {display:grid;grid-template-columns:1.1fr 1fr 1.25fr;gap:12px;clear:none}
+.study-grid section {min-width:0;border:1px solid #ffffff38;border-radius:16px;padding:26px}
+.study .study-intro {grid-column:span 2;padding:28px;background:linear-gradient(120deg,#16180f,#080908 75%)}
+.study h2,.study h3,.study p {font:inherit;letter-spacing:normal;text-transform:none;color:white;margin:0}
+.study h2 {font-size:clamp(36px,4.3vw,62px);line-height:1.05;letter-spacing:-.065em;overflow-wrap:anywhere}
+.study p {margin-top:18px;max-width:54ch;text-wrap:pretty}
+.study .award {font-size:14px;color:#ceff00}
+.study-links {display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.study-links a {display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff65;color:white;
+  padding:9px 18px;font-size:14px;text-decoration:none;border-radius:32px}
+.study-links .demo {background:#ceff00;color:black;border-color:#ceff00}
+.study-links a:hover {background:white;color:black}
+.study .origin {display:inline-block;margin-top:16px;color:white;font-size:13px;text-underline-offset:4px;overflow-wrap:anywhere}
+.study h3 {font-size:19px;letter-spacing:-.035em}
+.study ul {padding:0;margin:18px 0 0;list-style:none;font:inherit;font-size:14px}
+.study-stack ul {display:flex;flex-wrap:wrap;gap:7px}
+.study-stack li {border-radius:8px;padding:5px 10px;border:1px solid #ffffff47;overflow-wrap:anywhere}
+
+.study-grid section {background:#090909;border-color:#303030;padding:22px}
+.study-grid .study-preview {padding:0;overflow:hidden;display:grid;place-items:center;background:#050505}
+.study-preview img {width:100%;display:block}
+.study-stack.wide {grid-column:span 2}
+.study-stack ul {gap:6px;font-size:13px}
+.study-stack li {cursor:default;transition:color .16s,box-shadow .16s,border-color .16s}
+.study-stack li:hover {color:#dcff54;border-color:#ceff00;box-shadow:0 0 15px #ceff0045,inset 0 0 10px #ceff0025;text-shadow:0 0 9px #ceff00aa}
+.study-grid .workflows {grid-column:3;grid-row:1/3;display:flex;flex-direction:column;gap:12px;background:radial-gradient(#ffffff12 1px,transparent 1px) 0 0/16px 16px,#090909}
+.workflows h3 {font-size:25px;line-height:1.15;max-width:14ch;margin:10px 0 20px}
+.study .workflows button {width:100%;height:auto;min-height:64px;flex:1;display:flex;gap:12px;align-items:center;text-align:left;background:#101010;border:1px solid #333;border-radius:14px;padding:14px;font-size:15px}
+.workflows button:is(:hover,:focus-visible) {border-color:#ceff00;background:#171c08}
+.workflows small,.chart-window small {font-size:12px;color:#ceff00}
+.workflows span {margin-left:auto;color:#ceff00;font-size:20px}
+.study.chart-window[open] {position:fixed;inset:0;height:86dvh;display:flex;flex-direction:column;overflow:hidden;background:#101010}
+.chart-window header {display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid #333}
+.chart-window button {border:1px solid #444;flex:none}
+.chart-controls {margin-left:auto;display:flex;gap:6px}
+.chart-window .fit {width:auto;border-radius:20px;font-size:14px;padding:0 14px}
+.canvas {position:relative;overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;margin:16px;scrollbar-width:none;overflow-anchor:none}
+.canvas img {display:block;max-width:none;width:var(--chart-size,100%);height:var(--chart-size,100%);object-fit:contain;user-select:none}
+.canvas.zoomed {cursor:grab}
+.canvas.zoomed:active {cursor:grabbing}
+.canvas::-webkit-scrollbar {display:none}
+@media(max-width:650px){
+ .chart-window header {padding:12px;gap:6px;flex-wrap:wrap}
+ .chart-window header>div:first-child {width:100%}
+ .chart-controls {margin:0 auto 0 0}
+}
+@media(max-width:860px){
+  .study-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .study-grid .workflows {grid-column:1/-1;grid-row:auto}
+  
+  .study-grid section,.study-grid .study-intro {padding:18px}
+  .workflows h3 {max-width:none;font-size:20px;margin:0 0 6px}
+  .study .workflows button {min-height:48px;padding:10px}
+}
+@media(max-width:650px){
+  .catalog-bar .gooey-nav {--gn-x:1.95vw;--gn-gap:0px;font-size:clamp(11px,3.2vw,12px)}
+  .study p {font-size:15px}
+  .study-grid {grid-template-columns:minmax(0,1fr)}
+  .study-grid .study-intro,.study-stack.wide {grid-column:1/-1}
+  .canvas {margin:8px}
+}
+body:is([data-page="projects"],[data-page="experience"]) .six-widgets .launcher {background:#000}
+.study .role-org {margin-top:18px;font-size:23px}
+.study .role-date {margin-top:5px;font-size:15px;color:#ceff00}
+.study .responsibilities ol {list-style:decimal-leading-zero;margin:0;padding-left:26px}
+.study .responsibilities li {padding:16px 4px;border-top:1px solid #333;text-wrap:pretty}
+.study .responsibilities li::marker {color:#ceff00;font-size:13px}
