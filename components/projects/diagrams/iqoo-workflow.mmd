@@ -1,0 +1,7 @@
+flowchart TD
+Goal[Parse learning intent] --> Topics[Create topic plan] --> Lesson[Present micro-lesson] --> Attempt[Collect practice response]
+Attempt --> BKT[Update per-topic Bayesian mastery] & Behavior[Extract behavioral signals]
+BKT & Behavior --> Planner[Recalculate learning plan] --> Check{Intervention needed?}
+Check -->|Yes| Nudge[Phrase a targeted nudge] --> Lesson
+Check -->|No| Next[Select next study activity] --> Lesson
+Planner -.-> Trace[(Decision trace)]
