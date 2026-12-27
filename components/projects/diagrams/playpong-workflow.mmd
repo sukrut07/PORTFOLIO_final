@@ -1,0 +1,10 @@
+flowchart LR
+Mode{Controls} -->|Camera| Cal[Calibrate hand position] --> Filter[Smooth racket coordinates]
+Mode -->|Keyboard| Pad[Map movement keys]
+Pad & Filter --> Sim[Advance 60 Hz physics]
+Sim --> Contact{Racket contact?}
+Contact -->|Hit| Bounce[Reflect ball and continue rally] --> Sim
+Contact -->|Miss| Score[Update point total] --> EndGame{Match complete?}
+EndGame -->|No| Sim
+EndGame -->|Yes| Summary[Show match summary]
+Sim -.-> Metrics[Collect match telemetry]
