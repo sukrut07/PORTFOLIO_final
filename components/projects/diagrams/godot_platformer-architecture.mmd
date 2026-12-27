@@ -1,0 +1,4 @@
+flowchart TB
+Level[Godot level scene] --> Body[Player body] & Slime[Slime] & Coin[Coin area] & Zone[Killzone]
+Coin -->|Pickup| Manager[Game manager]
+Zone -->|Reload| Level
