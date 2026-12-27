@@ -1,0 +1,9 @@
+flowchart LR
+Keys[Keyboard] & Hand[Hand input] --> Tick[Advance game tick]
+Tick --> Hit[Resolve shots and collisions] --> Draw[Render arcade frame] --> Tick
+Hit --> Profile[Update player metrics] --> Wave{Strategy update due?}
+Wave -->|No| Tick
+Wave -->|Yes| Model[Request tactics from local model] --> Valid{Valid strategy?}
+Valid -->|No| Safe[Fallback tactics]
+Valid -->|Yes| Apply[Update enemy behavior]
+Safe --> Apply --> Tick
