@@ -1,0 +1,18 @@
+sequenceDiagram
+autonumber
+participant A as User
+participant B as Flutter
+participant C as Offline queue
+participant D as Supabase
+participant E as Web dashboard
+A->>B: Complete daily quest
+B-->>A: Updated progress
+alt Offline
+B->>C: Queue change
+C->>D: Replay on reconnect
+else Online
+B->>D: Save change
+end
+D->>D: Check row ownership
+E-->>D: Load progress
+D->>E: Shared records
