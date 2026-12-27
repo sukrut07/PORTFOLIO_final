@@ -1,0 +1,8 @@
+flowchart TB
+subgraph Mobile
+Flutter[Flutter screens] --> State[App providers] --> Queue[(Offline sync queue)]
+end
+subgraph Web
+Next[Next.js pages] --> React[Server and client components]
+end
+Queue & React --> Auth[Supabase Auth] --> Policy[Row level security] --> DB[(PostgreSQL)]
