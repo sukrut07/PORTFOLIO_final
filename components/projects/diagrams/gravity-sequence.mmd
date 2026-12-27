@@ -1,0 +1,17 @@
+sequenceDiagram
+autonumber
+participant A as Pilot
+participant B as Ship
+participant C as Game manager
+participant D as Score manager
+participant E as Save manager
+loop While hull remains
+A->>B: Thrust and steering
+B->>C: Position and collision events
+C->>D: Distance and pickups
+opt Impact
+C-->>B: Apply hull damage
+end
+end
+D->>E: Compare best score
+E-->>A: Run summary
