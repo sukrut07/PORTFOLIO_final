@@ -1,0 +1,15 @@
+.directory-page,.directory-page :is(.banner,.portrait-stage,.navbar){background:#000}
+.directory-page #project-gallery{display:block;overflow:hidden}
+.directory-page .portrait-stage,.section-reader{grid-area:2/1}
+.section-reader{position:relative;background:#000;display:grid;grid-template-rows:48px minmax(0,1fr);min-height:0;min-width:0;border:var(--border);border-top:0}
+.section-reader[hidden]{display:none}
+.section-scroll{overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.section-scroll::-webkit-scrollbar{display:none}
+.back-folders{justify-self:start;padding:0 28px;background:none;border:0;color:white;cursor:pointer;font:500 15px Manrope,sans-serif}
+.back-folders:hover{color:#ff8585}
+.section-scroll .page-shell{margin-top:0;padding-top:0}
+.section-scroll .reveal{opacity:1;transform:none}
+.directory-page .role-paper strong{white-space:normal;overflow-wrap:anywhere}
+@container(min-width:751px){
+ .directory-page .folder-grid:has(>:nth-child(4):last-child) .folder-slot:nth-child(odd){grid-column:2/span 2}
+}
