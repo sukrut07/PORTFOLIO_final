@@ -1,0 +1,7 @@
+flowchart LR
+Home[Open recycling portal] --> Choice{Explore}
+Choice -->|Prices| Prices[Check buyback categories]
+Choice -->|Sell| Device[Select device]
+Prices --> Device
+Device --> Details[Enter device details] --> Pickup[Review pickup request]
+Choice -->|Partners| Partners[Browse recyclers] --> Pickup
