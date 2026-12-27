@@ -1,0 +1,19 @@
+sequenceDiagram
+autonumber
+participant A as Resident
+participant B as Community map
+participant C as API
+participant D as Supabase
+A->>B: Select location
+B->>C: Fetch reports
+C->>D: Query map records
+C-->>B: Nearby issues
+alt Existing complaint
+A->>B: Upvote
+B->>C: Update vote
+else New issue
+A->>B: Confirm description and coordinates
+B->>C: Submit report
+C->>D: Store complaint
+end
+B-->>A: Refresh map
