@@ -3,7 +3,6 @@ import {defaults,palette} from './passSettings.js';
 import {createRoot} from 'react-dom/client';
 import {useState} from 'react';
 import BadgeFolder from './BadgeFolder';
-import TearTicket from './TearTicket';
 import Particles from './BadgeParticles';
 import PatternWaves from './PatternWaves';
 
@@ -25,8 +24,8 @@ const existing=Array.from(canvas.content.querySelectorAll('a'),a=>({
   issuer:a.parentElement.getAttribute('aria-label'), link:a.dataset.source
 }));
 const winter=existing.find(b=>b.src.endsWith('/67.png'));
-const additions=profileBadges.map(({file,...badge})=>({
-  ...badge,src:`assets/badges/profile/${file}.webp`,thumb:`assets/badges/profile/${file}-thumb.webp`
+const additions=profileBadges.map(({file,format="webp",...badge})=>({
+  ...badge,src:`assets/badges/profile/${file}.${format}`,thumb:`assets/badges/profile/${file}-thumb.webp`
 }));
 const groups=[
   ['AWS','#ffbe58','Amazon Web Services'],['MongoDB','#74e4ae'],['Oracle','#ff897e'],['GitHub','#c2acff'],
@@ -35,82 +34,25 @@ const groups=[
   label,color,items:[...existing,...additions].filter(b=>b!==winter && (label==='IBM'?b.issuer.startsWith('IBM'):b.issuer===issuer))
 }));
 
-function badgeSerial(seed){
-  let h=2166136261;
-  for(let i=0;i<seed.length;i++){
-    h^=seed.charCodeAt(i);
-    h=Math.imul(h,16777619);
+function preview(badge){
+  const image = new Image();
+  image.alt = badge.name;
+  image.src = badge.src;
+  const link = dialog.querySelector('a');
+  if (badge.link) {
+    link.href = badge.link;
+    link.setAttribute('aria-label', 'View source for ' + badge.name);
+  } else {
+    link.removeAttribute('href');
+    link.removeAttribute('aria-label');
   }
-  const n=((h>>>0)%900000)+100000;
-  return String(n);
-}
-
-function TicketBarcode({seed}){
-  const code=badgeSerial(seed);
-  // Deterministic Code-128 style bar/gap weights seeded from the badge identifier
-  let s=Number(code)*2654435761>>>0;
-  const next=()=>{s=(s*1664525+1013904223)>>>0;return s};
-  const bars=[];
-  let x=0;
-  const push=(w,draw)=>{if(draw)bars.push([x,w]);x+=w};
-  // Quiet start guard
-  push(2,true);push(1.4,false);push(1.2,true);push(2.2,false);
-  while(x<116){
-    const w=1+(next()%3===0?2.1:next()%2===0?1.35:0.9);
-    const gap=0.95+(next()%3)*0.85;
-    if(x+w>118)break;
-    push(w,true);
-    push(gap,false);
-  }
-  // End guard
-  push(1.2,true);push(1.4,false);push(2,true);
-  return <div className="badge-barcode" aria-hidden="true">
-    <svg viewBox={`0 0 ${x.toFixed(1)} 34`} preserveAspectRatio="none" shapeRendering="crispEdges">
-      {bars.map(([bx,bw],i)=><rect key={i} x={bx} y="0" width={bw} height="34" fill="currentColor"/>)}
-    </svg>
-    <span>{code.split('').join(' ')}</span>
-  </div>;
-}
-
-function displayIssuer(raw){
-  if(!raw)return'Verified';
-  if(raw==='IBM digital stickers')return'IBM Digital';
-  return raw;
-}
-
-const ticketRoot=createRoot(dialog.querySelector('.ticket-slot'));
-let closing;
-function preview(b){
-  const issuer=displayIssuer(b.issuer);
-  const seed=b.link||b.src||b.name;
-  const metaLine=b.link?'Verified credential':'Digital badge';
-  dialog.setAttribute('aria-label',b.name);
+  link.replaceChildren(image);
+  dialog.setAttribute('aria-label', badge.name);
   dialog.showModal();
-  ticketRoot.render(<TearTicket image={b.src} imageAlt={b.name}
-    width={500} height={272} stubSize={164} radius={16} imageRadius={10}
-    artInset={10} artSpan={0.785} holes={12} holeSize={5.5} notch={3.5}
-    rotate={2.5} ambientStage scrim={false}
-    background="#19191c" stubBackground="#19191c"
-    borderColor="rgba(255,255,255,0.11)" borderWidth={1}
-    onTear={()=>{closing=setTimeout(()=>dialog.close(),650)}}
-    stub={<div className="badge-stub">
-      <div className="badge-stub__head">
-        <strong>{issuer}</strong>
-        <span className="badge-stub__meta">{metaLine}</span>
-        <span className="badge-stub__hint">Tear off →</span>
-      </div>
-      <TicketBarcode seed={seed}/>
-    </div>}>
-    <div className="ticket-caption">
-      <span className="ticket-caption__title" title={b.name}>{b.name}</span>
-      {b.link
-        ? <a href={b.link} target="_blank" rel="noopener noreferrer">Verify ↗</a>
-        : <span className="ticket-caption__tag">Credential</span>}
-    </div>
-  </TearTicket>);
 }
-dialog.onclick=e=>{if(e.target===dialog || e.target.closest('button'))dialog.close()};
-dialog.onclose=()=>{clearTimeout(closing);ticketRoot.render(null)};
+dialog.onclick = e => {
+  if (e.target === dialog || e.target.closest('button')) dialog.close();
+};
 
 // The reel moves under cord tension while both strap ends stay pinned at the top.
 const handle = document.createElement('button');
