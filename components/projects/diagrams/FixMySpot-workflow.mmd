@@ -1,0 +1,5 @@
+flowchart TD
+Map[Browse community map] --> Exists{Issue already listed?}
+Exists -->|Yes| Vote[Upvote existing complaint]
+Exists -->|No| Pin[Choose map location] --> Form[Describe issue] --> Review[Review generated complaint] --> Save[Submit report]
+Vote & Save --> Refresh[Refresh community view]
