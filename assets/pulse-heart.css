@@ -1,0 +1,71 @@
+.opening-banner {position:relative}
+.pulse-heart {
+  --size:clamp(18px,1.5vw,22px);
+  --pink:#ff4d6d;
+  --pill:#1c1c1f;
+  position:absolute;
+  top:clamp(6px,1vw,16px);
+  left:clamp(6px,1vw,16px);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  border:0;
+  padding:0;
+  border-radius:32px;
+  background:none;
+  color:#f5f5f5;
+  cursor:pointer;
+  user-select:none;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.pulse-heart:focus-visible {outline:2px solid white;outline-offset:2px}
+.pulse-heart__pill {
+  display:flex;
+  align-items:center;
+  gap:calc(var(--size) * .25);
+  padding:6px 9px;
+  padding-right:11px;
+  background:var(--pill);
+  border-radius:inherit;
+  transition:background-color .2s;
+}
+.pulse-heart svg {
+  width:var(--size);
+  height:var(--size);
+  color:#a1a1aa;
+  stroke:currentColor;
+  stroke-width:calc(var(--size) / 16);
+  stroke-linejoin:round;
+  fill:none;
+}
+.pulse-heart[data-liked=true] .pulse-heart__pill {background:color-mix(in srgb,var(--pink) 8%,var(--pill))}
+.pulse-heart[data-liked=true] svg {color:var(--pink);fill:currentColor;filter:drop-shadow(0 2px 5px #ff4d6d47)}
+@media (hover:hover) {
+  .pulse-heart[data-liked=false]:hover svg {color:color-mix(in srgb,#a1a1aa 45%,var(--pink))}
+}
+.pulse-heart__count {
+  --copy-weight:300;
+  display:flex;
+  font-size:clamp(12px,1vw,15px);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.03em;
+  line-height:1;
+  height:1em;
+  overflow:hidden;
+}
+.pulse-heart__count span {display:block;white-space:pre}
+.pulse-heart__sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:no-preference) {
+  .pulse-heart {transition:transform .16s}
+  .pulse-heart:active {transform:scale(.97)}
+}
+@media (max-width:1000px) {
+  .opening-banner p {padding-left:6vw}
+}
+@media (max-width:760px) {
+  .pulse-heart {top:50%;translate:0 -50%;--size:16px}
+  .pulse-heart:active {transform:scale(.97)}
+  .opening-banner p {padding-left:max(62px,11vw);font-size:min(4.7vw,calc((50vw - 66px) / 6.3))}
+}
