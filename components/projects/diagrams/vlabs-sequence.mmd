@@ -1,0 +1,13 @@
+sequenceDiagram
+autonumber
+participant A as Student
+participant B as Lab controls
+participant C as Simulation
+participant D as Results
+A->>B: Open experiment
+loop Change variables
+A->>B: Adjust parameter
+B->>C: New values
+C->>D: Recomputed measurements
+D-->>A: Scene and graph
+end
