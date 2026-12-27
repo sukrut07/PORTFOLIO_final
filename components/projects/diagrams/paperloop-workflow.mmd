@@ -1,0 +1,4 @@
+flowchart LR
+Room[Create recycling room] --> Join[School joins] --> Batch[Log paper batch] --> Ship[Mark dispatched] --> Receive{Recycler confirms receipt?}
+Receive -->|Pending| Track[Track shipment] --> Receive
+Receive -->|Received| Update[Update batch status] --> NGO[NGO monitors room totals]
