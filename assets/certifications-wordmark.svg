@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 776 116" fill="#ffffff" fill-rule="evenodd">
+ <title>Certifications</title>
+ <defs>
+  <path id="c" d="M65 20Q61 26 58 25C21 -6 4 57 22 83Q43 110 59 73Q61 67 69 71C65 110 29 120 10 90C-12 54 9 -3 44 6Q60 9 65 20Z"/>
+  <path id="t" d="M2 5Q25 3 64 7L65 30L44 29L42 106Q26 108 18 105L20 28L0 27Z"/>
+  <path id="i" d="M9 3Q18 1 25 5L17 105Q10 109 1 104Z"/>
+ </defs>
+ <use href="#c"/>
+ <path d="M77 10Q98 6 123 10L121 29L96 30L97 47L117 46L118 60L96 62L97 86L125 84L126 104L74 106Z"/>
+ <path d="M132 6Q191 -3 190 34Q189 55 171 61L194 101L177 108L151 65L152 105L131 104ZM152 22L151 48Q175 48 171 31Q169 21 152 22Z"/>
+ <use href="#t" x="193" transform="rotate(-2 225 54)"/>
+ <use href="#i" x="263" y="4"/>
+ <path d="M295 6Q308 3 342 9L340 36L311 34L311 44L330 46L329 62L310 61L305 109L293 108Z"/>
+ <use href="#i" x="344" transform="rotate(-3 356 54)"/>
+ <use href="#c" x="371" y="-2"/>
+ <path d="M444 103L467 8L484 11L493 106L471 104L472 83L460 81L452 106ZM463 72L473 73L474 43Z"/>
+ <use href="#t" x="494" transform="rotate(2 526 54)"/>
+ <use href="#i" x="562" y="3"/>
+ <path d="M590 65C590 26 660 23 663 63C667 115 589 117 590 65ZM622 68C620 78 631 77 632 68C633 61 623 61 622 68Z"/>
+ <path d="M669 105L667 10Q673 6 690 10L711 70L713 4L734 3L730 105L713 106L686 41L688 107Z" transform="translate(4) scale(.99 1)"/>
+ <path d="M758 9C719 44 793 62 744 106" transform="translate(4 0)" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+ <path fill="#ffda30" d="M625 1L630 12L643 8L636 20L646 28L631 27L626 37L621 26L608 29L616 18L608 9L621 12Z"/>
+</svg>
