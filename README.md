@@ -25,6 +25,17 @@ The shared counter uses SQLite. Set `HEARTS_DB` to a persistent writable databas
 outside the public directory when hosting the Python service. A static-only host
 without `/api/hearts` keeps a separate browser-local total.
 
+## Outdoor temperature widget
+
+Open the weather tile on localhost or HTTPS to request browser location.
+The widget rounds coordinates to two decimal places before requesting data.
+`api/weather.py` selects the closest [NOAA METAR](https://aviationweather.gov/data/api/)
+temperature observation within 30 km from the last 90 minutes.
+[Open-Meteo](https://open-meteo.com/) supplies conditions, precipitation probability
+and an estimated temperature when station data is unavailable. Pune is the labeled
+default when location is unavailable. The time uses the browser's time zone.
+The widget refreshes every 15 minutes while open with location access.
+
 ## Frontend build
 
 Edit `src/style.css`, `src/script.js` and the React sources under `src/projects/`.

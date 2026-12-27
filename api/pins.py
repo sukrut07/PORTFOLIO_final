@@ -54,9 +54,15 @@ class handler(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     from functools import partial
     from hearts import handler as Hearts
+    from weather import handler as Weather
+    from streak import handler as Streak
 
     class LocalSite(SimpleHTTPRequestHandler):
         respond = Hearts.respond
+
+        def log_request(self, *args):
+            if not self.path.startswith('/api/weather'):
+                super().log_request(*args)
 
         def send_head(self):
             if Path(self.translate_path(self.path)).name.startswith(".hearts.sqlite3"):
@@ -73,6 +79,10 @@ if __name__ == '__main__':
         def do_GET(self):
             if self.path == '/api/hearts':
                 Hearts.do_GET(self)
+            elif self.path.split('?')[0] == '/api/streak':
+                Streak.do_GET(self)
+            elif self.path.split('?')[0] == '/api/weather':
+                Weather.do_GET(self)
             elif self.path.split('?')[0] == '/api/pins':
                 handler.do_GET(self)
             else:

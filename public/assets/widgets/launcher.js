@@ -5,7 +5,7 @@ const home = document.body.dataset.page === "home";
 const overview = document.body.dataset.page === "portfolio";
 const layer = document.createElement("aside");
 layer.className = "six-widgets";
-layer.setAttribute("aria-label", "Animated widget demos");
+layer.setAttribute("aria-label", "Weather and animated widgets");
 layer.innerHTML = `
   <button class="launcher" aria-label="Widgets" aria-expanded="true" aria-controls="widget-panel">
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
@@ -24,9 +24,9 @@ const panel = launcher.nextElementSibling;
 const rail = layer.querySelector(".widget-rail");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
-let render;
+let render, weather, clockTimer;
 let drag, moved, selected, position, frame;
-let wateredAt, washerStopped = false, washerOffset = 0;
+let wateredAt;
 let elapsed = reduced.matches ? 3 : 0, last;
 if (!home) try { position = JSON.parse(localStorage.getItem("widgetPosition")); } catch {}
 
@@ -96,62 +96,92 @@ function layout() {
   selected.style.transform = `translate(${targetX - railX}px, ${targetY - slotY}px) scale(${zoom / 300})`;
 }
 
+function setExpanded(tile, expanded) {
+  tile.setAttribute("aria-expanded", String(expanded));
+  const toggle = tile.querySelector("#washer-toggle");
+  if (!toggle) return;
+  toggle.setAttribute("aria-expanded", String(expanded));
+  if (!expanded && tile.contains(document.activeElement)) toggle.focus({preventScroll:true});
+  tile.querySelector("#washer-controls").inert = !expanded;
+}
+
 function select(tile) {
   const previous = selected;
   if (previous) {
-    previous.setAttribute("aria-expanded", "false");
+    setExpanded(previous, false);
     previous.style.removeProperty("transform");
   }
   selected = tile === previous ? null : tile;
   if (selected) {
-    selected.setAttribute("aria-expanded", "true");
+    setExpanded(selected, true);
     layout();
+    if (selected === rail.querySelector('.tile')) weather();
   }
 }
 
 function playback() {
   cancelAnimationFrame(frame);
+  clearTimeout(clockTimer);
   if (!render || document.hidden || panel.inert) return;
   last = performance.now();
-  render(elapsed, wateredAt, washerStopped ? 5.4 : (elapsed + washerOffset) % 8);
+  render(elapsed, wateredAt);
   if (!reduced.matches) frame = requestAnimationFrame(tick);
+  else clockTimer = setTimeout(playback, 1000 - Date.now() % 1000);
 }
 
 function tick(now) {
   if (now > last) {
     elapsed += (now - last) / 1000;
     last = now;
-    render(elapsed, wateredAt, washerStopped ? 5.4 : (elapsed + washerOffset) % 8);
+    render(elapsed, wateredAt);
   }
   frame = requestAnimationFrame(tick);
 }
 
+async function refreshStreak() {
+  if (panel.inert || document.hidden) return;
+  const count = rail.querySelector('#eN');
+  if (!count) return;
+  const tile = count.closest('button');
+  try {
+    const response = await fetch('/api/streak', {signal: AbortSignal.timeout(10000)});
+    if (!response.ok) throw new Error();
+    const {days} = await response.json();
+    if (!Number.isSafeInteger(days) || days < 0) throw new Error();
+    const unit = document.createElement('small');
+    unit.textContent = days === 1 ? ' day' : ' days';
+    count.replaceChildren(String(days), unit);
+    tile.setAttribute('aria-label', 'GitHub streak, ' + count.textContent);
+  } catch {
+    count.textContent = '–';
+    tile.setAttribute('aria-label', 'GitHub streak unavailable');
+  }
+}
+
 async function initWidgets() {
-  const {createSixWidgets} = await import('./demo.js?v=2');
-  render = createSixWidgets(rail);
-  const names = ["Snow forecast","Departures","Monstera","Sleep","Floors climbed","Washer"];
+  const [{createSixWidgets}, {localWeather}] = await Promise.all([
+    import('./demo.js?v=6'), import('./weather.js?v=1')
+  ]);
+  render = createSixWidgets(rail, playback);
+  const names = ["Local weather — use my location","Departures","Monstera","Local time","GitHub streak","Washer"];
 rail.querySelectorAll(".w").forEach((card,i) => {
   const slot = document.createElement("div");
   slot.className = "widget-slot";
-  const tile = document.createElement("button");
+  const tile = document.createElement(i === 5 ? "div" : "button");
   tile.className = "tile";
   tile.setAttribute("aria-label",names[i]);
   tile.setAttribute("aria-expanded","false");
   card.replaceWith(slot);
   slot.append(tile);
   tile.append(card);
+  if (i === 0) weather = localWeather(tile, playback);
+  if (i === 5) {
+    card.querySelector("#washer-toggle").onclick = () => select(tile);
+    return;
+  }
   tile.onclick = event => {
-    if (selected === tile && event.target.closest("#cBtn,#fBtn")) {
-      if (i === 2) {
-        wateredAt = elapsed;
-      } else {
-        const cycle = (elapsed + washerOffset) % 8;
-        const autoPaused = cycle >= 4.4 && cycle < 6.2;
-        washerStopped = !(washerStopped || autoPaused);
-        if (!washerStopped) {
-          washerOffset = 6.2 - elapsed;
-        }
-      }
+    if (selected === tile && event.target.closest("#cBtn")) {
+      wateredAt = elapsed;
       playback();
     } else select(tile);
   };
@@ -159,6 +189,9 @@ rail.querySelectorAll(".w").forEach((card,i) => {
 
   layout();
   playback();
+  refreshStreak();
+  setInterval(refreshStreak, 10 * 60 * 1000);
+  document.addEventListener('visibilitychange', refreshStreak);
 }
 
 launcher.onpointerdown = e => {
@@ -188,6 +221,7 @@ launcher.onlostpointercapture = () => {
 function setCollapsed(collapsed) {
   if (collapsed) select(null);
   panel.inert = collapsed;
+  if (!collapsed && render) refreshStreak();
   if (!collapsed && !render) loading ??= initWidgets().catch(error => {
     loading = null;
     console.error(error);

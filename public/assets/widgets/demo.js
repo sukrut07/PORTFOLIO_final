@@ -1,13 +1,14 @@
 const L = 8;
 
 /** Wires the six widgets inside `stage` (the markup from SixWidgets.jsx) and returns { render(u) }. */
-export function createSixWidgets(stage) {
+export function createSixWidgets(stage, redraw) {
 // Adapted from the supplied Six Widgets demo. Photo by Unsplash, icons by Remix Icon (Apache 2.0).
 stage.innerHTML = `      <div class="w" id="wA">
         <canvas id="aCv" width="600" height="600" style="width:300px;height:300px"></canvas>
-        <div class="a" id="aT">8°</div>
-        <div class="a" id="aS"><b>Snow from 14:00</b>until 19:00</div>
-        <div class="a mono" id="aB"><span>New York</span><span>Precip 80%</span></div>
+        <div class="a" id="aT">–°</div>
+        <div class="a" id="aS"><b>Local weather</b><span>Tap to locate</span></div>
+        <div class="a mono" id="aB"><span>Nearby</span><span>°C</span></div>
+        <div class="a" id="aSource"></div>
       </div>
       <div class="w" id="wB">
         <div class="a" id="bTop"><i>H</i>Inbound<s>· Bramwell St</s></div>
@@ -25,22 +26,27 @@ stage.innerHTML = `      <div class="w" id="wA">
       </div>
       <div class="w" id="wD">
         <canvas id="dCv" width="600" height="600" style="width:300px;height:300px"></canvas>
-        <div class="a" id="dT">7h <small>42m</small></div>
-        <div class="a mono" id="dS">23:18 → 07:00 · 86 score</div>
-        <div class="a mono" id="dB"><span>23:00</span><span>03:00</span><span>07:00</span></div>
+        <time class="a" id="dT"><span></span><small></small></time>
+        <div class="a mono" id="dS"></div>
+        <div class="a mono" id="dB"><span>00:00</span><span>12:00</span><span>24:00</span></div>
       </div>
       <div class="w" id="wE">
         <svg class="a" id="eSvg" viewBox="0 0 300 300"></svg>
-        <div class="a roll" id="eN"></div>
-        <div class="a" id="eL">floors climbed<br /><b>+6</b> since lunch</div>
+        <div class="a" id="eN">–</div>
+        <div class="a" id="eL"><b>GitHub</b> streak</div>
       </div>
       <div class="w" id="wF">
-      <svg class="cursor" viewBox="0 0 22 30"><path d="M2 2v22l5.5-5.5 4 8.5 3.6-1.7-4-8.3H19z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <button id="washer-toggle" type="button" aria-label="Washer" aria-expanded="false" aria-controls="washer-controls"></button>
+        <div id="washer-controls" inert>
         <canvas class="a" id="fDrum" width="336" height="336" style="width:168px;height:168px"></canvas>
         <div class="a" id="fT"><b>Washer</b><span>Cotton · 40°</span></div>
-        <div class="a roll" id="fN"></div>
-        <div class="a roll" id="fL"></div>
-        <div class="a" id="fBtn"><span id="fp"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5H8V19H6V5ZM16 5H18V19H16V5Z"/></svg></span><span id="fpl"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M19.376 12.4161L8.77735 19.4818C8.54759 19.635 8.23715 19.5729 8.08397 19.3432C8.02922 19.261 8 19.1645 8 19.0658V4.93433C8 4.65818 8.22386 4.43433 8.5 4.43433C8.59871 4.43433 8.69522 4.46355 8.77735 4.5183L19.376 11.584C19.6057 11.7372 19.6678 12.0477 19.5146 12.2774C19.478 12.3323 19.4309 12.3795 19.376 12.4161Z"/></svg></span></div>
+        <div class="a" id="fN" role="timer">24:00</div>
+        <div class="a" id="fL" role="status">Ready</div>
+        <button class="a" id="fReset" type="button" aria-label="Reset washer" title="Reset washer">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+        </button>
+        <button type="button" class="a" id="fBtn" aria-label="Start washer"><span id="fp"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5H8V19H6V5ZM16 5H18V19H16V5Z"/></svg></span><span id="fpl"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M19.376 12.4161L8.77735 19.4818C8.54759 19.635 8.23715 19.5729 8.08397 19.3432C8.02922 19.261 8 19.1645 8 19.0658V4.93433C8 4.65818 8.22386 4.43433 8.5 4.43433C8.59871 4.43433 8.69522 4.46355 8.77735 4.5183L19.376 11.584C19.6057 11.7372 19.6678 12.0477 19.5146 12.2774C19.478 12.3323 19.4309 12.3795 19.376 12.4161Z"/></svg></span></button>
+        </div>
       </div>
 `;
 const $=id=>stage.querySelector('#'+id);
@@ -57,15 +63,40 @@ function roller(el,items,times,H,dur=.5){el.innerHTML=items.map(s=>`<span>${s}</
 const rnd=(()=>{let s=7;return()=>{s=(s*16807)%2147483647;return s/2147483647;};})();
 const press=(t,u)=>1-.06*Math.sin(Math.PI*lin(t,t+.26,u));
 
-/* ---------- A: dithered cloud + snow ---------- */
+/* ---------- A: local weather ---------- */
 const aG=$('aCv').getContext('2d');aG.scale(2,2);
 const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16);
 const CL=[[150,150,46],[112,160,34],[190,160,36],[128,132,30],[172,128,34],[84,170,22],[218,172,22]];
 const FL=Array.from({length:46},()=>({x:60+rnd()*190,y0:rnd(),k:1+Math.floor(rnd()*2),r:.9+rnd()*1.1}));
-function drawA(u){aG.clearRect(0,0,300,300);const dx=6*Math.sin(TAU*u/L);
+const weatherCard=$('wA');
+function drawA(u){
+  aG.clearRect(0,0,300,300);
+  const sky=weatherCard.dataset.sky;
+  if(sky==='sun'||sky==='moon'){
+    const phase=TAU*u/L;
+    for(let y=-80;y<=80;y+=5)for(let x=-80;x<=80;x+=5){
+      const d=Math.hypot(x,y);
+      const sun=d<48 || (d>55 && d<75+3*Math.sin(phase) && Math.cos(12*Math.atan2(y,x)-phase)>.88);
+      const moon=d<62 && Math.hypot(x-26,y+21)>54;
+      if(sky==='sun' ? !sun : !moon)continue;
+      aG.fillStyle=sky==='sun'?'#ffe89e':'#b8ffd2';
+      aG.beginPath();aG.arc(150+x,157+y,1.8,0,TAU);aG.fill();
+    }
+    return;
+  }
+  const dx=6*Math.sin(TAU*u/L);
   for(let y=96;y<=214;y+=5)for(let x=40;x<=268;x+=5){let d=-1e9;for(const [cx,cy,r] of CL){const v=1-Math.hypot(x-cx-dx,y-cy)/r;if(v>d)d=v;}
     const shade=cl(d*1.8+.25-(y-120)*.004+.08*Math.sin(x*.07+TAU*u/L*2+y*.05));const b=BAY[((y/5|0)%4)*4+((x/5|0)%4)];
     if(shade>b){aG.fillStyle=`rgba(184,255,210,${(.55+.45*shade).toFixed(3)})`;aG.beginPath();aG.arc(x,y,1.7,0,TAU);aG.fill();}}
+  if(sky==='rain'){
+    aG.fillStyle='#bce7ff';
+    for(const f of FL){
+      const drop=(f.y0+u/L*12)%1;
+      aG.fillRect(f.x-drop*9,186+drop*49,1.6,6);
+    }
+    return;
+  }
+  if(sky!=='snow')return;
   for(const f of FL){const y=186+((f.y0+u/L*f.k)%1)*60;const a=cl(lin(186,194,y))*(1-cl(lin(236,246,y)));aG.fillStyle=`rgba(255,255,255,${(.85*a).toFixed(3)})`;
     aG.beginPath();aG.arc(f.x+dx*.6+2*Math.sin(TAU*(u/L*2*f.k)+f.x),y,f.r,0,TAU);aG.fill();}}
 
@@ -103,22 +134,65 @@ function drawC(u){const lvl=(i)=>{const on=i<2?1:i<6?EF(lin(WT+.15+i*.08,WT+.4+i
   sty(btn,'background',`rgb(${Math.round(mix(6,77,b))},${Math.round(mix(33,255,b))},${Math.round(mix(15,142,b))})`);
   const lean=Math.sin(TAU*u/L*2)*.6;sty($('cImg'),'transform',`rotate(${lean.toFixed(3)}deg)`);sty($('cImg'),'transformOrigin','50% 100%');}
 
-/* ---------- D: sleep hypnogram ---------- */
+/* ---------- D: device-local clock and 24-hour timeline ---------- */
 const dG=$('dCv').getContext('2d');dG.scale(2,2);
-const SEG=[[0,.35,0],[.35,.9,2],[.9,1.8,3],[1.8,2.3,2],[2.3,2.75,1],[2.75,3.2,2],[3.2,3.9,3],[3.9,4.35,2],[4.35,5.0,1],[5.0,5.15,0],[5.15,5.9,2],[5.9,6.5,1],[6.5,7.1,2],[7.1,7.5,1],[7.5,7.7,0]];
-const LC=['#b8ffd2','#4dff8e','#2fd16b','#1f9b52'];const STAR=Array.from({length:9},()=>[150+rnd()*130,18+rnd()*70,rnd()]);
+const clock=$('dT'), clockDate=$('dS');
+const pad=value=>String(value).padStart(2,'0');
+const dayFormat=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'});
+let lastSecond, hourOfDay;
+function updateClock(){
+  const second=Math.floor(Date.now()/1000);
+  if(second===lastSecond)return;
+  lastSecond=second;
+  const now=new Date(second*1000);
+  const hm=pad(now.getHours())+':'+pad(now.getMinutes());
+  const seconds=':'+pad(now.getSeconds());
+  hourOfDay=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  txt(clock.firstElementChild,hm);
+  txt(clock.lastElementChild,seconds);
+  clock.dateTime=hm+seconds;
+  const date=dayFormat.format(now);
+  txt(clockDate,date+' · Local time');
+  clock.closest('button').setAttribute('aria-label','Local time, '+hm+seconds+', '+date);
+}
+// Each horizontal step represents one hour across the day.
+const lanes=[0,2,2,3,3,2,1,0,0,1,2,2,3,2,1,1,0,2,3,3,2,1,1,0];
+const LC=['#b8ffd2','#4dff8e','#2fd16b','#1f9b52'];const STAR=Array.from({length:9},()=>[179+rnd()*101,18+rnd()*51,rnd()]);
 function rr(g,x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 function drawD(u){dG.clearRect(0,0,300,300);
   STAR.forEach(([x,y,p])=>{const a=.25+.6*Math.abs(Math.sin(TAU*(u/L*2+p)));dG.fillStyle=`rgba(255,255,255,${a.toFixed(3)})`;dG.beginPath();dG.arc(x,y,1.2,0,TAU);dG.fill();});
-  const X0=24,W=252,Y0=112,LH=26;const sweep=EZ(lin(.3,2.6,u));const out=EF(lin(7.2,7.75,u));
-  for(let l=0;l<4;l++){dG.fillStyle='rgba(0,0,0,.35)';rr(dG,X0,Y0+l*LH,W,20,10);dG.fill();}
-  // connectors
-  dG.strokeStyle=`rgba(255,255,255,${(.18*(1-out)).toFixed(3)})`;dG.lineWidth=1;
-  SEG.forEach((s,i)=>{const xs=X0+s[0]/7.7*W,xe=X0+s[1]/7.7*W;const vis=cl((sweep*W+X0-xs)/(xe-xs));if(vis<=0)return;
-    const w=Math.max(4,(xe-xs)*vis-2);dG.globalAlpha=1-out;dG.fillStyle=LC[s[2]];dG.shadowColor='rgba(77,255,142,.55)';dG.shadowBlur=10;rr(dG,xs+1,Y0+s[2]*LH,w,20,8);dG.fill();dG.shadowBlur=0;
-    if(i>0&&vis>0){const p=SEG[i-1];dG.beginPath();dG.moveTo(xs,Y0+p[2]*LH+10);dG.lineTo(xs,Y0+s[2]*LH+10);dG.stroke();}dG.globalAlpha=1;});
-  // playhead
-  if(sweep<1&&u>.3){const x=X0+sweep*W;dG.fillStyle='#4dff8e';dG.fillRect(x,Y0-6,1.5,4*LH+2);}}
+  updateClock();
+  const x0=24, y0=112, width=252, step=width/24;
+  for(let row=0;row<4;row++){
+    dG.fillStyle='rgba(0,0,0,.35)';
+    rr(dG,x0,y0+row*26,width,20,10);
+    dG.fill();
+  }
+  let start=0;
+  lanes.forEach((row,i)=>{
+    if(row===lanes[i+1])return;
+    const x=x0+start*step, y=y0+row*26;
+    const active=hourOfDay>=start && hourOfDay<i+1;
+    const end=x0+(i+1)*step;
+    dG.globalAlpha=active ? 1 : (hourOfDay >= i+1 ? .78 : .38);
+    dG.fillStyle=LC[row];
+    dG.shadowColor='rgba(77,255,142,.55)';
+    dG.shadowBlur=active?14:5;
+    rr(dG,x+1,y,end-x-2,20,8);
+    dG.fill();
+    dG.shadowBlur=0;
+    dG.globalAlpha=1;
+    if(i+1<lanes.length){
+      dG.fillStyle='#ffffff24';
+      dG.fillRect(end-.5,y+10,1,(lanes[i+1]-row)*26);
+    }
+    start=i+1;
+  });
+  const x=x0+hourOfDay*step;
+  dG.fillStyle='#aaffca';
+  dG.fillRect(x-0.75,y0-6,1.5,110);
+  dG.beginPath();dG.arc(x,y0-7,3,0,TAU);dG.fill();
+}
 
 /* ---------- E: isometric stairs ---------- */
 const eS=$('eSvg');const NS=7;const ISO=(x,y,z)=>[122+(x-y)*17.3,236+(x+y)*10-z];
@@ -127,8 +201,7 @@ let eh='';const steps=[];for(let i=0;i<NS;i++){const x=i,z=(i+1)*22;const p=(a,b
   eh+=`<g id="st${i}"><polygon points="${side}" fill="#1a2a22"/><polygon points="${front}" fill="#26382f"/><polygon class="tp" points="${top}" fill="#41594c" stroke="rgba(255,255,255,.22)" stroke-width=".8"/></g>`;
   steps.push(ISO(x+.5,1.2,z));}
 eh+=`<ellipse id="eSh" rx="9" ry="4" fill="rgba(0,0,0,.55)"/><circle id="eBall" r="9" fill="#4dff8e"/>`;eS.innerHTML=eh;
-const rN=roller($('eN'),['12','13','14','15','16','17','18','12'],[1.25,2.05,2.85,3.65,4.45,5.25,7.45],72,.45);
-function drawE(u){rN(u);const H=[.65,1.45,2.25,3.05,3.85,4.65];let idx=-1;H.forEach((t,i)=>{if(u>=t)idx=i;});
+function drawE(u){const H=[.65,1.45,2.25,3.05,3.85,4.65];let idx=-1;H.forEach((t,i)=>{if(u>=t)idx=i;});
   let pos,lift=0,sq=1;const hop=.6;
   const startPt=ISO(-.6,1.2,0);
   if(u<H[0]){pos=startPt;}else{const i=idx,t=H[i],k=lin(t,t+hop,u);const A=i===0?startPt:steps[i-1],B=steps[i];pos=[mix(A[0],B[0],SIN(k)),mix(A[1],B[1],SIN(k))];lift=Math.sin(Math.PI*k)*26;sq=k>=1?1+.18*Math.sin(Math.PI*lin(t+hop,t+hop+.18,u)):1;}
@@ -142,17 +215,59 @@ function drawE(u){rN(u);const H=[.65,1.45,2.25,3.05,3.85,4.65];let idx=-1;H.forE
 
 /* ---------- F: washer drum ---------- */
 const fG=$('fDrum').getContext('2d');fG.scale(2,2);
-const PA=4.4,RE=6.2;
-const spd=u=>{const run=1-EF(lin(PA,PA+.8,u))+EF(lin(RE,RE+.9,u));return cl(run);};
-const NI=1600;const DT=L/NI;let tot=0;const ACC=[0];for(let i=0;i<NI;i++){const t=i*DT;const w=Math.cos(TAU*t/4)*spd(t);tot+=w*DT;ACC.push(tot);}
 const CLO=[['#f2f4f2',26,10],['#b8ffd2',22,9],['#2a3b32',24,9],['#7dffab',20,8],['#f2f4f2',18,8],['#2fd16b',22,9],['#9a9f9c',16,7]].map((c,i)=>({c:c[0],w:c[1],h:c[2],a:i/7*TAU+.4,r:28+((i*37)%30)}));
-const rFN=roller($('fN'),['24','24','24'],[],56);$('fN').innerHTML='<span>24</span>';
-const rFL=roller($('fL'),['min left','Paused','min left'],[PA+.1,RE+.1],20,.45);
-function drawF(u){fG.clearRect(0,0,168,168);const c=84;
+// Measure the cycle independently of animation frames and panel visibility.
+const duration = 24 * 60 * 1000;
+const play = $('fBtn'), reset = $('fReset'), drum = $('fDrum');
+const washer = $('wF'), timer = $('fN'), status = $('fL');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let washed = 0, started = null, lastState, lastAngle;
+function cycleTime() {
+  return Math.min(duration, washed + (started === null ? 0 : performance.now() - started));
+}
+function toggleWasher(){
+  washed = cycleTime();
+  if (washed === duration) {
+    washed = 0;
+    started = performance.now();
+  } else {
+    started = started === null ? performance.now() : null;
+  }
+  redraw();
+}
+play.onclick = drum.onclick = toggleWasher;
+reset.onclick = () => {
+  washed = 0;
+  started = null;
+  redraw();
+};
+function drawF(){
+  const ms = cycleTime();
+  if (ms === duration) {
+    washed = duration;
+    started = null;
+  }
+  const running = started !== null;
+  const state = running ? 'Washing' : ms === duration ? 'Finished' : ms ? 'Paused' : 'Ready';
+  const seconds = Math.ceil((duration - ms) / 1000);
+  txt(timer, pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60));
+  if (state !== lastState) {
+    lastState = state;
+    txt(status, state);
+    washer.dataset.running = String(running);
+    const action = {Ready:'Start', Washing:'Pause', Paused:'Resume', Finished:'Restart'}[state];
+    play.title = action + ' washer';
+    play.setAttribute('aria-label', play.title);
+    drum.title = play.title;
+  }
+  const ang = still.matches ? 0 : 3.3 * Math.sin(ms * Math.PI / 2000);
+  if (lastAngle === ang) return;
+  lastAngle = ang;
+  fG.clearRect(0,0,168,168);const c=84;
   fG.fillStyle='rgba(0,0,0,.5)';fG.beginPath();fG.arc(c,c,84,0,TAU);fG.fill();
   fG.fillStyle='#fff';fG.globalAlpha=.14;fG.beginPath();fG.arc(c,c,74,0,TAU);fG.fill();fG.globalAlpha=1;
   fG.save();fG.beginPath();fG.arc(c,c,66,0,TAU);fG.clip();fG.fillStyle='#050907';fG.fillRect(0,0,168,168);
-  const ang=ACC[Math.min(NI,Math.round(u/DT))]*5.2;
+
   // drum ribs
   fG.strokeStyle='rgba(255,255,255,.1)';fG.lineWidth=2;for(let i=0;i<3;i++){const a=ang+i*TAU/3;fG.beginPath();fG.moveTo(c+Math.cos(a)*40,c+Math.sin(a)*40);fG.lineTo(c+Math.cos(a)*66,c+Math.sin(a)*66);fG.stroke();}
   CLO.forEach((o,i)=>{const a=o.a+ang*(.8+i*.05);const fall=Math.max(0,Math.sin(a));const r=o.r*(1-.18*(1-fall))+ (1-fall)*6;let x=c+Math.cos(a)*r,y=c+Math.sin(a)*r*.9+14;
@@ -160,24 +275,18 @@ function drawF(u){fG.clearRect(0,0,168,168);const c=84;
   fG.restore();
   // glass highlight
   fG.strokeStyle='rgba(184,255,210,.35)';fG.lineWidth=3;fG.lineCap='round';fG.beginPath();fG.arc(c,c,56,-2.5,-1.7);fG.stroke();
-  rFL(u);const p=EF(lin(PA,PA+.3,u))*(1-EF(lin(RE,RE+.3,u)));
-  sty($('fp'),'opacity',(1-p).toFixed(3));sty($('fp'),'transform',`scale(${mix(1,.6,p).toFixed(3)})`);sty($('fpl'),'opacity',p.toFixed(3));sty($('fpl'),'transform',`scale(${mix(.6,1,p).toFixed(3)})`);
-  sty($('fBtn'),'transform',`scale(${(press(PA,u)*press(RE,u)).toFixed(4)})`);sty($('fBtn'),'backgroundColor',`rgba(77,255,142,${p.toFixed(3)})`);sty($('fBtn'),'boxShadow',`inset 0 1px 0 rgba(255,255,255,${mix(.25,.6,p).toFixed(3)}),inset 0 -8px 12px -6px rgba(0,0,0,.6),0 0 ${(30*p).toFixed(1)}px rgba(77,255,142,${(.5*p).toFixed(3)}),0 8px 14px -4px rgba(0,0,0,.6)`);}
+}
 
-
-// Keep the demonstration pointer local to each card so it follows resizing and zoom.
 const plantPointer = $('wC').querySelector('.cursor');
-const washerPointer = $('wF').querySelector('.cursor');
 function point(el, x, t, u) {
   const distance = Math.min(1, Math.abs(u - t) / .65);
   el.style.opacity = 1 - distance ** 3;
   el.style.transform = `translate(${x + 42 * distance}px,${256 + 56 * distance}px) scale(${1.3 * press(t,u)})`;
 }
-return function render(time, wateredAt, washerTime) {
+return function render(time, wateredAt) {
   const u = time % L;
   const plantTime = wateredAt == null ? u : (time - wateredAt + WT) % L;
-  drawA(u); drawB(u); drawC(plantTime); drawD(u); drawE(u); drawF(washerTime);
+  drawA(u); drawB(u); drawC(plantTime); drawD(u); drawE(u); drawF();
   point(plantPointer, 78, WT, plantTime);
-  point(washerPointer, 256, washerTime < 5.3 ? PA : RE, washerTime);
 };
 }
