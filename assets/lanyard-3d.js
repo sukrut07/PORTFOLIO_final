@@ -441,9 +441,11 @@ const paintFace = (canvas, image, color, fit) => {
     ctx.fillText('Sukrut Dusane', w/2, .62*h);
     ctx.font = '78px sans-serif';
     ctx.fillText('AI/ML Engineer', w/2, .71*h);
-    ctx.fillRect(.07*w,.8*h,.86*w,.16*h);
+    ctx.beginPath();
+    ctx.roundRect(.07*w, .8*h, .86*w, .16*h, .05*w);
+    ctx.fill();
     ctx.fillStyle = '#fff';
-    ctx.fillText('About me ↗', w/2, .9*h);
+    ctx.fillText('About me', w/2, .9*h);
   }
 };
 
