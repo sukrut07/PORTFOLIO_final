@@ -1,0 +1,20 @@
+sequenceDiagram
+autonumber
+participant A as Experimenter
+participant B as Benchmark API
+participant C as Simulator
+participant D as Solvers
+participant E as Metrics
+A->>B: Configure trial
+B->>C: Generate noisy ranges
+C-->>B: Observations and ground truth
+loop Solver configurations
+B->>D: Reuse identical observations
+opt Motion filter enabled
+D->>D: Apply Kalman update
+end
+D->>E: Estimated trajectory
+end
+B->>E: Reference positions
+E-->>B: Comparative errors
+B-->>A: Benchmark plots
