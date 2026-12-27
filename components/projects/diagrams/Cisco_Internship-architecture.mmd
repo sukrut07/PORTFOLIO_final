@@ -1,0 +1,6 @@
+flowchart LR
+UI[React monitoring dashboard] <--> API[FastAPI]
+API --> Monitor[Traffic analysis] --> Rules[Detection rules] --> Evidence[(Event evidence)]
+Evidence --> Prompt[Prompt builder] --> Provider[Provider adapter]
+Provider --> Gemini[Gemini] & Claude[Anthropic] & OpenAI[OpenAI] & Mock[Mock provider]
+Provider -->|Response| Parser[Citation parser] --> API
