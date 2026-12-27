@@ -1,0 +1,11 @@
+flowchart TD
+Start[Start gesture lab] --> Capture[Read next frame] --> Visible{Hand visible?}
+Visible -->|No| Capture
+Visible -->|Yes| Norm[Normalize 21 landmarks]
+Norm --> Static[Static pose] & Motion[Temporal gesture]
+Static & Motion --> Stable{Stable prediction?}
+Stable -->|No| Capture
+Stable -->|Yes| Verify[Cross-check with sampled frame]
+Verify --> Match{Models agree?}
+Match -->|No| Flag[Show disagreement for review]
+Match -->|Yes| Token[Add sign token] --> Translate[Generate sentence and alternatives] --> Speech[Speak translation]
