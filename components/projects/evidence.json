@@ -1,0 +1,383 @@
+{
+  "the-debuggers": {
+    "publicUrl": "https://github.com/sukrut07/the-debuggers",
+    "tools": [
+      "React",
+      "Mongoose",
+      "Python",
+      "NumPy",
+      "TailwindCSS",
+      "TypeScript",
+      "GSAP",
+      "Groq",
+      "Pydantic",
+      "Pillow",
+      "joblib",
+      "Framer Motion"
+    ]
+  },
+  "SML-Code-Optimiser": {
+    "publicUrl": "https://github.com/sukrut07/SML-Code-Optimiser",
+    "tools": [
+      "React",
+      "Python",
+      "FastAPI",
+      "Supabase",
+      "TailwindCSS",
+      "Groq",
+      "Pydantic",
+      "Three.js",
+      "Framer Motion"
+    ]
+  },
+  "gravity": {
+    "publicUrl": "https://github.com/sukrut07/gravity",
+    "tools": []
+  },
+  "paperloop": {
+    "publicUrl": "https://github.com/sukrut07/paperloop",
+    "tools": [
+      "React",
+      "Firebase",
+      "Mongoose",
+      "TailwindCSS",
+      "TypeScript",
+      "Framer Motion"
+    ]
+  },
+  "insight": {
+    "publicUrl": "https://github.com/sukrut07/insight",
+    "tools": [
+      "Python",
+      "NumPy",
+      "Vite",
+      "TailwindCSS",
+      "TypeScript",
+      "Ollama",
+      "Pydantic"
+    ]
+  },
+  "clubsync": {
+    "publicUrl": "https://github.com/sukrut07/clubsync",
+    "tools": [
+      "React",
+      "Mongoose",
+      "Vite",
+      "TailwindCSS",
+      "Recharts"
+    ]
+  },
+  "deepfake_detection": {
+    "publicUrl": "https://github.com/sukrut07/deepfake_detection",
+    "tools": [
+      "React",
+      "Python",
+      "scikit-learn",
+      "NumPy",
+      "pandas",
+      "TailwindCSS",
+      "TypeScript",
+      "Pydantic",
+      "Matplotlib",
+      "Pillow",
+      "Three.js",
+      "Framer Motion"
+    ]
+  },
+  "HealthGuard": {
+    "publicUrl": "https://github.com/sukrut07/HealthGuard",
+    "tools": [
+      "Vite",
+      "TailwindCSS",
+      "TypeScript",
+      "Framer Motion"
+    ]
+  },
+  "Attendance-management-system-demo": {
+    "publicUrl": "https://github.com/sukrut07/Attendance-management-system-demo",
+    "tools": [
+      "NumPy",
+      "pandas",
+      "pyttsx3"
+    ]
+  },
+  "ecotechcycle-connect": {
+    "publicUrl": "https://github.com/sukrut07/ecotechcycle-connect",
+    "tools": [
+      "Supabase",
+      "Vite",
+      "TailwindCSS",
+      "Recharts",
+      "Next.js"
+    ]
+  },
+  "FixMySpot": {
+    "publicUrl": "https://github.com/sukrut07/FixMySpot",
+    "tools": [
+      "React",
+      "TailwindCSS",
+      "Recharts",
+      "GSAP",
+      "Framer Motion"
+    ]
+  },
+  "EduCore": {
+    "publicUrl": "https://github.com/sukrut07/EduCore",
+    "tools": [
+      "Vite",
+      "TailwindCSS"
+    ]
+  },
+  "Tracera": {
+    "publicUrl": "https://github.com/sukrut07/Tracera",
+    "tools": [
+      "React",
+      "Firebase",
+      "Mongoose",
+      "TailwindCSS",
+      "Three.js",
+      "Framer Motion"
+    ]
+  },
+  "agrin-regenerative-agricultural-intelligence1": {
+    "publicUrl": "https://github.com/sukrut07/agrin-regenerative-agricultural-intelligence1",
+    "tools": [
+      "Python",
+      "NumPy",
+      "pandas",
+      "SQLAlchemy",
+      "Vite",
+      "TailwindCSS",
+      "TypeScript",
+      "Recharts",
+      "Pydantic",
+      "Matplotlib",
+      "Pillow",
+      "joblib",
+      "PyTorch",
+      "PostgreSQL",
+      "ONNX Runtime"
+    ]
+  },
+  "axiom_gameplay": {
+    "publicUrl": "https://github.com/sukrut07/axiom_gameplay",
+    "tools": []
+  },
+  "Cisco_Internship": {
+    "publicUrl": "https://github.com/sukrut07/Cisco_Internship",
+    "tools": [
+      "Python",
+      "SQLAlchemy",
+      "Vite",
+      "TailwindCSS",
+      "TypeScript",
+      "Recharts",
+      "Pydantic",
+      "Framer Motion"
+    ]
+  },
+  "FirstPatch": {
+    "publicUrl": "https://github.com/sukrut07/FirstPatch",
+    "tools": [
+      "React",
+      "Python",
+      "SQLAlchemy",
+      "TailwindCSS",
+      "TypeScript",
+      "Pydantic"
+    ]
+  },
+  "GlucoSaathi": {
+    "publicUrl": "https://github.com/sukrut07/GlucoSaathi",
+    "tools": [
+      "Firebase",
+      "scikit-learn",
+      "NumPy",
+      "pandas",
+      "Vite",
+      "TailwindCSS",
+      "GSAP",
+      "Pydantic",
+      "XGBoost",
+      "SciPy",
+      "joblib"
+    ]
+  },
+  "godot_platformer": {
+    "publicUrl": "https://github.com/sukrut07/godot_platformer",
+    "tools": []
+  },
+  "iqoo": {
+    "publicUrl": "https://github.com/sukrut07/iqoo",
+    "tools": [
+      "Python",
+      "Vite",
+      "TailwindCSS",
+      "TypeScript",
+      "Recharts",
+      "Pydantic",
+      "Framer Motion"
+    ]
+  },
+  "KisanMitra": {
+    "publicUrl": "https://github.com/sukrut07/KisanMitra",
+    "tools": [
+      "React",
+      "Firebase",
+      "Python",
+      "NumPy",
+      "SQLAlchemy",
+      "TailwindCSS",
+      "TypeScript",
+      "Recharts",
+      "GSAP",
+      "Pydantic",
+      "Pillow",
+      "Three.js",
+      "PostgreSQL",
+      "ONNX Runtime"
+    ]
+  },
+  "linkd": {
+    "publicUrl": "https://github.com/sukrut07/linkd",
+    "tools": [
+      "NumPy",
+      "Pydantic",
+      "Pillow"
+    ]
+  },
+  "metaphone-clone": {
+    "publicUrl": "https://github.com/sukrut07/metaphone-clone",
+    "tools": []
+  },
+  "nirbhaya": {
+    "publicUrl": "https://github.com/sukrut07/nirbhaya",
+    "tools": [
+      "Vite",
+      "TailwindCSS",
+      "TypeScript",
+      "Recharts",
+      "GSAP",
+      "Three.js"
+    ]
+  },
+  "ObjectDetection-YOLOV8": {
+    "publicUrl": "https://github.com/sukrut07/ObjectDetection-YOLOV8",
+    "tools": [
+      "ONNX Runtime"
+    ]
+  },
+  "ParadigmHMX": {
+    "publicUrl": "https://github.com/sukrut07/ParadigmHMX",
+    "tools": [
+      "Python",
+      "NumPy",
+      "SQLAlchemy",
+      "Vite",
+      "TailwindCSS",
+      "TypeScript",
+      "Recharts",
+      "Pydantic"
+    ]
+  },
+  "playpong": {
+    "publicUrl": "https://github.com/sukrut07/playpong",
+    "tools": [
+      "React",
+      "Express",
+      "Python",
+      "FastAPI",
+      "scikit-learn",
+      "NumPy",
+      "Vite",
+      "TailwindCSS",
+      "TypeScript",
+      "Recharts",
+      "Ollama",
+      "Pydantic",
+      "SciPy",
+      "joblib",
+      "PyTorch"
+    ]
+  },
+  "prism---ai-learning-bot": {
+    "publicUrl": "https://github.com/sukrut07/prism---ai-learning-bot",
+    "tools": [
+      "Python",
+      "scikit-learn",
+      "NumPy",
+      "SQLAlchemy",
+      "Vite",
+      "TypeScript",
+      "Recharts",
+      "MediaPipe",
+      "Pydantic",
+      "Pillow",
+      "Three.js",
+      "PostgreSQL"
+    ]
+  },
+  "Questly": {
+    "publicUrl": "https://github.com/sukrut07/Questly",
+    "tools": [
+      "React",
+      "TailwindCSS",
+      "TypeScript",
+      "Next.js"
+    ]
+  },
+  "ReRoute": {
+    "publicUrl": "https://github.com/sukrut07/ReRoute",
+    "tools": [
+      "React",
+      "TailwindCSS",
+      "Recharts"
+    ]
+  },
+  "starfall": {
+    "publicUrl": "https://github.com/sukrut07/starfall",
+    "tools": [
+      "NumPy",
+      "LangGraph",
+      "Ollama",
+      "Pydantic",
+      "Pillow",
+      "Pygame",
+      "OpenCV"
+    ]
+  },
+  "vlabs": {
+    "publicUrl": "https://github.com/sukrut07/vlabs",
+    "tools": [
+      "Vite",
+      "TailwindCSS"
+    ]
+  },
+  "WellSightAHC": {
+    "publicUrl": "https://github.com/sukrut07/WellSightAHC",
+    "tools": [
+      "React",
+      "Python",
+      "SQLAlchemy",
+      "TailwindCSS",
+      "TypeScript",
+      "Recharts",
+      "Pydantic",
+      "Framer Motion"
+    ]
+  },
+  "Locentra": {
+    "publicUrl": "https://github.com/badgujarkunal93-blip/Locentra",
+    "tools": [
+      "NumPy",
+      "pandas",
+      "TailwindCSS",
+      "TypeScript",
+      "Recharts",
+      "GSAP",
+      "Pydantic",
+      "SciPy",
+      "Three.js"
+    ]
+  }
+}
