@@ -1,0 +1,19 @@
+sequenceDiagram
+autonumber
+participant A as Analyst
+participant B as Pipeline
+participant C as Face model
+participant D as Image search
+participant E as Evidence
+A->>B: Submit portrait
+B->>C: Extract reference embedding
+C-->>B: Reference vector
+B->>D: Request candidates
+D-->>B: Candidate images
+loop Each candidate
+B->>C: Extract face features
+C-->>B: Comparison vector
+B->>B: Compute similarity
+end
+B->>E: Save match evidence
+E-->>A: Evidence record
