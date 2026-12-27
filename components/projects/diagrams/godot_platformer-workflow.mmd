@@ -1,0 +1,5 @@
+flowchart LR
+Spawn[Spawn player] --> Move[Run and jump] --> Hit{Contact}
+Hit -->|Coin| Score[Collect coin and increment score] --> Move
+Hit -->|Platform| Move
+Hit -->|Killzone| Reset[Restart scene] --> Spawn
