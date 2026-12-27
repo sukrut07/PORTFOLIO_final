@@ -5,6 +5,7 @@ import GhostFibers from './GhostFibers';
 import TargetCursor from './TargetCursor';
 import extras from './extraCredentials.json';
 import './Credentials.css';
+import {LuAward,LuBrainCircuit,LuChartNoAxesCombined,LuCloud,LuCodeXml,LuTerminal,LuCalendarDays,LuLandmark,LuExpand,LuGamepad2,LuLightbulb,LuBriefcaseBusiness,LuChartCandlestick,LuRocket,LuBlocks} from 'react-icons/lu';
 
 import {SiAnthropic,SiCisco,SiHp,SiInfosys,SiTcs,SiCodecademy,SiSamsung,SiNasa,SiIeee,SiAlgorand,SiHedera} from 'react-icons/si';
 
@@ -38,6 +39,36 @@ function IssuerLogo({brand}){
     return <span className={'wordmark-'+Mark} style={{backgroundImage:'url(assets/'+source+'.png)'}} aria-hidden="true"/>;
   }
   return <img alt="" src={Mark}/>;
+}
+
+const categoryIcons={hack:LuTerminal,comp:LuAward,ai:LuBrainCircuit,ml:LuChartNoAxesCombined,prog:LuCodeXml,cloud:LuCloud};
+
+const eventIcons={
+  'CaseVerse 2.0':LuBriefcaseBusiness,
+  'Datathon 2026':LuChartNoAxesCombined,
+  'GTA MegaJam':LuGamepad2,
+  'Solve for Tomorrow':LuLightbulb,
+  'Vittarth 2.0':LuChartCandlestick,
+  'Bharatiya Antariksh Hackathon':LuRocket,
+  "ALGOVERSE'26":LuBlocks
+};
+
+function AwardArt({item}){
+  const Icon=eventIcons[item.title] ?? categoryIcons[item.group];
+  return <span className="award-art" aria-hidden="true">
+    {item.win ? <svg viewBox="0 0 84 72" fill="none">
+      <path d="M29 15H14q0 20 19 22m22-22h15q0 20-19 22" stroke="#ffc44b" strokeWidth="4" strokeLinejoin="round"/>
+      <path d="M39 38h6v9q0 6 8 8H31q8-2 8-8z" fill="#ed9827"/>
+      <path d="M24 10h36l-2 16c-1 10-9 17-16 17s-15-7-16-17z" fill="#ffce54"/>
+      <path d="M55 10h5l-2 16c-1 10-9 17-16 17 9-6 12-15 13-33" fill="#e89123"/>
+      <path d="M29 15l1 10" stroke="#fff4ad" strokeWidth="3" strokeLinecap="round"/>
+      <path d="m42 17 2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.9z" fill="#a95716"/>
+      <rect x="21" y="7" width="42" height="5" rx="2.5" fill="#ffe99a"/>
+      <rect x="28" y="53" width="28" height="5" rx="2" fill="#ffdb72"/>
+      <path d="M26 59h32l3 6H23z" fill="#c67821"/>
+      <path d="M10 36l2 6 6 2-6 2-2 6-2-6-6-2 6-2zm62 7 1.5 4.5L78 49l-4.5 1.5L72 55l-1.5-4.5L66 49l4.5-1.5zM74 1l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffeb9b"/>
+    </svg> : <Icon strokeWidth={1.45}/>}
+  </span>;
 }
 
 const archive=document.querySelector('#course-records').content;
@@ -92,15 +123,19 @@ function Viewer({group,back}){
     <div className="award-grid" ref={grid} tabIndex={-1} aria-label={group.label} role="region">
       {group.items.map(item=>{
         const [issuer,date]=item.meta.split(' • ');
-        return <button key={item.doc || item.title} className="award-card cursor-target"
+        return <button key={item.doc || item.title} className="award-card cursor-target" data-win={item.win || undefined}
           aria-label={'View '+item.title+', '+item.meta+(item.win?', '+item.category:'')} aria-haspopup="dialog" onClick={()=>setRecord(item)}>
           <span className="award-row">
-            {item.brand && <span className="issuer-name"><IssuerLogo brand={item.brand}/></span>}
-            <span><b>{issuer}</b><time>{date.split(' ').pop()}</time></span>
+            <span className="issuer-name" aria-hidden="true">{item.brand ? <IssuerLogo brand={item.brand}/> : <LuLandmark/>}</span>
+            <span><b>{issuer}</b><time><LuCalendarDays aria-hidden="true"/>{date}</time></span>
           </span>
-          {item.win && <span className="win-star" aria-hidden="true" title={item.category}>★</span>}
+          <AwardArt item={item}/>
           <strong>{item.title}</strong>
           <span className="award-summary">{item.summary}</span>
+          <span className="award-foot" aria-hidden="true">
+            <span>{item.category.replace(/^Hackathon — /,'')}</span>
+            <LuExpand/>
+          </span>
           {item.src && <span className="award-preview"><img loading="lazy" src={item.src} alt=""/></span>}
         </button>
       })}
