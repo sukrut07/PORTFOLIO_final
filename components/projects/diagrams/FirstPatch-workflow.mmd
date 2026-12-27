@@ -1,0 +1,8 @@
+flowchart TD
+Repo[Index local repository] --> Map[Trace files and symbols] & Issue[Identify issue context]
+Map & Issue --> Mentor[Generate patch guidance] --> Facts[Separate checkable claims] --> Verdict{Reality Checker}
+Verdict -->|Verified| Keep[Attach supporting evidence]
+Verdict -->|Refuted| Reject[Show contradiction]
+Verdict -->|Stale| Refresh[Refresh repository context] --> Repo
+Verdict -->|Unknown| Pending[Mark for manual verification]
+Keep & Reject & Pending --> Plan[Review annotated patch plan]
