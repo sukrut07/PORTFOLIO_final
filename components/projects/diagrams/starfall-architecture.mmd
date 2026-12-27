@@ -1,0 +1,63 @@
+flowchart TD
+    subgraph Input ["Input Layer"]
+        KB[Keyboard Controller]
+        CAM[Webcam Frame Capture]
+        MP[MediaPipe Hand Landmarker]
+        PINCH[Pinch Detector with Hysteresis]
+        MAP[EMA Coordinate Mapper]
+        CAM --> MP
+        MP --> PINCH
+        MP --> MAP
+    end
+
+    subgraph Core ["Shared Game Engine"]
+        ENG[GameEngine Tick / State]
+        ENT[Player / Enemies / Bullets / Hazards]
+        COL[Collision & Dodge Detector]
+        SC[Authoritative ScoreKeeper]
+        WM[WaveManager & Plan Queue]
+        ENG --> ENT
+        ENG --> COL
+        ENG --> SC
+        ENG --> WM
+    end
+
+    subgraph Render ["Dual Frontends"]
+        TR[Terminal Renderer - ASCII]
+        PR[Pygame Renderer - 60 FPS]
+    end
+
+    subgraph AI ["Tactical AI Director"]
+        TEL[TelemetryCollector]
+        MET[Metrics & Spatial Profiling]
+        LG[LangGraph State Workflow]
+        OLL[Ollama Gemma 4 Local Model]
+        VAL[Strategy Safety Validator]
+        FB[Deterministic Offline Fallback]
+        EVAL[Strategy Outcome Evaluator]
+    end
+
+    subgraph Store ["Persistence Layer"]
+        SQL[(SQLite Match & Profile DB)]
+    end
+
+    KB --> ENG
+    MAP --> ENG
+    PINCH --> ENG
+
+    ENG --> TR
+    ENG --> PR
+
+    ENG -- Events --> TEL
+    TEL --> MET
+    MET --> LG
+    LG --> OLL
+    OLL --> VAL
+    VAL -- Valid Plan --> WM
+    VAL -- Rejected / Timeout --> FB
+    FB --> WM
+    WM -- Wave Boundary Apply --> ENG
+
+    ENG -- Wave Outcome --> EVAL
+    EVAL --> SQL
+    TEL -- Match End --> SQL
