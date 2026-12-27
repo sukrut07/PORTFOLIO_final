@@ -1,0 +1,16 @@
+sequenceDiagram
+autonumber
+participant A as Member
+participant B as Route guard
+participant C as Firebase
+participant D as Workspace
+A->>B: Open protected page
+B->>C: Resolve session
+C-->>B: Identity
+B->>D: Mount group workspace
+D-->>C: Subscribe to group
+loop While workspace open
+C->>D: Updated records
+D-->>A: Render live changes
+end
+D-->>C: Unsubscribe on exit
