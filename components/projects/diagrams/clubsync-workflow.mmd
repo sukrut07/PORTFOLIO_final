@@ -1,0 +1,7 @@
+flowchart TD
+Sign[Sign in] --> Role{Club role}
+Role -->|Organizer| Publish[Create event] --> List[Event listing]
+Role -->|Student| List
+List --> Register[Register for event] --> Participate[Record participation]
+Publish --> Notify[Club announcements]
+Notify --> List
