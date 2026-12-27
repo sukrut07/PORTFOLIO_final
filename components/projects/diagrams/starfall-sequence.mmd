@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor Player
+    participant Engine as Shared GameEngine
+    participant Telemetry as Telemetry & Profiler
+    participant LangGraph as LangGraph Workflow
+    participant Gemma as Gemma 4 (Ollama)
+    participant Validator as Safety Validator
+
+    Player->>Engine: Controls ship & fires weapons (Wave N)
+    Engine->>Telemetry: Emits positions, shots, hits, dodges, damage
+    Note over Engine: Wave N Cleared! Intermission begins.
+    Engine->>LangGraph: Request Wave N+1 Strategy (Background Thread)
+    LangGraph->>Telemetry: Aggregate wave metrics (Accuracy, Zones, Camping)
+    LangGraph->>Gemma: Prompt with structured telemetry & allowlist
+    Gemma-->>LangGraph: Schema-constrained JSON response
+    LangGraph->>Validator: Validate against allowlist, spawn caps, speed bounds
+    alt Model Valid & Within Bounds
+        Validator-->>LangGraph: Validated Strategy Plan
+    else Model Error / Timeout / Unsafe Output
+        Validator->>LangGraph: Activate Deterministic Fallback Policy
+    end
+    LangGraph-->>Engine: Queue WavePlan for Wave Boundary
+    Note over Engine: Intermission Countdown Completes
+    Engine->>Engine: Apply Plan & Spawn Formations (Wave N+1)
+    Engine->>Player: Engaging Adapted Formation!
