@@ -1,0 +1,18 @@
+flowchart TD
+    A[Input Face Image] --> B[Face Detection & Quality]
+    B --> C[ArcFace Embedding 512-d]
+    A --> D[Google Lens Reverse Search]
+    D --> E[Candidate Web Results]
+    E --> F[Candidate Image Extraction]
+    F --> G[Candidate Face Detection]
+    C --> H[Face Similarity]
+    G --> H
+    H --> I[Confidence Engine]
+    I --> J[Evidence Record]
+    J --> K[SHA-256 Digest]
+    K --> L[Polygon Amoy Blockchain]
+    L --> M[Transaction Attestation]
+    M --> N[Re-verification Query]
+    N --> O{Hash Match?}
+    O -->|YES| P[✅ VERIFIED]
+    O -->|NO| Q[❌ TAMPER DETECTED]
