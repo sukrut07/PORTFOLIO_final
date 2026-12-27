@@ -1,15 +1,17 @@
-// MetalForge Retro TV runs only on the first top-level Home visit in a tab.
+// Show the TV on first entry and every homepage refresh, but not on return navigation.
 (() => {
-  if (window.top !== window) return;
+  if (window.top !== window || document.body.dataset.page !== 'home') return;
   const preview = ['localhost','127.0.0.1'].includes(location.hostname) &&
     new URLSearchParams(location.search).has('tv');
   if (!preview) {
+    if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
     try {
-      if (sessionStorage.getItem('hero-seen')) return;
+      if (!reload && sessionStorage.getItem('hero-seen')) return;
       sessionStorage.setItem('hero-seen','1');
-    } catch { return; }
-    if (location.hash || performance.getEntriesByType('navigation')[0]?.type === 'reload' ||
-        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    } catch {
+      // Storage can be blocked. The homepage intro still works without it.
+    }
   }
 
   const intro=document.createElement('dialog');
