@@ -1,0 +1,7 @@
+flowchart TB
+UI[Next.js scanner] --> API[FastAPI prediction route]
+API --> Pre[OpenCV preprocessing] --> Infer[TensorFlow inference]
+Loader[Model loader] --> Infer
+Infer --> Grad[Grad-CAM] & Cal[Calibration]
+Grad & Cal --> Response[Forensic report]
+Train[Robustness evaluation] -.-> Cal
