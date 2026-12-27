@@ -1,0 +1,7 @@
+flowchart LR
+Campaign[Choose realm] --> Chamber[Enter chamber] --> Plate[Inspect property plate]
+Plate --> Cast[Use Physics Theft] --> Carry[Carry property] --> Transfer[Cast again to transfer] --> Cross{Path cleared?}
+Cross -->|No| Plate
+Cross -->|Yes| Exit[Reach exit] --> Next{Realm complete?}
+Next -->|No| Chamber
+Next -->|Yes| Campaign
