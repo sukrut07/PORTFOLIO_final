@@ -1,0 +1,8 @@
+flowchart LR
+Launch[Select ship] --> Flight[Apply thrust and gravity]
+Flight --> Dodge[Steer past hazards] --> Collision{Impact?}
+Collision -->|Yes| Hull[Reduce hull] --> Alive{Hull remaining?}
+Alive -->|No| Save[Save high score] --> Summary[Run summary]
+Alive -->|Yes| Flight
+Collision -->|No| Collect[Collect pickups] --> Upgrade[Upgrade ship] --> Flight
+Summary -->|Retry| Launch
