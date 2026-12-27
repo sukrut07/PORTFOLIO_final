@@ -1,0 +1,7 @@
+flowchart TB
+Client[Field dashboard] --> API[FastAPI]
+API --> Fields[Farmer routes] & Crops[Crop routes] & Reports[Analytics routes] & Feedback[Feedback routes]
+Fields & Feedback <--> DB[(Field records)]
+Crops --> Engine[Hybrid scoring]
+Region[Regional rules] & ONNX[ONNX model] --> Engine
+DB --> Reports
