@@ -1,8 +1,7 @@
 const githubUser = "sukrut07";
 const featuredProjectContainer = document.querySelector("#featured-projects-container");
 const moreProjectList = document.querySelector("#more-project-list") || document.querySelector("#project-list");
-const kpiProjectGrid = document.querySelector("#projects-kpi-grid");
-const contactModal = document.querySelector("#contact-modal");
+
 const projectModal = document.querySelector("#project-modal");
 const certLightboxModal = document.querySelector("#cert-lightbox-modal");
 const experienceModal = document.querySelector("#experience-modal");
@@ -238,23 +237,12 @@ function openCaseStudyModal(project) {
   projectModal.hidden = false;
   document.body.classList.add("modal-open");
   const modalPanel = projectModal.querySelector(".modal-panel");
+  modalPanel.scrollTop = 0;
   modalPanel?.focus();
 }
 
 function getPipelineForProject(id) {
   const pipelines = {
-    "sentinel-ai": [
-      { title: "Ingestion", desc: "FastAPI stream + schema validation" },
-      { title: "Features", desc: "Velocity & behavioral embeddings" },
-      { title: "Ensemble ML", desc: "Isolation Forest + XGBoost" },
-      { title: "Scorecard", desc: "SHAP explainability dashboard" }
-    ],
-    "sanchay": [
-      { title: "DPR Ingestion", desc: "Multi-modal OCR & PDF parsing" },
-      { title: "Graph Agents", desc: "Compliance & finance agents" },
-      { title: "RAG Retrieval", desc: "Historical audit schedules" },
-      { title: "Audit Trail", desc: "Clause-verified scorecards" }
-    ],
     "sml-code-optimiser": [
       { title: "Code AST", desc: "Structural syntax tree parsing" },
       { title: "Complexity", desc: "Cyclomatic depth profiling" },
@@ -289,94 +277,6 @@ function closeProjectModal() {
   lastFocusedElement?.focus?.();
 }
 
-// ── Per-project icon SVG paths ──────────────────────────────────────────────
-const PROJECT_ICONS = {
-  "sentinel-ai": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-  "sanchay": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>`,
-  "sml-code-optimiser": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-  "gravity": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>`,
-  "paperloop": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10M23 14l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>`,
-  "the-debuggers-underwriting": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
-  "healthguard": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
-  "clubsync": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-  "attendance-management-system": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
-  "deepfake-detection": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>`,
-  "ecotechcycle-connect": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10M23 14l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>`,
-  "fixmyspot": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
-  "educore": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
-  "tracera": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
-  "manim-butterfly-curve": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`
-};
-
-// Fallback category icons
-const CATEGORY_ICONS = {
-  "ai-ml": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>`,
-  "full-stack": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
-  "computer-vision": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
-  "tools": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`
-};
-
-const ACCENT_COLORS = ["var(--lime)","var(--purple)","var(--pink)","var(--cyan)","var(--neon-orange)","var(--electric-blue)","var(--neon-mint)"];
-
-function createKpiProjectCard(project, index, isFeatured) {
-  const card = document.createElement("article");
-  card.className = isFeatured ? "proj-kpi-card featured" : "proj-kpi-card";
-  card.dataset.category = project.category;
-
-  const accent = project.badgeColor || ACCENT_COLORS[index % ACCENT_COLORS.length];
-  const iconSvg = PROJECT_ICONS[project.id] || CATEGORY_ICONS[project.category] || CATEGORY_ICONS["tools"];
-
-  const techTags = (project.technologies || [])
-    .slice(0, isFeatured ? 5 : 4)
-    .map((t) => `<span class="proj-kpi-tech">${t}</span>`)
-    .join("");
-
-  const githubBtn = project.githubUrl
-    ? `<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer"
-         class="proj-kpi-github"
-         aria-label="View GitHub repository for ${project.title}">
-         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-         GitHub
-       </a>`
-    : "";
-
-  const liveBtn = project.liveUrl
-    ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer"
-         class="proj-kpi-live"
-         aria-label="Open live demo for ${project.title}">
-         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-         Live Demo
-       </a>`
-    : "";
-
-  const caseStudyBtn = `<button type="button" class="proj-kpi-casestudy" data-open-casestudy="${project.id}"
-      aria-label="Open case study for ${project.title}">Case Study</button>`;
-
-  card.innerHTML = `
-    <div class="proj-kpi-top">
-      <span class="proj-kpi-num">${String(index + 1).padStart(2, "0")}</span>
-      <span class="proj-kpi-icon" style="background:${accent};" aria-hidden="true">${iconSvg}</span>
-    </div>
-    <div class="proj-kpi-body">
-      <span class="proj-kpi-category">${project.categoryLabel || ""}</span>
-      <h3 class="proj-kpi-title">${project.title}</h3>
-      <p class="proj-kpi-tagline">${project.tagline}</p>
-      <div class="proj-kpi-stack">${techTags}</div>
-    </div>
-    <div class="proj-kpi-actions">
-      ${githubBtn}
-      ${liveBtn}
-      ${caseStudyBtn}
-    </div>
-  `;
-
-  card.querySelector("[data-open-casestudy]")?.addEventListener("click", () => {
-    openCaseStudyModal(project);
-  });
-
-  return card;
-}
-
 function filterAndRenderProjects() {
   // Legacy containers (home page, other pages — ignored if not present)
   if (featuredProjectContainer) {
@@ -393,54 +293,7 @@ function filterAndRenderProjects() {
     const filteredMore = activeCategory === "all" ? more : more.filter((p) => p.category === activeCategory);
     moreProjectList.replaceChildren(...filteredMore.map(createMoreProjectCard));
   }
-
-  // ── Projects page — two-section KPI grid ──
-  if (kpiProjectGrid) {
-    const filtered = activeCategory === "all"
-      ? portfolioProjects
-      : portfolioProjects.filter((p) => p.category === activeCategory);
-
-    const featured = filtered.filter((p) => p.featured);
-    const engineering = filtered.filter((p) => !p.featured);
-
-    kpiProjectGrid.innerHTML = "";
-
-    // Featured section
-    if (featured.length) {
-      const featuredLabel = document.createElement("p");
-      featuredLabel.className = "proj-section-label";
-      featuredLabel.textContent = "Featured Systems";
-      kpiProjectGrid.appendChild(featuredLabel);
-
-      const featuredGrid = document.createElement("div");
-      featuredGrid.className = "proj-featured-grid";
-      featured.forEach((p, i) => featuredGrid.appendChild(createKpiProjectCard(p, i, true)));
-      kpiProjectGrid.appendChild(featuredGrid);
-    }
-
-    // Engineering projects section
-    if (engineering.length) {
-      const engLabel = document.createElement("p");
-      engLabel.className = "proj-section-label";
-      engLabel.textContent = "Engineering Projects";
-      kpiProjectGrid.appendChild(engLabel);
-
-      const engGrid = document.createElement("div");
-      engGrid.className = "proj-engineering-grid";
-      engineering.forEach((p, i) => engGrid.appendChild(createKpiProjectCard(p, featured.length + i, false)));
-      kpiProjectGrid.appendChild(engGrid);
-    }
-
-    // If all filtered to one category with no featured, show single grid
-    if (!featured.length && !engineering.length) {
-      const empty = document.createElement("p");
-      empty.style.cssText = "opacity:0.5;font-size:0.95rem;padding:40px 0;";
-      empty.textContent = "No projects in this category.";
-      kpiProjectGrid.appendChild(empty);
-    }
-  }
 }
-
 
 function setupCategoryFilters() {
   const filterButtons = document.querySelectorAll("[data-category-filter]");
@@ -448,7 +301,10 @@ function setupCategoryFilters() {
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => b.classList.remove("active"));
+      filterButtons.forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
       btn.classList.add("active");
       activeCategory = btn.dataset.categoryFilter;
       filterAndRenderProjects();
@@ -480,18 +336,7 @@ function setupAccordions() {
 }
 
 function openModal() {
-  if (!contactModal) return;
-  lastFocusedElement = document.activeElement;
-  contactModal.hidden = false;
-  document.body.classList.add("modal-open");
-  contactModal.querySelector(".modal-panel")?.focus();
-}
-
-function closeModal() {
-  if (!contactModal) return;
-  contactModal.hidden = true;
-  document.body.classList.remove("modal-open");
-  lastFocusedElement?.focus?.();
+  import('./assets/contact-stack.js?v=2').then(module => module.openContact());
 }
 
 function openCertModal(title, category, meta, certSrc, docSrc) {
@@ -854,15 +699,172 @@ function closeSkillModal() {
   }
 }
 
+// Grow the stems behind the label without changing the dock's layout.
+function setupOvergrow(button) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let garden = null;
+  let items = [];
+  let cleanupTimer = 0;
+
+  function stopAll() {
+    clearTimeout(cleanupTimer);
+    cleanupTimer = 0;
+    for (const item of items) item.anim?.cancel();
+  }
+
+  function currentProgress(item) {
+    const cs = getComputedStyle(item.el);
+    if (item.kind === 'vine') {
+      const off = parseFloat(cs.strokeDashoffset);
+      return Number.isFinite(off) ? Math.max(0, Math.min(1, 1 - off)) : 0;
+    }
+    const m = cs.transform;
+    if (!m || m === 'none') return 1;
+    const match = m.match(/matrix\(([^)]+)\)/);
+    if (!match) return 0;
+    const [a, b] = match[1].split(',').map(Number);
+    return Math.max(0, Math.min(1, Math.hypot(a, b)));
+  }
+
+  function buildGarden(seed) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 134 44');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    const stem = (path, delay) => `<path class="vine" data-delay="${delay}" data-dur="480" d="${path}" pathLength="1"/>`;
+    const leaf = (x, y, angle, delay) => `<g transform="translate(${x} ${y}) rotate(${angle})">
+      <path class="bud" data-delay="${delay}" data-dur="260" fill="#309652" stroke="#18532d" stroke-width=".5" d="M0 0Q-6 -4 0 -9Q5 -4 0 0"/></g>`;
+    const bloom = (x, y, delay) => `<g transform="translate(${x} ${y})"><g class="bud" data-delay="${delay}" data-dur="260">
+      ${[0, 72, 144, 216, 288].map(a => `<ellipse transform="rotate(${a})" cy="-3.2" rx="2" ry="3" fill="#fff5dc"/>`).join('')}
+      <circle r="1.9" fill="#ffba27"/></g></g>`;
+    svg.innerHTML = [0, 1].map(side => {
+      const start = side ? 134 - seed : seed;
+      const delay = side * 65;
+      return `<g transform="${side ? 'translate(134 0) scale(-1 1)' : 'translate(0 0)'}">
+        ${stem(`M${start} 44 Q54 34 33 38 C12 42 19 25 8 20`, delay)}
+        ${stem('M16 30 Q10 13 23 9 T45 7', delay + 310)}
+        ${stem('M34 38 Q27 30 22 33', delay + 205)}
+        ${leaf(45, 37, -55, delay + 195)}${leaf(30, 38, 68, delay + 275)}
+        ${leaf(16, 30, -78, delay + 370)}${leaf(15, 17, 65, delay + 510)}
+        ${leaf(26, 8, -65, delay + 610)}${leaf(35, 6, 120, delay + 680)}
+        ${bloom(8, 20, delay + 475)}${bloom(22, 33, delay + 635)}${bloom(45, 7, delay + 790)}
+      </g>`;
+    }).join('');
+    return svg;
+  }
+
+  function grow(event) {
+    if (reduced.matches) return;
+    if (garden && !cleanupTimer && event.type !== 'pointerdown') return;
+
+    if (garden && cleanupTimer && event.type !== 'pointerdown') {
+      const states = items.map(it => ({ ...it, p: currentProgress(it) }));
+      stopAll();
+      items = states.map(it => {
+        const { el, delay, dur, kind, p } = it;
+        const from = kind === 'vine' ? { strokeDashoffset: 1 - p } : { transform: `scale(${p})`, transformOrigin: '0 0' };
+        const to = kind === 'vine' ? { strokeDashoffset: 0 } : { transform: 'scale(1)', transformOrigin: '0 0' };
+        const rem = Math.max(80, Math.round((1 - p) * dur));
+        const wait = p > 0.01 ? 0 : Math.max(0, Math.round(delay * 0.45));
+        const anim = el.animate([from, to], {
+          duration: rem,
+          delay: wait,
+          fill: 'both',
+          easing: kind === 'vine' ? 'cubic-bezier(0.22, 1, 0.36, 1)' : 'cubic-bezier(0.2, 1.5, 0.5, 1)'
+        });
+        return { el, delay, dur, end: delay + dur, kind, anim };
+      });
+      return;
+    }
+
+    stopAll();
+    garden?.remove();
+    const rect = button.getBoundingClientRect();
+    const seed = event.type === 'pointerdown'
+      ? Math.max(12, Math.min(122, (event.clientX - rect.left) * 134 / rect.width)) : 67;
+    garden = buildGarden(seed);
+    button.append(garden);
+    items = [...garden.querySelectorAll('.vine, .bud')].map(el => {
+      const kind = el.classList.contains('vine') ? 'vine' : 'bud';
+      const delay = Number(el.dataset.delay || 0);
+      const dur = Number(el.dataset.dur || 300);
+      const frames = kind === 'vine'
+        ? [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }]
+        : [{ transform: 'scale(0)', transformOrigin: '0 0' }, { transform: 'scale(1)', transformOrigin: '0 0' }];
+      const anim = el.animate(frames, {
+        duration: dur,
+        delay,
+        fill: 'both',
+        easing: kind === 'vine' ? 'cubic-bezier(0.22, 1, 0.36, 1)' : 'cubic-bezier(0.2, 1.5, 0.5, 1)'
+      });
+      return { el, delay, dur, end: delay + dur, kind, anim };
+    });
+  }
+
+  function clear() {
+    if (!garden || cleanupTimer) return;
+    const activeGarden = garden;
+    const states = items.map(it => ({ ...it, p: currentProgress(it) }));
+    stopAll();
+    const maxEnd = Math.max(0, ...states.filter(s => s.p > 0.005).map(s => s.end));
+    let finishAt = 0;
+
+    items = states.map(it => {
+      const { el, delay, dur, end, kind, p } = it;
+      if (p <= 0.005) {
+        if (kind === 'vine') el.style.strokeDashoffset = '1';
+        else el.style.transform = 'scale(0)';
+        return { el, delay, dur, end, kind, anim: null };
+      }
+      const backDelay = Math.max(0, Math.round((maxEnd - end) * 0.72));
+      const backDur = Math.max(85, Math.round(p * dur * 0.72));
+      finishAt = Math.max(finishAt, backDelay + backDur);
+      const from = kind === 'vine' ? { strokeDashoffset: 1 - p } : { transform: `scale(${p})`, transformOrigin: '0 0' };
+      const to = kind === 'vine' ? { strokeDashoffset: 1 } : { transform: 'scale(0)', transformOrigin: '0 0' };
+      const anim = el.animate([from, to], {
+        duration: backDur,
+        delay: backDelay,
+        fill: 'both',
+        easing: 'cubic-bezier(0.4, 0, 0.6, 1)'
+      });
+      return { el, delay, dur, end, kind, anim };
+    });
+
+    cleanupTimer = setTimeout(() => {
+      cleanupTimer = 0;
+      if (garden === activeGarden) {
+        activeGarden.remove();
+        garden = null;
+        items = [];
+      }
+    }, finishAt + 40);
+  }
+
+  button.addEventListener('pointerenter', grow);
+  button.addEventListener('pointerdown', grow);
+  button.addEventListener('focus', grow);
+  button.addEventListener('pointerleave', clear);
+  button.addEventListener('blur', clear);
+}
+
 // Complete modal setup with keyboard focus trap
 function setupModals() {
-  document.querySelectorAll("[data-open-modal]").forEach((button) => {
-    button.addEventListener("click", openModal);
-  });
+  document.querySelectorAll('.navbar .touch-button').forEach(setupOvergrow);
+  const triggers = '[data-open-modal], a[href="contact.html"], a[href="#contact"]';
+  document.querySelectorAll(triggers).forEach(el=>el.setAttribute('aria-haspopup','dialog'));
+  document.addEventListener('click', event=>{
+    if(!event.target.closest(triggers))return;
+    event.preventDefault();
+    openModal();
+  },true);
+  if(location.hash==='#contact'){
+    history.replaceState(null,'',location.pathname+location.search);
+    openModal();
+  }
 
   document.querySelectorAll("[data-close-modal]").forEach((button) => {
     button.addEventListener("click", () => {
-      closeModal();
+
       closeProjectModal();
       closeExperienceModal();
       closeSkillModal();
@@ -929,7 +931,7 @@ function setupModals() {
   });
 
   document.addEventListener("keydown", (event) => {
-    const isContactOpen = contactModal && !contactModal.hidden;
+
     const isProjectOpen = projectModal && !projectModal.hidden;
     const isCertOpen = certLightboxModal && !certLightboxModal.hidden;
     const isExpOpen = experienceModal && !experienceModal.hidden;
@@ -937,7 +939,7 @@ function setupModals() {
     const isSkillOpen = skillModal && !skillModal.hidden;
 
     if (event.key === "Escape") {
-      if (isContactOpen) closeModal();
+
       if (isProjectOpen) closeProjectModal();
       if (isCertOpen) closeCertModal();
       if (isExpOpen) closeExperienceModal();
@@ -946,8 +948,8 @@ function setupModals() {
     }
 
     // Modal Focus Trap
-    if (event.key === "Tab" && (isContactOpen || isProjectOpen || isCertOpen || isExpOpen || isSkillOpen)) {
-      const activeModal = isContactOpen ? contactModal : isProjectOpen ? projectModal : isCertOpen ? certLightboxModal : isExpOpen ? experienceModal : skillModal;
+    if (event.key === "Tab" && (isProjectOpen || isCertOpen || isExpOpen || isSkillOpen)) {
+      const activeModal = isProjectOpen ? projectModal : isCertOpen ? certLightboxModal : isExpOpen ? experienceModal : skillModal;
       const focusables = activeModal.querySelectorAll(
         'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
       );
@@ -995,7 +997,7 @@ function setupDynamicProfile() {
   const rolePrefix = document.querySelector("#role-prefix");
   const tagline = document.querySelector("#profile-tagline");
 
-  if (!rolePlacard) return;
+  if (!rolePlacard || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const states = [
     {
@@ -1058,274 +1060,6 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
-}
-
-function setupSpotifyControl() {
-  const navbar = document.querySelector(".navbar");
-  const touchButton = document.querySelector(".touch-button");
-  if (!navbar) return;
-
-  // Forcibly remove any legacy theme-toggle element
-  document.querySelectorAll(".theme-toggle").forEach((el) => el.remove());
-
-  // Locate existing navbar button or dynamically inject it
-  let button = document.querySelector("#spotify-nav-btn");
-  if (!button && touchButton) {
-    button = document.createElement("button");
-    button.className = "spotify-nav-btn";
-    button.type = "button";
-    button.id = "spotify-nav-btn";
-    button.title = "Music Player - Timeless";
-    button.setAttribute("aria-label", "Music Player - Timeless");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-haspopup", "dialog");
-    button.innerHTML = `
-      <svg class="nav-vinyl-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" fill="#18181b" stroke="currentColor" stroke-width="2"/>
-        <circle cx="12" cy="12" r="6.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1.5" opacity="0.65"/>
-        <circle cx="12" cy="12" r="3.2" fill="#1db954" stroke="currentColor" stroke-width="1"/>
-        <circle cx="12" cy="12" r="1" fill="#18181b"/>
-      </svg>
-    `;
-    touchButton.insertAdjacentElement("beforebegin", button);
-  }
-
-  if (!button) return;
-
-  // Ensure button has minimal vinyl icon
-  button.title = "Music Player - Timeless";
-  button.setAttribute("aria-label", "Music Player - Timeless");
-  button.innerHTML = `
-    <svg class="nav-vinyl-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" fill="#18181b" stroke="currentColor" stroke-width="2"/>
-      <circle cx="12" cy="12" r="6.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1.5" opacity="0.65"/>
-      <circle cx="12" cy="12" r="3.2" fill="#1db954" stroke="currentColor" stroke-width="1"/>
-      <circle cx="12" cy="12" r="1" fill="#18181b"/>
-    </svg>
-  `;
-
-  // HTML5 audio element
-  let audio = document.querySelector("#vinyl-audio-player");
-  if (!audio) {
-    audio = document.createElement("audio");
-    audio.id = "vinyl-audio-player";
-    audio.src = "assets/timeless.mp3";
-    audio.preload = "metadata";
-    audio.loop = true;
-    // Initial volume set to ~8% (subtle background ambience)
-    audio.volume = 0.08;
-    document.body.appendChild(audio);
-  }
-
-  // Floating Dynamic Island vinyl player panel
-  let panel = document.querySelector("#spotify-island-panel");
-  if (!panel) {
-    panel = document.createElement("div");
-    panel.id = "spotify-island-panel";
-    panel.className = "vinyl-player-panel";
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "Vinyl Player - Timeless");
-    panel.hidden = true;
-    panel.innerHTML = `
-      <div class="vinyl-player-header">
-        <div class="vinyl-header-status">
-          <span class="vinyl-status-dot"></span>
-          <span class="vinyl-status-text" id="vinyl-status-text">READY</span>
-        </div>
-        <button type="button" class="vinyl-close-btn" id="vinyl-close-btn" aria-label="Close music player">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="vinyl-player-main">
-        <div class="vinyl-disc-wrap">
-          <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
-            <div class="vinyl-groove-ring ring-1"></div>
-            <div class="vinyl-groove-ring ring-2"></div>
-            <div class="vinyl-center-label">
-              <img src="assets/timeless_cover.png" alt="" class="vinyl-center-img" />
-              <div class="vinyl-spindle-hole"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="vinyl-track-info">
-          <div class="vinyl-track-title" title="Timeless">Timeless</div>
-          <div class="vinyl-track-artist" title="The Weeknd & Playboi Carti">The Weeknd &amp; Playboi Carti</div>
-          <div class="vinyl-controls-bar">
-            <button type="button" class="vinyl-play-btn" id="vinyl-play-btn" aria-label="Play Timeless">
-              <svg class="icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
-              <svg class="icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
-                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-              </svg>
-              <span class="play-btn-label" id="vinyl-play-label">Play</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="vinyl-volume-row">
-        <svg class="volume-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        </svg>
-        <input type="range" class="vinyl-volume-slider" id="vinyl-volume-slider" min="0" max="100" value="8" step="1" aria-label="Volume level" />
-        <span class="volume-value" id="vinyl-volume-value">8%</span>
-      </div>
-    `;
-    document.body.appendChild(panel);
-  }
-
-  // Prevent duplicate binding
-  if (button.dataset.bound === "true") return;
-  button.dataset.bound = "true";
-
-  let isPanelOpen = false;
-  const statusText = panel.querySelector("#vinyl-status-text");
-  const playBtn = panel.querySelector("#vinyl-play-btn");
-  const playLabel = panel.querySelector("#vinyl-play-label");
-  const iconPlay = panel.querySelector(".icon-play");
-  const iconPause = panel.querySelector(".icon-pause");
-  const closeBtn = panel.querySelector("#vinyl-close-btn");
-  const volumeSlider = panel.querySelector("#vinyl-volume-slider");
-  const volumeValue = panel.querySelector("#vinyl-volume-value");
-
-  // Keep volume slider synchronized with audio.volume
-  if (volumeSlider && volumeValue) {
-    volumeSlider.value = Math.round(audio.volume * 100);
-    volumeValue.textContent = `${volumeSlider.value}%`;
-
-    volumeSlider.addEventListener("input", (e) => {
-      const val = parseFloat(e.target.value);
-      const clamped = Math.max(0, Math.min(100, isNaN(val) ? 8 : val));
-      audio.volume = clamped / 100;
-      volumeValue.textContent = `${Math.round(clamped)}%`;
-    });
-  }
-
-  const updatePlayStateUI = (isPlaying) => {
-    if (isPlaying) {
-      button.classList.add("is-playing");
-      panel.classList.add("is-playing");
-      if (statusText) statusText.textContent = "PLAYING";
-      if (iconPlay) iconPlay.style.display = "none";
-      if (iconPause) iconPause.style.display = "block";
-      if (playLabel) playLabel.textContent = "Pause";
-      playBtn?.setAttribute("aria-label", "Pause Timeless");
-    } else {
-      button.classList.remove("is-playing");
-      panel.classList.remove("is-playing");
-      if (statusText) statusText.textContent = "PAUSED";
-      if (iconPlay) iconPlay.style.display = "block";
-      if (iconPause) iconPause.style.display = "none";
-      if (playLabel) playLabel.textContent = "Play";
-      playBtn?.setAttribute("aria-label", "Play Timeless");
-    }
-  };
-
-  // Audio lifecycle events
-  audio.addEventListener("play", () => updatePlayStateUI(true));
-  audio.addEventListener("pause", () => updatePlayStateUI(false));
-  audio.addEventListener("ended", () => {
-    if (!audio.loop) updatePlayStateUI(false);
-  });
-  audio.addEventListener("error", () => {
-    if (statusText) {
-      statusText.textContent = "ASSET ERROR";
-      statusText.style.color = "var(--pink)";
-    }
-    console.error("Audio failed to load from assets/timeless.mp3");
-  });
-
-  const positionPanel = () => {
-    if (!button || !panel) return;
-    const rect = button.getBoundingClientRect();
-    if (window.innerWidth <= 640) {
-      panel.style.top = `${Math.round(rect.bottom + 8)}px`;
-      panel.style.right = "12px";
-      panel.style.left = "12px";
-      panel.style.width = "auto";
-    } else {
-      panel.style.top = `${Math.round(rect.bottom + 8)}px`;
-      const rightMargin = Math.max(16, window.innerWidth - rect.right);
-      panel.style.right = `${rightMargin}px`;
-      panel.style.left = "auto";
-      panel.style.width = "320px";
-    }
-  };
-
-  window.addEventListener("resize", () => {
-    if (isPanelOpen) positionPanel();
-  });
-
-  const openPanel = () => {
-    positionPanel();
-    isPanelOpen = true;
-    panel.hidden = false;
-    panel.classList.add("active");
-    button.setAttribute("aria-expanded", "true");
-    // Notice: Opening the panel does NOT automatically play music.
-  };
-
-  const closePanel = () => {
-    isPanelOpen = false;
-    panel.classList.remove("active");
-    button.setAttribute("aria-expanded", "false");
-    setTimeout(() => {
-      if (!isPanelOpen) panel.hidden = true;
-    }, 200);
-    // Notice: Closing the panel does NOT stop or restart the music.
-  };
-
-  // Clicking navbar music button toggles panel
-  button.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (isPanelOpen) {
-      closePanel();
-    } else {
-      openPanel();
-    }
-  });
-
-  // Explicit Play / Pause button click
-  playBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (audio.paused) {
-      audio.play().catch((err) => {
-        console.warn("Audio playback prevented:", err);
-      });
-    } else {
-      audio.pause();
-    }
-  });
-
-  // Close button inside panel
-  closeBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    closePanel();
-    button.focus();
-  });
-
-  // Click outside to close
-  document.addEventListener("click", (e) => {
-    if (isPanelOpen && !panel.contains(e.target) && !button.contains(e.target)) {
-      closePanel();
-    }
-  });
-
-  // Escape key to close
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isPanelOpen) {
-      closePanel();
-      button.focus();
-    }
-  });
 }
 
 function setupImagePerformance() {
@@ -1608,7 +1342,8 @@ function setupSkillsDashboard() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  setupSpotifyControl();
+  setupHeader();
+  setupShowcase();
   setupActiveNavigation();
   setupAccordions();
   setupModals();
@@ -1622,3 +1357,119 @@ document.addEventListener("DOMContentLoaded", () => {
   filterAndRenderProjects();
   setupSkillsDashboard();
 });
+
+function setupHeader() {
+  const menu = document.querySelector(".more");
+  const trigger = menu.querySelector("summary");
+  const panel = menu.querySelector("div");
+  const mobile = matchMedia("(max-width: 860px)");
+  const primary = document.querySelectorAll(".primary > a");
+  function arrangeLinks() {
+    menu.open = false;
+    if (mobile.matches) panel.prepend(...primary);
+    else menu.before(...primary);
+  }
+  arrangeLinks();
+  mobile.addEventListener("change", arrangeLinks);
+  // Adapted from Vanilla UI Kit Menu's trigger and outside-pointer handlers.
+  document.addEventListener("pointerdown", e => {
+    if (!e.composedPath().includes(menu)) menu.open = false;
+  });
+  menu.addEventListener("focusout", e => {
+    if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+  });
+  menu.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      menu.open = false;
+      trigger.focus();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      menu.open = true;
+      const links = [...panel.children];
+      const i = links.indexOf(e.target);
+      links[e.key === "ArrowDown" ? (i + 1) % links.length : (i <= 0 ? links.length : i) - 1].focus();
+    }
+  });
+}
+
+function setupShowcase() {
+  const previews = document.querySelector(".previews");
+  if (!previews) return;
+  for (const project of portfolioProjects.slice(0, 2)) {
+    const button = document.createElement("button");
+    button.className = "preview reveal";
+    button.setAttribute("aria-label", "Open case study for " + project.title);
+    button.innerHTML = `<span class="cover ${project.id}">
+      <img src="assets/${project.id}.svg" alt="">
+      <strong>${project.title}</strong><i aria-hidden="true">↗</i></span>
+      <small>${project.categoryLabel}</small>${project.tagline}`;
+    button.onclick = () => openCaseStudyModal(project);
+    previews.append(button);
+  }
+
+  const canvas = document.querySelector(".terrain canvas");
+  const ctx = canvas.getContext("2d");
+  const {sin, cos, exp} = Math;
+  let scene = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#f04b24";
+    ctx.beginPath();
+    ctx.arc(970, 342, 244, 0, Math.PI * 2);
+    ctx.fill();
+    // Project successive ridges back to front, clearing hidden points per column.
+    ctx.fillStyle = "#161615";
+    for (let x = 0; x < 1600; x += 6) {
+      const u = x / 1600;
+      const edge = Math.min(1, u * 6, (1 - u) * 8);
+      for (let j = 0; j < 165; j++) {
+        const z = j / 165;
+        const t = 10*u + scene*2;
+        const peak = (c, w) => exp(-(((u-c)/w)**2));
+        const h = 380*peak(.65+.14*sin(z*9+scene),.18) + 218*peak(.29+.13*cos(z*8),.14)
+          + 148*peak(.92,.1) + 53*sin(t*2+z*10) + 27*cos(t*4-z*16) + 15*sin(t*7+z*26);
+        const y = 730 + 338*z - h*(1-z**2) + 52*sin(z*13+t);
+        const fade = edge * Math.min(1, (165-j)/27);
+        if (j === 0) ctx.clearRect(x-3,y,6,1120-y);
+        const r = (.9 + 1.55*z + .65*cos(t+z*14)) * fade;
+        ctx.beginPath();
+        ctx.arc(x,y,r,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+  }
+  draw();
+  document.querySelector(".terrain button").onclick = () => {
+    scene = (scene + 1) % 3;
+    draw();
+    document.querySelector(".terrain figcaption span").textContent =
+      "Fig. 0" + (scene + 1) + " — " + ["Neural Terrain","Signal Ridge","Latent Valley"][scene];
+  };
+}
+
+// Decorative loops only. The name reel and user-controlled players manage their own playback.
+(() => {
+  const selector = '.masked-heading video[autoplay], .skills-wordmark video[autoplay], .cert-garden, .badge-heading video[autoplay]';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = new WeakSet();
+  function sync(video) {
+    if (document.hidden || reduced.matches || !visible.has(video)) video.pause();
+    else if (video.paused) video.play().catch(() => {});
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target;
+      if (entry.isIntersecting) visible.add(video);
+      else visible.delete(video);
+      sync(video);
+      if (!video.isConnected) observer.unobserve(video);
+    }
+  });
+  document.querySelectorAll(selector).forEach(video => observer.observe(video));
+  document.addEventListener('loadedmetadata', ({target}) => {
+    if (target.matches?.(selector)) observer.observe(target);
+  }, true);
+  const update = () => document.querySelectorAll(selector).forEach(sync);
+  document.addEventListener('visibilitychange', update);
+  reduced.addEventListener('change', update);
+})();
