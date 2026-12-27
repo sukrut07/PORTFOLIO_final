@@ -1,0 +1,5 @@
+flowchart LR
+Leaf[Leaflet map] & Form[Complaint generator] & Votes[Upvote button] --> Routes[Next.js routes]
+Middleware[Middleware] -.-> Routes
+Routes <--> DB[(Supabase)]
+DB --> Stats[Community charts]
