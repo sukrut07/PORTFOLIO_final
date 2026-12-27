@@ -1,0 +1,23 @@
+sequenceDiagram
+autonumber
+participant A as Resident
+participant B as React workspace
+participant C as Civic API
+participant D as Gemini
+participant E as Sandbox store
+A->>B: Describe a route condition
+opt Assisted draft
+B->>C: Request draft
+C->>D: Generate observation draft
+D-->>C: Suggested text
+C-->>B: Draft for review
+end
+B-->>A: Show uncertain details
+alt Consent given
+A->>B: Confirm audience
+B->>C: Submit reviewed note
+C->>E: Save observation
+C-->>B: Community update
+else Private
+B-->>A: Retain draft for editing
+end
