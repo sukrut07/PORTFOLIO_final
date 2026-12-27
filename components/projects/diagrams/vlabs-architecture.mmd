@@ -1,0 +1,5 @@
+flowchart TB
+Router[PlatformRouter] --> Tabs[CategoryTabs] & Cards[LabCard]
+Data[(labs.js)] --> Cards
+Cards --> Simulation[Experiment component] --> Math[Math.js]
+Math --> Three[Three.js scene] & Graph[Recharts plot]
