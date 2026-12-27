@@ -1,0 +1,6 @@
+flowchart LR
+UI[PyQt5 desktop] & CLI[Standalone scripts] --> Cam[OpenCV camera]
+Cam --> Enroll[add_faces.py] --> Data[(Face samples)]
+Data & Cam --> KNN[scikit-learn KNN]
+KNN --> CSV[(Daily CSV)] & Speech[Speech engine]
+CSV --> Viewer[Record viewer]
