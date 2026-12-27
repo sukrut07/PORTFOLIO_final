@@ -1,0 +1,18 @@
+sequenceDiagram
+autonumber
+participant A as Dashboard
+participant B as Monitor
+participant C as Rules
+participant D as AI adapter
+participant E as Citation parser
+loop Observations
+B->>C: Evaluate traffic
+C-->>B: Findings
+end
+opt Findings selected
+A->>B: Explain alert
+B->>D: Evidence and prompt
+D->>E: Generated summary
+E-->>B: Checked references
+B-->>A: Summary with evidence
+end
