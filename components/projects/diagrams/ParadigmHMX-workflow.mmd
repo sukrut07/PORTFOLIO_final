@@ -1,0 +1,7 @@
+flowchart TD
+Accounts[Account activity] & People[Employee events] --> Detect[Run detection rules] --> Hit{Rule hit?}
+Hit -->|No| Context[Keep as supporting context]
+Hit -->|Yes| Alert[Create alert] --> Triage{Escalate?}
+Triage -->|No| Review[Document alert review]
+Triage -->|Yes| Case[Open investigation]
+Case & Context --> Graph[Trace related entities] --> Evidence[Attach supporting records] --> Report[Compile audit report]
