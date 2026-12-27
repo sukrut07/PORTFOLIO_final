@@ -1,0 +1,7 @@
+flowchart LR
+Open[Open workspace link] --> Auth{Firebase session?}
+Auth -->|No| Login[Sign in] --> Auth
+Auth -->|Yes| Group[Resolve workspace group] --> Subscribe[Subscribe to live updates]
+Subscribe --> Event{Change}
+Event -->|Data| Render[Refresh workspace] --> Event
+Event -->|Switch group| Group
