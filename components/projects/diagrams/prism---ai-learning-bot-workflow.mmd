@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph guest["Public demo · /sample"]
+        G["React Trial<br/>Keep up to 50 answers"]
+        D["POST /api/pathway/demo<br/>Grade the answer history"]
+        T["Temporary check results<br/>Reset on refresh"]
+        G --> D --> T
+    end
+
+    subgraph privatePath["Signed-in workspace"]
+        W["React Career<br/>Set role or submit answer"]
+        A["POST /api/pathway/role<br/>POST /api/pathway/answer"]
+        S[("Account pathway<br/>Revision-checked writes")]
+        R["GET /api/pathway<br/>Read account progress"]
+        W --> A --> S --> R
+    end
+
+    subgraph engine["FastAPI · skills.py"]
+        E["Owner's evidence<br/>CodeLab attempts and Academy results"]
+        N["Build skill nodes<br/>Passed checks, labs and concept credit"]
+        C["Role coverage<br/>Average the scores on the role's route"]
+        P["Select a target<br/>Missed check, unfinished skill, then lowest score"]
+        F["Resolve prerequisites<br/>Require the first two checks of each parent"]
+        N --> C
+        N --> P --> F
+    end
+
+    T -->|Trial checks only| N
+    R -->|Saved checks and role| N
+    R --> E --> N
+    C --> M["React SkillMap<br/>Skill scores, role coverage and next action"]
+    F -->|Focus and reason| M
