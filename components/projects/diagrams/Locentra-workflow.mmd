@@ -1,0 +1,6 @@
+flowchart TD
+Layout[Place anchors and target] --> Config[Configure motion and noise] --> Simulation[Generate one shared range dataset]
+Simulation --> Raw[Nonlinear least squares] & Robust[Huber robust estimation]
+Raw --> A[Raw estimate] & B[Kalman filtered NLS]
+Robust --> C[Robust estimate] & D[Kalman filtered Huber]
+A & B & C & D --> Error[Compare with known position] --> Metrics[Review error and trajectory plots]
