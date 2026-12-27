@@ -1,0 +1,20 @@
+#skill-logos{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));align-items:center;min-width:0;overflow:hidden;color:#ccc;container-type:size}
+.logoloop{position:relative;overflow:clip;padding-block:var(--logoloop-pad,0);cursor:grab;touch-action:pan-y pinch-zoom}
+.logoloop[data-dragging]{cursor:grabbing}
+.logoloop__track{position:relative;display:flex;width:max-content;will-change:transform;user-select:none}
+.logoloop__list{display:flex;align-items:center;list-style:none;padding:0;margin:0}
+.logoloop__item{position:relative;flex:none;margin-right:clamp(18px,3cqw,44px);font-size:min(32px,31cqh);line-height:0}
+.logoloop[data-intro] .logoloop__item{opacity:0}
+.logoloop__content,.logoloop__node{display:inline-flex;align-items:center;transition:opacity .18s,color .18s,transform .2s}
+.logoloop__content{opacity:.5}
+@media (hover:hover) {
+  .logoloop__item:hover .logoloop__content{opacity:1;color:var(--logoloop-item-color)}
+  .logoloop__item:hover .logoloop__node{transform:scale(1.16)}
+}
+@media(prefers-reduced-motion:reduce){.logoloop__node,.logoloop__content{transition:none}}
+.logoloop__node .brand-mark {position:relative;display:inline-flex}
+.logoloop__node .brand-mark img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
+@media (hover:hover) {
+  .logoloop__item:hover .brand-mark img {opacity:1}
+  .logoloop__item:hover .brand-mark svg {opacity:0}
+}
