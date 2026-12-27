@@ -30,11 +30,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Computational methods and algorithms that learn statistical patterns from historical data to make automated predictions, classifications, or decisions without explicit rule programming.",
     application: "Used across modern intelligent software for credit scoring, churn prediction, recommendation systems, automated medical screening, and fraud prevention.",
-    example: "Applied in Sentinel to engineer multi-stage predictive pipelines detecting fraudulent and anomalous transaction behavior.",
+    example: null,
     description: "Supervised and unsupervised modeling, predictive analytics & anomaly detection pipelines.",
     tags: ["Supervised", "Unsupervised", "Pipelines"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-deep-learning",
@@ -58,11 +58,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Python's foundational open-source machine learning library providing efficient, production-tested tools for classification, regression, clustering, and data preprocessing.",
     application: "Industry standard for training baseline tabular models, hyperparameter grid tuning, computing validation metrics, and building automated ML pipelines.",
-    example: "Utilized in Sentinel and HealthGuard for cross-validated model estimators, data scaling pipelines, and performance evaluation metrics.",
+    example: null,
     description: "Tabular classifiers, regression estimators, hyperparameter tuning & evaluation metrics.",
     tags: ["Estimators", "GridSearchCV", "Pipelines"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-pytorch",
@@ -86,11 +86,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "An optimized gradient boosted decision tree library designed for high computational speed, cache efficiency, and regularized loss formulations.",
     application: "The gold standard for tabular data prediction problems, financial fraud risk scoring, customer lifetime value modeling, and competitive data science.",
-    example: "Trained regularized gradient boosted decision trees in Sentinel to classify high-risk synthetic transaction patterns with low false-positive rates.",
+    example: null,
     description: "Gradient boosted decision trees, regularized loss formulation & probability calibration.",
     tags: ["Gradient Boosting", "Trees", "Ensembles"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-lightgbm",
@@ -100,11 +100,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "A high-performance gradient boosting framework developed by Microsoft that utilizes leaf-wise tree splitting and histogram-based feature binning.",
     application: "Essential for massive, high-velocity datasets where low memory footprint and fast inference latency are mission-critical.",
-    example: "Evaluated in Sentinel for high-throughput transaction classification, optimizing training speed on skewed datasets.",
+    example: null,
     description: "Fast leaf-wise tree splitting for high-velocity tabular transaction classification.",
     tags: ["Leaf-Wise", "Boosting", "Fast Inference"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-anomaly-detection",
@@ -114,11 +114,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Unsupervised and semi-supervised techniques designed to isolate rare observations, behavioral outliers, and patterns that deviate from normal baseline data.",
     application: "Critical in financial fraud monitoring, network intrusion defense, medical screening, and predictive machinery maintenance.",
-    example: "Deployed Isolation Forest algorithms in Sentinel to isolate multi-dimensional outliers in high-volume transaction feeds without labeled fraud data.",
+    example: null,
     description: "Unsupervised Isolation Forest algorithms isolating non-linear financial transaction outliers.",
     tags: ["Isolation Forest", "Outlier Flagging", "Risk Scoring"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-feature-engineering",
@@ -128,11 +128,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "The process of using domain knowledge to extract, transform, combine, and scale raw data variables into informative mathematical representations.",
     application: "Dramatically boosts machine learning model accuracy by transforming raw timestamps, geolocations, and categorical identifiers into high-signal predictors.",
-    example: "Engineered transaction velocity metrics, cyclical time encodings, and user spending deviation ratios in Sentinel.",
+    example: null,
     description: "Velocity metrics, mathematical encodings, coordinate deviation modeling & normalization.",
     tags: ["Encoding", "Scaling", "Feature Extraction"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-model-evaluation",
@@ -142,7 +142,7 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Rigorous quantitative assessment of predictive models using statistical metrics beyond simple accuracy to evaluate true generalization.",
     application: "Enables ML engineers to prevent data leakage, evaluate class imbalances, and calibrate decision thresholds for production deployment.",
-    example: "Assessed precision-recall trade-offs, ROC-AUC curves, confusion matrices, and stratified F1-scores in HealthGuard and Sentinel.",
+    example: null,
     description: "Precision-recall curves, ROC-AUC, confusion matrices, F1-scores & cross-validation.",
     tags: ["ROC-AUC", "F1-Score", "Confusion Matrix"],
     repoUrl: "https://github.com/sukrut07/HealthGuard",
@@ -184,11 +184,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Machine learning algorithms that discover underlying patterns, cluster groupings, and distribution anomalies from unlabelled datasets without ground-truth targets.",
     application: "Widely used for customer behavioral segmentation, dimensional reduction, anomaly detection, data drift analysis, and recommendation clustering.",
-    example: "Applied unsupervised Isolation Forest and density modeling in Sentinel to isolate high-risk transaction outliers without prior fraud labels.",
+    example: null,
     description: "Clustering, density estimation, unsupervised anomaly discovery & dimensionality reduction.",
     tags: ["Clustering", "Outlier Analysis", "Density"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-supervised-learning",
@@ -198,11 +198,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Training predictive models on ground-truth labeled datasets to learn mapping functions between input features and target classes or continuous values.",
     application: "Underpins regression prediction, binary/multi-class classification, risk scoring, fraud detection, and biometric classification.",
-    example: "Trained supervised gradient boosting and random forest classifiers on labeled transaction datasets in Sentinel to detect fraudulent patterns.",
+    example: null,
     description: "Regression models, decision boundaries, cross-validation & labeled classification pipelines.",
     tags: ["Classification", "Regression", "Supervised Training"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
 
   // ==========================================
@@ -318,11 +318,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "A high-level, expressive general-purpose programming language celebrated for clean syntax, versatile libraries, and supreme dominance in AI/ML.",
     application: "The core language for data engineering, scientific computing, deep learning research, computer vision pipelines, automation, and backend APIs.",
-    example: "Primary language across Sukrut's portfolio: powering ML in Sentinel, computer vision in Gravity, and data pipelines across projects.",
+    example: null,
     description: "Core language for ML engineering, computer vision, data pipelines, automation & APIs.",
     tags: ["Scientific Python", "OOP", "Async", "Core"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-cpp",
@@ -346,7 +346,7 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "The core programming language of the World Wide Web, featuring an asynchronous event-driven runtime across web browsers and Node.js environments.",
     application: "Developing dynamic web user interfaces, full-stack microservices, real-time client-server communication, and single-page applications.",
-    example: "Authored asynchronous fetch workflows, DOM interactions, and client-side logic in Attendance-Demo and this portfolio.",
+    example: null,
     description: "Modern asynchronous workflows, DOM manipulation, Promises, modules & event handling.",
     tags: ["Async/Await", "DOM", "ES6+"],
     repoUrl: "https://github.com/sukrut07/Attendance-management-system-demo",
@@ -388,7 +388,7 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "The foundational markup and styling standards of the modern web for structuring accessible semantic pages and responsive design systems.",
     application: "Crafting responsive layouts with CSS Grid and Flexbox, enforcing WCAG accessibility, handling media queries, and designing modern aesthetics.",
-    example: "Built the custom responsive neo-brutalist design system, CSS Grid layouts, and accessible semantic components for this portfolio and FixMySpot.",
+    example: null,
     description: "Accessible semantic structure, responsive CSS Grid/Flexbox & neo-brutalist styling.",
     tags: ["Semantic HTML", "Flexbox", "CSS Grid"],
     repoUrl: "https://github.com/sukrut07/FixMySpot",
@@ -420,11 +420,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Python's cornerstone data manipulation library providing high-performance DataFrame structures for tabular analysis and data wrangling.",
     application: "Crucial for filtering records, grouping aggregations, joining datasets, reshaping tables, handling missing values, and preprocessing features.",
-    example: "Processed raw tabular transaction logs, calculated rolling time-window statistics, and structured training records in Sentinel.",
+    example: null,
     description: "DataFrame manipulation, groupby aggregations, merge operations & CSV/JSON IO.",
     tags: ["DataFrames", "GroupBy", "Wrangling"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-numpy",
@@ -434,11 +434,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "The fundamental package for scientific computing in Python, providing multi-dimensional ndarrays and optimized C-based linear algebra operations.",
     application: "Powers vectorized computations, matrix operations, distance calculations, Fourier transforms, and numerical data manipulation in AI pipelines.",
-    example: "Leveraged for vectorized matrix operations, coordinate distance calculations, and fast numerical transforms in Sentinel and Gravity.",
+    example: null,
     description: "Multidimensional ndarrays, vectorized linear algebra operations & statistical methods.",
     tags: ["Vectorization", "Matrices", "Linear Algebra"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-eda",
@@ -448,11 +448,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "The systematic methodology of analyzing and summarizing datasets to uncover underlying structures, anomalies, and feature correlations.",
     application: "Enables engineers to identify data skewness, detect measurement errors, formulate predictive hypotheses, and choose suitable modeling architectures.",
-    example: "Diagnosed heavy-tailed transaction distributions, class imbalance, and correlated spending anomalies during development of Sentinel.",
+    example: null,
     description: "Uncovering data distributions, identifying correlation clusters & diagnosing skewness.",
     tags: ["Distributions", "Correlations", "Outliers"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-data-cleaning",
@@ -462,11 +462,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Identifying, filtering, and correcting corrupt, incomplete, duplicate, or misformatted records from raw datasets.",
     application: "Guarantees data integrity for production models by handling null value imputation, one-hot encoding, feature normalization, and schema validation.",
-    example: "Built automated preprocessing pipelines handling missing values, categorical encoding, and feature scaling in Sentinel.",
+    example: null,
     description: "Handling null values, deduplication, type casting & schema integrity enforcement.",
     tags: ["Imputation", "Deduplication", "Pipelines"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-statistics",
@@ -490,7 +490,7 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Graphical representation of multi-dimensional data, distributions, and model performance metrics using statistical visualization libraries.",
     application: "Diagnosing data skew, communicating feature correlations, illustrating precision-recall trade-offs, and building stakeholder dashboards.",
-    example: "Generated interactive ROC-AUC curves, confusion matrices, and clinical biomarker distributions in HealthGuard and Sentinel.",
+    example: null,
     description: "Statistical charting, distribution plots, ROC-AUC curves & interactive visual metrics.",
     tags: ["Matplotlib", "Seaborn", "Metric Charts"],
     repoUrl: "https://github.com/sukrut07/HealthGuard",
@@ -564,11 +564,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "A high-performance asynchronous Python web framework built on standard type hints, Starlette, and Pydantic data validation.",
     application: "Serving low-latency machine learning inference APIs, real-time data streaming, and automatically generating interactive OpenAPI documentation.",
-    example: "Engineered asynchronous prediction endpoints serving the machine learning model pipeline in Sentinel.",
+    example: null,
     description: "Asynchronous Python API routing, Pydantic type validation & OpenAPI documentation.",
     tags: ["Async Python", "Pydantic", "OpenAPI"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-rest-apis",
@@ -578,7 +578,7 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Representational State Transfer, a stateless software architectural style defining standards for web client-server communication over HTTP.",
     application: "Decoupling frontend client interfaces from backend servers using deterministic HTTP status codes and structured JSON schemas.",
-    example: "Designed structured JSON payloads, deterministic HTTP status codes, and route handlers across PaperLoop and Sentinel.",
+    example: null,
     description: "Deterministic HTTP status codes, structured JSON responses & payload validation.",
     tags: ["HTTP Verbs", "JSON Contracts", "Error Codes"],
     repoUrl: "https://github.com/sukrut07/paperloop",
@@ -620,7 +620,7 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Engineering fluid, mobile-first web layouts that adapt seamlessly across phone, tablet, laptop, and ultra-wide desktop viewports.",
     application: "Eliminating horizontal layout overflows, implementing fluid CSS Grid and Flexbox layouts, dynamic rem scaling, and touch-target optimization.",
-    example: "Engineered the fluid 7-column neo-brutalist grid layouts, mobile drawer navigation, and breakpoint rules across ClubSync and this portfolio.",
+    example: null,
     description: "Fluid grid systems, media queries, mobile-first layouts & touch-target optimization.",
     tags: ["Fluid Layouts", "Media Queries", "Mobile-First"],
     repoUrl: "https://github.com/sukrut07/clubsync",
@@ -729,8 +729,8 @@ const skillsData = [
     example: "Managed repositories, structured commit histories, and collaborated across all public projects at github.com/sukrut07.",
     description: "Feature branching, conventional commits, pull requests, issue triage & CI workflows.",
     tags: ["Branching", "Pull Requests", "Commit Standards"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-vscode",
@@ -782,7 +782,7 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Cloud platform engineered for frontend frameworks and static websites, providing automated Git deployments, edge caching, and preview channels.",
     application: "Deploying production web apps with zero-configuration build pipelines, SSL certificate management, custom domains, and edge DNS.",
-    example: "Deployed and maintained production live versions of ClubSync and this portfolio with continuous Git deployment integration.",
+    example: null,
     description: "Git integration continuous deployment, production domain routing & edge caching.",
     tags: ["CI/CD", "Production DNS", "Edge"],
     repoUrl: "https://github.com/sukrut07/clubsync",
@@ -827,8 +827,8 @@ const skillsData = [
     example: "Authored automated Python utility scripts for SVG asset processing, dataset formatting, and telemetry verification across projects.",
     description: "Batch scripts, automated file parsing, CLI utilities & pipeline orchestration.",
     tags: ["Batch Scripts", "CLI Utilities", "Automation"],
-    repoUrl: "https://github.com/sukrut07/sentinel",
-    repoName: "sentinel"
+    repoUrl: null,
+    repoName: null
   },
 
   // ==========================================
@@ -912,7 +912,7 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Mapping words, documents, or code into dense geometric vector spaces where semantic proximity correlates with cosine similarity distance.",
     application: "Powering semantic document retrieval, contextual recommendation engines, code deduplication, and grounding RAG pipelines against domain knowledge bases.",
-    example: "Architected semantic vector retrieval workflows in SANCHAY indexing official public development project documentation and sanction orders.",
+    example: null,
     description: "Dense vector spaces, cosine similarity, nearest-neighbor retrieval & semantic search.",
     tags: ["Cosine Similarity", "Dense Vectors", "Semantic Search"],
     repoUrl: null,
@@ -926,7 +926,7 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Autonomous reasoning architectures combining multi-step planning loops, tool calling, state transitions, and memory persistence.",
     application: "Automates multi-step developer workflows, compliance checks, automated research synthesis, and self-correcting validation pipelines.",
-    example: "Architected multi-step agent planning loops in SANCHAY with tool-calling capabilities for structured regulatory and financial verification.",
+    example: null,
     description: "Autonomous planning loops, tool routing, state transitions & multi-turn execution.",
     tags: ["Autonomous Planning", "Tool Calling", "Execution Loops"],
     repoUrl: null,
@@ -1004,11 +1004,11 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "A programmatic mathematical animation engine created by 3Blue1Brown for rendering precise vector math graphics and parametric curves.",
     application: "Creating rigorous scientific educational animations, visualizing complex mathematical concepts, and rendering geometric proofs.",
-    example: "Programmed mathematical animations rendering Temple Fay's parametric butterfly curve in Temple-Fay-s-Butterfly-curve-using-Manim.",
+    example: null,
     description: "Programmatic mathematical rendering of transcendental curves and harmonic motion.",
     tags: ["Math Visualization", "Parametric Curves", "Animation"],
-    repoUrl: "https://github.com/sukrut07/Temple-Fay-s-Butterfly-curve-using-Manim",
-    repoName: "Manim-Butterfly"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-2d-game-dev",
@@ -1085,8 +1085,8 @@ const skillsData = [
     example: "Practiced pull request reviews, reproducibility testing, clean commit conventions, and issue triage across collaborative projects.",
     description: "Asynchronous pull request reviews, reproducibility testing & issue triage workflows.",
     tags: ["Pull Requests", "Code Quality", "Collaboration"],
-    repoUrl: "https://github.com/sukrut07/PORTFOLIO_final",
-    repoName: "Portfolio"
+    repoUrl: null,
+    repoName: null
   },
   {
     id: "skill-documentation",
@@ -1096,7 +1096,7 @@ const skillsData = [
     evidence: "PROJECT-USED",
     explanation: "Writing clear, comprehensive explanations of system architectures, installation instructions, API specifications, and design rationale.",
     application: "Accelerating developer onboarding, ensuring system maintainability, enabling open-source adoption, and communicating engineering decisions.",
-    example: "Authored detailed README guides, system architecture diagrams, and endpoint specifications for projects like PaperLoop and Sentinel.",
+    example: null,
     description: "Detailed system architectures, API schemas, README guides & problem breakdowns.",
     tags: ["System Specs", "READMEs", "Architecture"],
     repoUrl: "https://github.com/sukrut07/paperloop",
