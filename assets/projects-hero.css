@@ -1,0 +1,73 @@
+/* Keep horizontal trackpad swipes out of browser history on Projects. */
+html, body, #project-gallery, .circular-carousel {overscroll-behavior-x:none}
+html, body {height:100dvh;min-height:0;overflow:hidden}
+main, .projects-cover {height:100%}
+.projects-cover {
+  display:grid;
+  grid-template-rows:clamp(52px,12dvh,136px) minmax(0,1fr);
+}
+.projects-cover .banner {
+  grid-template-rows:minmax(0,1fr);
+  grid-template-columns:calc(min(31vw,42dvh,476px) + 54px) minmax(0,1fr);
+}
+.projects-cover h1 {display:grid;place-items:center start;margin:0 27px;container-type:size}
+.projects-cover h1 svg {display:block;width:min(100cqw,355cqh);height:auto;overflow:visible}
+.projects-cover h1 path {cursor:grab;user-select:none;pointer-events:bounding-box;transition:filter 180ms ease-out,fill 180ms ease-out}
+body[data-page="projects"] .projects-cover h1 path:hover, body[data-page="projects"] .floating-letter path {
+  fill:#edff9c;
+  filter:drop-shadow(0 0 4px #ceff00) drop-shadow(0 0 13px #ceff00c9);
+  transition-duration:70ms;
+}
+@media (prefers-reduced-motion:reduce) {
+  .projects-cover h1 path {transition:none}
+}
+.letter-glitch {position:relative;width:100%;height:100%;overflow:hidden;background:#000}
+.letter-glitch-canvas {position:absolute;inset:0;display:block;width:100%;height:100%}
+.letter-glitch::after {content:"";position:absolute;inset:0;background:rgb(0 0 0 / 35%);pointer-events:none}
+@media(max-width:760px) {
+  .projects-cover .banner {grid-template-columns:42% minmax(0,1fr)}
+  .projects-cover h1 {margin:0 16px}
+  .projects-cover {grid-template-rows:clamp(48px,8.5dvh,84px) minmax(0,1fr)}
+}
+.projects-cover .banner {-webkit-user-select:none;user-select:none}
+.blob-box {position:relative;overflow:hidden;touch-action:none}
+.blob-cursor {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.blob-cursor-canvas {display:block;width:100%;height:100%}
+.blob-palette:not([hidden]) {
+  position:absolute;
+  top:50%;
+  right:clamp(6px,1.4vw,24px);
+  transform:translateY(-50%);
+  display:grid;
+  height:clamp(46px,85%,85px);
+  grid-auto-rows:minmax(0,1fr);
+  cursor:default;
+}
+.blob-palette button {
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:100%;
+  padding:0;
+  border:0;
+  background:none;
+  cursor:pointer;
+}
+.blob-palette button::before {
+  content:"";
+  height:min(11px,48%);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:var(--tint);
+  transition:transform .16s;
+}
+.blob-palette button:hover::before {transform:scale(1.2)}
+.blob-palette button[aria-pressed="true"]::before {outline:1px solid white;outline-offset:1.5px}
+
+#hero-title svg {touch-action:none}
+#hero-title path[data-dragging] {opacity:0;cursor:grabbing}
+.floating-letter {
+  position:fixed;z-index:2147483647;overflow:visible;pointer-events:none;
+  fill-rule:evenodd;will-change:transform;
+}
+
