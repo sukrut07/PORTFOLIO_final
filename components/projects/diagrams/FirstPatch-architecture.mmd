@@ -1,0 +1,10 @@
+flowchart TB
+UI[Next.js contributor workspace] --> Repos[Repository routes] & Issues[Issue routes] & Mentor[Mentor routes]
+Repos & Issues <--> DB[(SQLite repository context)]
+DB --> Mentor
+Mentor --> Model{Model route}
+Model -->|Local| Ollama[Ollama]
+Model -->|Hosted| Cloud[Cloud provider]
+Ollama & Cloud --> Claims[Candidate recommendations]
+Claims & DB --> Verify[Verification and trust routes]
+Verify --> UI
