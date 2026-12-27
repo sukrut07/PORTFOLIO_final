@@ -1,0 +1,17 @@
+.circular-carousel {position:relative;width:100%;height:100%;overflow:hidden;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.circular-carousel[data-draggable] {cursor:grab}
+.circular-carousel[data-dragging] {cursor:grabbing}
+.circular-carousel:focus-visible {box-shadow:inset 0 0 0 2px #ceff00}
+.circular-carousel__view,.circular-carousel__stage {position:absolute;inset:0}
+.circular-carousel__stage {display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .45s ease}
+.circular-carousel[data-ready] .circular-carousel__stage {opacity:1}
+.circular-carousel__camera,.circular-carousel__ring,.circular-carousel__card {width:0;height:0;transform-style:preserve-3d}
+.circular-carousel__camera {position:relative}
+.circular-carousel__ring,.circular-carousel__card,.circular-carousel__frame {position:absolute;left:0;top:0}
+.circular-carousel__tile {position:absolute;outline:1px solid transparent;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.circular-carousel__frame {width:100%;overflow:hidden}
+.circular-carousel__photo {position:absolute;display:block;max-width:none;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.circular-carousel__shade,.circular-carousel__inner {position:absolute;inset:0;pointer-events:none}
+.circular-carousel__shade {background:var(--cc-fade);opacity:var(--cc-depth,0)}
+.circular-carousel__inner {background:#000;opacity:var(--cc-inner)}
+.circular-carousel__live {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
