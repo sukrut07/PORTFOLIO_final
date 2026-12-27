@@ -1,0 +1,8 @@
+flowchart LR
+    Browser[React and Vite] -->|Authenticated requests| API[FastAPI]
+    Browser -->|Local recall| Local[Browser storage]
+    API --> DB[(SQLite or PostgreSQL)]
+    Worker[Canvas worker] -->|Claim jobs and save results| DB
+    Worker --> Gemini[Gemini]
+    API --> Providers[Optional providers]
+    API --> Runner[Isolated Judge0 service]
