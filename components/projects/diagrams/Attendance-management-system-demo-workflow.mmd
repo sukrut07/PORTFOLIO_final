@@ -1,0 +1,9 @@
+flowchart TD
+Start{Attendance mode}
+Start -->|Enroll| Capture[Collect face samples] --> Label[Associate name and roll number] --> Store[(Registered samples)]
+Start -->|Live| Camera[Read webcam frame]
+Store --> Fit[Fit KNN classifier]
+Camera --> Detect[Detect and resize faces]
+Detect & Fit --> Match[Find nearest class] --> Confirm{Confirm identity?}
+Confirm -->|No| Camera
+Confirm -->|Yes| Log[Write dated CSV row] & Voice[Announce attendance]
