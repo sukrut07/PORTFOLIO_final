@@ -1,0 +1,4 @@
+flowchart LR
+Word[Input word] --> Normalize[Normalize characters] --> More{Letters left?}
+More -->|Yes| Rule[Check neighboring letters] --> Codes[Append primary and alternate sounds] --> Advance[Advance by matched pattern] --> More
+More -->|No| Return[Return phonetic codes]
