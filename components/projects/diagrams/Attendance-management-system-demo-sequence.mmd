@@ -1,0 +1,15 @@
+sequenceDiagram
+autonumber
+participant A as Operator
+participant B as Desktop
+participant C as Recognizer
+participant D as CSV
+A->>B: Start attendance
+B->>C: Load labeled samples
+loop Camera frames
+B->>C: Submit face crop
+C-->>B: Predicted identity
+end
+A->>B: Confirm entry
+B->>D: Append roll number and timestamp
+B-->>A: Announce confirmation
