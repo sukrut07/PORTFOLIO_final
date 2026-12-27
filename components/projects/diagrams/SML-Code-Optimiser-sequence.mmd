@@ -1,0 +1,25 @@
+sequenceDiagram
+autonumber
+participant A as Editor
+participant B as Gateway
+participant C as Groq
+participant D as Piston
+participant E as Verifier
+A->>B: Submit source and language
+B->>B: Detect language
+B->>C: Request candidate
+C-->>B: Optimized program
+loop Test inputs
+B->>D: Execute original and candidate
+D->>E: Outputs and resource usage
+end
+E-->>B: Equivalence verdict
+alt Match
+loop Benchmark samples
+B->>D: Run timed executions
+D-->>B: Latency and memory
+end
+B-->>A: Median and P95 comparison
+else Mismatch
+B-->>A: Return failing comparison
+end
