@@ -1,0 +1,66 @@
+flowchart TD
+
+    subgraph ClientLayer [1. Client & Channel Access Layer]
+        Web[Next.js 15 Web Application]
+        Mobile[Responsive Mobile Web Interface]
+        Voice[Indic Voice & WhatsApp Concierge - Conceptual]
+    end
+
+    subgraph GatewayLayer [2. Journey Gateway & Session Management]
+        Gateway[API Gateway & Auth Token Service]
+        SessionMgr[Session State & Journey Memory Store]
+        ConsentMgr[Explicit Data & PII Consent Gate]
+    end
+
+    subgraph OrchestrationLayer [3. AI Journey Orchestrator & State Engine]
+        StateEngine[Journey Finite State Machine]
+        IntentParser[Goal & Intent Classifier]
+        RerouteEngine[Dynamic Reroute Service]
+        RiskEngine[Deterministic Risk & AML Screening Engine]
+    end
+
+    subgraph IntelligenceLayer [4. Document Intelligence & Knowledge RAG]
+        DocAI[Document Intelligence Pipeline]
+        OCR[LayoutLM / PaddleOCR / Vision Extraction]
+        PolicyRAG[Policy Knowledge RAG & Clause Retrieval]
+        CrossVerifier[Cross-Document Reconciliation Gate]
+        ExplainEngine[Explainability & Reason Code Generator]
+    end
+
+    subgraph GovernanceLayer [5. Governance & Human-in-the-Loop]
+        SafetyGate[Deterministic Rules & Threshold Boundary]
+        ReviewQueue[Human Review Queue Dossier]
+        Officer([Authorized Claims Adjudicator])
+    end
+
+    subgraph DataLayer [6. Persistence & Telemetry]
+        Postgres[(PostgreSQL State Ledger)]
+        Telemetry[(Journey Telemetry & Funnel DB)]
+        AuditLog[(Cryptographic Audit Log)]
+    end
+
+    ClientLayer --> Gateway
+    Gateway --> SessionMgr
+    Gateway --> ConsentMgr
+    SessionMgr --> StateEngine
+    
+    StateEngine --> IntentParser
+    StateEngine <--> DocAI
+    DocAI --> OCR
+    StateEngine <--> PolicyRAG
+    StateEngine <--> CrossVerifier
+    
+    CrossVerifier -->|Match Verified| RiskEngine
+    CrossVerifier -->|Discrepancy Detected| RerouteEngine
+    RerouteEngine -->|Next Safe Action| Web
+    
+    RiskEngine --> SafetyGate
+    SafetyGate -->|Normal Variance| StateEngine
+    SafetyGate -->|Elevated Risk / Low Confidence| ReviewQueue
+    ReviewQueue --> Officer
+    
+    StateEngine --> Postgres
+    StateEngine --> Telemetry
+    StateEngine --> ExplainEngine
+    ExplainEngine --> Web
+    StateEngine --> AuditLog
