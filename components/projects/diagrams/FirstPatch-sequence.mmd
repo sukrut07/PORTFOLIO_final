@@ -1,0 +1,18 @@
+sequenceDiagram
+autonumber
+participant A as Contributor
+participant B as Repository API
+participant C as Mentor
+participant D as Model
+participant E as Verification
+A->>B: Select repository and issue
+B->>C: Indexed evidence
+C->>D: Request focused plan
+D-->>C: Proposed claims
+loop Each checkable claim
+C->>E: Verify against source
+E-->>B: Read current file evidence
+B->>E: Matching context
+E-->>C: Verdict and proof
+end
+C-->>A: Annotated recommendations
