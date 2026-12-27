@@ -1,0 +1,16 @@
+sequenceDiagram
+autonumber
+participant A as Farmer
+participant B as Dashboard
+participant C as Crop API
+participant D as Scoring engine
+A->>B: Select field
+B->>C: Soil and region parameters
+C->>D: Prepare crop candidates
+D->>D: Combine model and regional rules
+D-->>C: Suitability order
+C-->>B: Crop ranking
+loop Compare alternatives
+A->>B: Select crop
+B-->>A: Crop and rotation details
+end
