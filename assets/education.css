@@ -1,0 +1,10 @@
+#education {grid-column:1/-1;background:#000;border:1px solid #393939;border-radius:22px;padding:clamp(16px,3vw,38px);color:#fff;scroll-margin:70px}
+#education h2 {font-size:clamp(34px,4vw,58px);letter-spacing:-.055em;color:#ceff00;margin:0 0 20px}
+.academic-grid {display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+.academic-grid article {display:flex;flex-direction:column;gap:12px;background:#0a0a0a;border:1px solid #333;border-radius:16px;padding:clamp(16px,2vw,26px)}
+.academic-grid article:first-child {background:linear-gradient(135deg,#181c0e,#080908)}
+.academic-grid span {color:#ceff00;font-size:14px}
+#education h3 {font-size:clamp(21px,2vw,30px);letter-spacing:-.04em;line-height:1.15;color:white;margin:8px 0 0}
+#education p,#education a {color:#ccc;font-size:16px;margin:0;line-height:1.5}
+#education a:hover {color:#ceff00}
+@media(max-width:900px){.academic-grid{grid-template-columns:1fr}}
