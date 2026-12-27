@@ -1,0 +1,6 @@
+flowchart TD
+Task[Choose daily quest] --> Update[Record completion] --> Progress[Update local progress] --> Online{Connected?}
+Online -->|No| Queue[(Offline queue)] -->|Reconnect| Sync[Sync changes]
+Online -->|Yes| Sync
+Sync --> Auth[Apply user access rules] --> Cloud[(Shared quest records)]
+Cloud --> Mobile[Flutter progress view] & Web[Web dashboard]
