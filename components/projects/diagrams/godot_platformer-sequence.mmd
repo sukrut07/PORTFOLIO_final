@@ -1,0 +1,14 @@
+sequenceDiagram
+autonumber
+participant A as Player body
+participant B as Coin area
+participant C as Game manager
+participant D as Killzone
+alt Pickup
+A->>B: Enter coin area
+B->>C: Increment score
+B->>B: Remove collected coin
+else Fall
+A->>D: Enter killzone
+D->>D: Reload current scene
+end
