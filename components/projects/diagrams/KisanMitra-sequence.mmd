@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    actor F as Farmer (PWA / Mobile)
+    participant IDB as Offline Cache (IndexedDB + SW)
+    participant API as FastAPI Backend
+    participant ML as ONNX Triage + FAO-56
+    actor E as Agronomy Expert (Dashboard)
+
+    F->>API: Register farm (nature preset, crop, family & extension contacts)
+    API->>ML: Generate crop-stage calendar & Open-Meteo ET0 water budget
+    ML-->>F: Localized guidance, alerts & weather-triggered calendar revisions
+    F->>IDB: Save structured advisory offline & download native-language report
+    F-->>F: Share summary via WhatsApp, SMS, or Web Share with family/extension
+    F->>API: Capture leaf photo (live camera / QR / upload) + voice diary
+    API->>ML: Run ConCaPlant ONNX inference (softmax >= 0.85 gate)
+    ML-->>E: Route preliminary screening + uncertainty to expert review queue
+    E->>API: Submit validation verdict (accepted/corrected/rejected) + sources
+    API-->>F: Real-time SSE update + comprehension & self-reported impact log
