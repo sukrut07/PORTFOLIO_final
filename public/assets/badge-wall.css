@@ -54,15 +54,16 @@
 .badge-desk .badge-float__item{background:none;padding:0;box-shadow:none}
 .badge-desk .badge-float__drift,.badge-desk .badge-float__item img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .badge-desk button:focus-visible{outline:2px solid white;outline-offset:3px}
-#badge-preview{margin:auto;padding:0;border:none;width:min(480px,80vw,70dvh,calc(100dvh - 128px));overflow:visible;background:transparent;color:white;font:500 16px/1.2 Manrope,sans-serif}
-#badge-preview::backdrop{background:#030306ec;backdrop-filter:blur(8px)}
+#badge-preview{margin:auto;padding:0;border:none;width:min(264px,54vw,46dvh);overflow:visible;background:transparent;color:white;font:500 16px/1.2 Manrope,sans-serif}
+#badge-preview::backdrop{background:#030306a8;backdrop-filter:blur(3px)}
 #badge-preview>button{position:absolute;right:0;top:-54px;width:38px;height:38px;display:grid;place-items:center;padding:0 0 2px;background:#1c1c1f;border:1px solid #ffffff38;border-radius:50%;color:#f4f4f6;font-size:21px;line-height:1;cursor:pointer;transition:background .15s ease,border-color .15s ease}
 #badge-preview>button:hover{background:#2a2a2e;border-color:#ffffff66}
-#badge-preview>a{display:grid;place-items:center;aspect-ratio:1}
-#badge-preview img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;filter:url(#badge-outline)}
+#badge-preview>a{display:grid;grid-template:100% / 100%;place-items:center;aspect-ratio:1}
+#badge-preview img{grid-area:1/1;display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;position:relative}
+#badge-preview .badge-outline{filter:url(#badge-outline);pointer-events:none}
 #badge-preview>button{z-index:1}
 @media(prefers-reduced-motion:no-preference){
-  #badge-preview[open] img{animation:badge-enlarge .2s ease-out}
-  @keyframes badge-enlarge{from{opacity:0;transform:scale(.86)}}
+  #badge-preview[open]::backdrop{animation:badge-dim .25s ease-out}
+  @keyframes badge-dim{from{opacity:0}}
 }
 @media(prefers-reduced-motion:reduce){.badge-position{transition:none}}

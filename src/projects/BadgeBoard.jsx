@@ -34,11 +34,34 @@ const groups=[
   label,color,items:[...existing,...additions].filter(b=>b!==winter && (label==='IBM'?b.issuer.startsWith('IBM'):b.issuer===issuer))
 }));
 
-function preview(badge){
+const previewLink = dialog.querySelector('a');
+let origin;
+let closing = false;
+
+// Measure the moving badge at both ends so it returns to its current position.
+function travel(reverse = false) {
+  if (reduced.matches || !origin?.isConnected) return;
+  const from = origin.getBoundingClientRect();
+  const to = previewLink.getBoundingClientRect();
+  const dx = from.left + from.width / 2 - to.left - to.width / 2;
+  const dy = from.top + from.height / 2 - to.top - to.height / 2;
+  const scale = Math.min(from.width / to.width, from.height / to.height);
+  const small = {transform: `translate(${dx}px, ${dy}px) scale(${scale})`};
+  const large = {transform: 'none'};
+  return previewLink.animate(reverse ? [large, small] : [small, large], {
+    duration: reverse ? 220 : 360,
+    easing: reverse ? 'ease-in-out' : 'cubic-bezier(.2,.8,.24,1)'
+  });
+}
+
+function preview(badge, button){
+  if (dialog.open) return;
+  origin = button;
+
   const image = new Image();
   image.alt = badge.name;
   image.src = badge.src;
-  const link = dialog.querySelector('a');
+  const link = previewLink;
   if (badge.link) {
     link.href = badge.link;
     link.setAttribute('aria-label', 'View source for ' + badge.name);
@@ -46,12 +69,34 @@ function preview(badge){
     link.removeAttribute('href');
     link.removeAttribute('aria-label');
   }
-  link.replaceChildren(image);
+  // Keep the white outline on a separate layer so the artwork stays unfiltered.
+  const outline = image.cloneNode();
+  outline.alt = '';
+  outline.className = 'badge-outline';
+  link.replaceChildren(outline, image);
   dialog.setAttribute('aria-label', badge.name);
   dialog.showModal();
+  origin.style.visibility = 'hidden';
+  travel();
+}
+
+async function closePreview(){
+  if (closing || !dialog.open) return;
+  closing = true;
+  previewLink.getAnimations().forEach(animation => animation.finish());
+  await travel(true)?.finished;
+  origin.style.visibility = '';
+  dialog.close();
+  origin.focus({preventScroll:true});
+  closing = false;
 }
 dialog.onclick = e => {
-  if (e.target === dialog || e.target.closest('button')) dialog.close();
+  if (e.target === dialog || e.target.closest('button')) closePreview();
+};
+
+dialog.oncancel = e => {
+  e.preventDefault();
+  closePreview();
 };
 
 // The reel moves under cord tension while both strap ends stay pinned at the top.
@@ -61,7 +106,7 @@ handle.setAttribute('aria-label',winter.name);
 handle.setAttribute('aria-haspopup','dialog');
 handle.className='winter-pass';
 handle.innerHTML='<img alt="" draggable="false"><i></i>';
-handle.firstChild.src=winter.thumb;
+handle.firstChild.src=winter.src;
 const rig=document.createElement('div');
 rig.className='winter-rig';
 rig.setAttribute('aria-hidden','true');
@@ -179,12 +224,12 @@ handle.onpointermove=e=>{
 };
 handle.onpointerup=handle.onlostpointercapture=handle.onpointercancel=e=>{
   if(grab?.id!==e.pointerId)return;
-  if(!grab.moved && e.type==='pointerup')preview(winter);
+  if(!grab.moved && e.type==='pointerup')preview(winter, handle);
   if(e.timeStamp-grab.time>65)vx=vy=0;
   grab=null;
   wakeRig();
 };
-handle.onclick=e=>{if(e.detail===0)preview(winter)};
+handle.onclick=e=>{if(e.detail===0)preview(winter, handle)};
 
 // Sample the ellipse by arc length to keep neighbouring badges evenly spaced.
 function orbit(count,w,h){
@@ -229,7 +274,7 @@ function Gallery({w,h}){
             width={width} height={width*.72} radius={Math.min(14,width*.1)}
             folderColor={color} frontColor={color} labelColor="#17171b"
             trigger="click" open={open} onOpenChange={next=>setActive(next?i:null)}
-            onSelect={preview} {...orbit(items.length,areaW,areaH)}
+            closeOnSelect={false} onSelect={preview} {...orbit(items.length,areaW,areaH)}
             spread={areaW/2-5} lift={areaH/2-5}/>
         </div>;
       })}

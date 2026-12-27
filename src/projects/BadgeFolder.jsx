@@ -194,7 +194,7 @@ export default function BadgeFolder({
   );
 
   const pick = (item, i) => {
-    latest.current.onSelect?.(item, i);
+    latest.current.onSelect?.(item, pillRefs.current[i]);
     clearTimeout(popTimer.current);
     setPopped(i);
     popTimer.current = setTimeout(() => setPopped(-1), 320);
@@ -363,7 +363,7 @@ export default function BadgeFolder({
                 if (!dragged.current || e.detail === 0) pick(item, i);
               }}
             >
-              <span className="badge-float__drift"><img src={item.thumb} alt="" draggable="false"/></span>
+              <span className="badge-float__drift"><img src={open ? item.src : item.thumb} alt="" draggable="false"/></span>
             </button>
           );
         })}
