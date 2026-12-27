@@ -1,0 +1,27 @@
+flowchart TD
+    User([User / Developer]) --> |Submits Source Code| Client[Next.js 16 Web App]
+    
+    subgraph Frontend [Frontend Workspace & UI Layer]
+        Client --> IDE[Source Code Editor & Prettier Formatter]
+        Client --> Terminal3D[Interactive 3D Telemetry Terminal]
+        Client --> DiffView[Split / Unified Git-Style Diff]
+        Client --> ThemeEngine[Theme System Dark/Light Mode]
+    end
+
+    Client --> |REST API Requests| Gateway[Hono / Node.js API Gateway]
+
+    subgraph Backend [Backend Engine & Hardened Gateway Layer]
+        Gateway --> RateLimiter[Sliding Window IP & Wallet Rate Limiter]
+        Gateway --> PaymentEngine[Algorand x402 Strict Payment Verifier]
+        Gateway --> Detector[Language & AST Detector]
+        Gateway --> GroqService[Groq LLM Llama-3.3-70B AST Reducer]
+        Gateway --> PistonService[Piston Multi-Runtime Sandbox]
+        Gateway --> Verifier[Empirical Equivalence Tester]
+        Gateway --> BenchmarkEngine[Multi-Run Median & P95 Benchmark Engine]
+        Gateway --> DB[Persistent Firestore & File Storage]
+    end
+
+    GroqService --> |Emits Optimized Code| Gateway
+    PistonService --> |Wall-Clock Microseconds & RSS RAM| Verifier
+    PaymentEngine --> |SHA256 Payload & Atomic Replay Guard| DB
+    Gateway --> |Optimization Response Payload| Client
