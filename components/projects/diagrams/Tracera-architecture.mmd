@@ -1,0 +1,59 @@
+flowchart TD
+    subgraph ClientTier["1. Presentation & Client Layer (React 19 / Next.js 16)"]
+        UI_Client["Client Portal<br/>/client/dashboard"]
+        UI_Auditor["Auditor Workspace<br/>/auditor/dashboard"]
+        UI_Partner["Partner Overview<br/>/partner/dashboard"]
+        UI_Admin["Platform Admin<br/>/admin/dashboard"]
+    end
+
+    subgraph SecurityTier["2. Edge, Proxy & Security Gateway (src/proxy.ts)"]
+        Proxy["Next.js Middleware Proxy<br/>Route Matching & Cookie Validation"]
+        TokenAuth["Stateless HMAC-SHA256<br/>Session Token Verification"]
+        TenancyContext["Tenancy Context Injector<br/>(firm_id, user_id, role)"]
+    end
+
+    subgraph APITier["3. API Route Handlers (src/app/api/*)"]
+        API_Auth["Auth API<br/>/api/auth/[login|me|logout]"]
+        API_Docs["Documents API<br/>/api/documents/[id]"]
+        API_Workflow["Workflow API<br/>/api/documents/[id]/[action]"]
+        API_Audit["Audit Log API<br/>/api/audit-logs"]
+        API_Report["Section 143(3) Report API<br/>/api/documents/[id]/report"]
+    end
+
+    subgraph LogicTier["4. Core Workflow & Tenancy Engine (src/lib/*)"]
+        Guard["Tenancy Guard (requireDocumentAccess)<br/>Cross-Firm Boundary Firewall"]
+        StateMachine["State Machine Engine<br/>Atomic Transition Validation"]
+        VersionMgr["Multi-Version Manager<br/>v1 Preserved, v2 Linked"]
+        CryptoService["Node.js crypto Engine<br/>scryptSync + timingSafeEqual"]
+    end
+
+    subgraph DataTier["5. Data & Storage Layer (SQLite WAL & File Vault)"]
+        SQLite["SQLite Database (WAL Mode)<br/>ACID Transactions via better-sqlite3"]
+        Tables["Relational Tables:<br/>firms, users, clients, documents, document_versions"]
+        AuditLedger["Immutable Audit Ledger:<br/>audit_logs (Append-Only)"]
+        FileVault["Local Document Vault:<br/>.data/storage/documents/ (UUID Isolation)"]
+    end
+
+    UI_Client -->|HTTP Request| Proxy
+    UI_Auditor -->|HTTP Request| Proxy
+    UI_Partner -->|HTTP Request| Proxy
+    UI_Admin -->|HTTP Request| Proxy
+
+    Proxy --> TokenAuth
+    TokenAuth --> TenancyContext
+    TenancyContext --> APITier
+
+    API_Auth --> CryptoService
+    API_Docs --> Guard
+    API_Workflow --> Guard
+    API_Audit --> Guard
+    API_Report --> Guard
+
+    Guard --> StateMachine
+    StateMachine --> VersionMgr
+    VersionMgr --> SQLite
+    CryptoService --> SQLite
+
+    SQLite --> Tables
+    SQLite --> AuditLedger
+    API_Workflow --> FileVault
