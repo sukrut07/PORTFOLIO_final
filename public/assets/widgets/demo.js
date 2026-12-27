@@ -25,10 +25,23 @@ stage.innerHTML = `      <div class="w" id="wA">
         <div class="a" id="cBtn"><span id="cb0"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.09723L7.05025 8.04697C4.31658 10.7806 4.31658 15.2128 7.05025 17.9465C9.78392 20.6801 14.2161 20.6801 16.9497 17.9465C19.6834 15.2128 19.6834 10.7806 16.9497 8.04697L12 3.09723ZM12 0.268799L18.364 6.63276C21.8787 10.1475 21.8787 15.846 18.364 19.3607C14.8492 22.8754 9.15076 22.8754 5.63604 19.3607C2.12132 15.846 2.12132 10.1475 5.63604 6.63276L12 0.268799Z"/></svg>Water</span><span id="cb1">Watered</span></div>
       </div>
       <div class="w" id="wD">
-        <canvas id="dCv" width="600" height="600" style="width:300px;height:300px"></canvas>
+        <svg class="a" id="dDial" viewBox="-104 -104 208 208" aria-hidden="true" stroke-linecap="round">
+          <circle r="99" fill="#070e0bc9" stroke="#b8ffd23d"/>
+          <g id="dTicks"></g>
+          <g fill="#e0eae5" font-size="15" text-anchor="middle">
+            <text y="-62">12</text><text x="68" y="5">3</text>
+            <text y="73">6</text><text x="-68" y="5">9</text>
+          </g>
+          <path id="dHour" d="M0 6V-45" stroke="#f2f4f2" stroke-width="7"/>
+          <path id="dMinute" d="M0 8V-71" stroke="#a5fbc6" stroke-width="4"/>
+          <g id="dSecond" stroke="#4dff8e">
+            <path d="M0 17V-87" stroke-width="1.6"/>
+            <circle cy="-86" r="3" fill="#4dff8e"/>
+          </g>
+          <circle r="5" fill="#0a1811" stroke="#4dff8e" stroke-width="2.5"/>
+        </svg>
         <time class="a" id="dT"><span></span><small></small></time>
         <div class="a mono" id="dS"></div>
-        <div class="a mono" id="dB"><span>00:00</span><span>12:00</span><span>24:00</span></div>
       </div>
       <div class="w" id="wE">
         <svg class="a" id="eSvg" viewBox="0 0 300 300"></svg>
@@ -134,12 +147,16 @@ function drawC(u){const lvl=(i)=>{const on=i<2?1:i<6?EF(lin(WT+.15+i*.08,WT+.4+i
   sty(btn,'background',`rgb(${Math.round(mix(6,77,b))},${Math.round(mix(33,255,b))},${Math.round(mix(15,142,b))})`);
   const lean=Math.sin(TAU*u/L*2)*.6;sty($('cImg'),'transform',`rotate(${lean.toFixed(3)}deg)`);sty($('cImg'),'transformOrigin','50% 100%');}
 
-/* ---------- D: device-local clock and 24-hour timeline ---------- */
-const dG=$('dCv').getContext('2d');dG.scale(2,2);
+/* ---------- D: local analog and digital clock ---------- */
+const hourHand=$('dHour'), minuteHand=$('dMinute'), secondHand=$('dSecond');
+$('dTicks').innerHTML=Array.from({length:60},(_,i)=>{
+  const hour=i%5===0;
+  return `<path transform="rotate(${6*i})" d="M0 -92v${hour?9:3}" stroke="${hour?'#cbefdb':'#537364'}" stroke-width="${hour?3:1.5}"/>`;
+}).join('');
 const clock=$('dT'), clockDate=$('dS');
 const pad=value=>String(value).padStart(2,'0');
 const dayFormat=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'});
-let lastSecond, hourOfDay;
+let lastSecond;
 function updateClock(){
   const second=Math.floor(Date.now()/1000);
   if(second===lastSecond)return;
@@ -147,7 +164,10 @@ function updateClock(){
   const now=new Date(second*1000);
   const hm=pad(now.getHours())+':'+pad(now.getMinutes());
   const seconds=':'+pad(now.getSeconds());
-  hourOfDay=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  const minutes=now.getMinutes()+now.getSeconds()/60;
+  hourHand.setAttribute('transform', `rotate(${(now.getHours()%12+minutes/60)*30})`);
+  minuteHand.setAttribute('transform', `rotate(${minutes*6})`);
+  secondHand.setAttribute('transform', `rotate(${now.getSeconds()*6})`);
   txt(clock.firstElementChild,hm);
   txt(clock.lastElementChild,seconds);
   clock.dateTime=hm+seconds;
@@ -155,44 +175,7 @@ function updateClock(){
   txt(clockDate,date+' · Local time');
   clock.closest('button').setAttribute('aria-label','Local time, '+hm+seconds+', '+date);
 }
-// Each horizontal step represents one hour across the day.
-const lanes=[0,2,2,3,3,2,1,0,0,1,2,2,3,2,1,1,0,2,3,3,2,1,1,0];
-const LC=['#b8ffd2','#4dff8e','#2fd16b','#1f9b52'];const STAR=Array.from({length:9},()=>[179+rnd()*101,18+rnd()*51,rnd()]);
 function rr(g,x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
-function drawD(u){dG.clearRect(0,0,300,300);
-  STAR.forEach(([x,y,p])=>{const a=.25+.6*Math.abs(Math.sin(TAU*(u/L*2+p)));dG.fillStyle=`rgba(255,255,255,${a.toFixed(3)})`;dG.beginPath();dG.arc(x,y,1.2,0,TAU);dG.fill();});
-  updateClock();
-  const x0=24, y0=112, width=252, step=width/24;
-  for(let row=0;row<4;row++){
-    dG.fillStyle='rgba(0,0,0,.35)';
-    rr(dG,x0,y0+row*26,width,20,10);
-    dG.fill();
-  }
-  let start=0;
-  lanes.forEach((row,i)=>{
-    if(row===lanes[i+1])return;
-    const x=x0+start*step, y=y0+row*26;
-    const active=hourOfDay>=start && hourOfDay<i+1;
-    const end=x0+(i+1)*step;
-    dG.globalAlpha=active ? 1 : (hourOfDay >= i+1 ? .78 : .38);
-    dG.fillStyle=LC[row];
-    dG.shadowColor='rgba(77,255,142,.55)';
-    dG.shadowBlur=active?14:5;
-    rr(dG,x+1,y,end-x-2,20,8);
-    dG.fill();
-    dG.shadowBlur=0;
-    dG.globalAlpha=1;
-    if(i+1<lanes.length){
-      dG.fillStyle='#ffffff24';
-      dG.fillRect(end-.5,y+10,1,(lanes[i+1]-row)*26);
-    }
-    start=i+1;
-  });
-  const x=x0+hourOfDay*step;
-  dG.fillStyle='#aaffca';
-  dG.fillRect(x-0.75,y0-6,1.5,110);
-  dG.beginPath();dG.arc(x,y0-7,3,0,TAU);dG.fill();
-}
 
 /* ---------- E: isometric stairs ---------- */
 const eS=$('eSvg');const NS=7;const ISO=(x,y,z)=>[122+(x-y)*17.3,236+(x+y)*10-z];
@@ -286,7 +269,7 @@ function point(el, x, t, u) {
 return function render(time, wateredAt) {
   const u = time % L;
   const plantTime = wateredAt == null ? u : (time - wateredAt + WT) % L;
-  drawA(u); drawB(u); drawC(plantTime); drawD(u); drawE(u); drawF();
+  drawA(u); drawB(u); drawC(plantTime); updateClock(); drawE(u); drawF();
   point(plantPointer, 78, WT, plantTime);
 };
 }

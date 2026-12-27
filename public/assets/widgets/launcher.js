@@ -160,7 +160,7 @@ async function refreshStreak() {
 
 async function initWidgets() {
   const [{createSixWidgets}, {localWeather}] = await Promise.all([
-    import('./demo.js?v=6'), import('./weather.js?v=1')
+    import('./demo.js?v=7'), import('./weather.js?v=1')
   ]);
   render = createSixWidgets(rail, playback);
   const names = ["Local weather — use my location","Departures","Monstera","Local time","GitHub streak","Washer"];

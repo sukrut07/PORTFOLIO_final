@@ -46,11 +46,13 @@ canvas{position:absolute;left:0;top:0}
 #cBtn #cb1{color:var(--ink)}
 #cBtn .ic{width:16px;height:16px;color:var(--g)}
 /* D local clock */
-#wD{background-image:radial-gradient(70% 50% at 50% 70%,rgba(30,160,140,.16),transparent 72%),var(--glass)}
-#dT{font-variant-numeric:tabular-nums;white-space:nowrap;left:24px;top:22px;font-size:40px;line-height:48px;font-weight:400;letter-spacing:-1.2px}
-#dT small{margin-left:3px;font-size:22px;letter-spacing:-.4px;font-weight:400;color:var(--muted)}
-#dS{left:24px;top:72px;font-size:12px;line-height:16px;color:var(--muted)}
-#dB{left:24px;top:254px;width:252px;display:flex;justify-content:space-between;font-size:11px;line-height:20px;color:var(--muted)}
+#wD{background-image:radial-gradient(60% 58% at 50% 38%,#27945a42,transparent 74%),var(--glass)}
+#dDial{left:46px;top:11px;width:208px;height:208px;filter:drop-shadow(0 5px 9px #0005)}
+#dSecond circle{filter:drop-shadow(0 0 4px #4dff8e)}
+#dT,#dS{width:100%;text-align:center;white-space:nowrap}
+#dT{top:218px;font:400 34px/40px var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-1px}
+#dT small{margin-left:2px;font-size:22px;letter-spacing:-.4px;color:var(--g)}
+#dS{top:261px;font-size:12px;line-height:16px;color:var(--muted)}
 /* E stairs */
 #wE{background-image:radial-gradient(60% 45% at 62% 78%,rgba(47,209,107,.16),transparent 72%),var(--glass)}
 #eN{left:24px;top:14px;width:252px;height:72px;font-size:64px;line-height:72px;font-weight:400;letter-spacing:-2.4px;font-variant-numeric:tabular-nums}
