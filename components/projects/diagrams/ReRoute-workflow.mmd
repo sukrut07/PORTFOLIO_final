@@ -1,0 +1,13 @@
+flowchart TD
+Goal[Capture financial goal] --> State{Existing journey?}
+State -->|New| Intake[Collect consent and policy details]
+State -->|Resume| Restore[Load completed milestones]
+Intake & Restore --> Evidence[Extract evidence from documents]
+Evidence --> Verify{Evidence consistent?}
+Verify -->|Conflict| Plan[Find affected steps and preserve valid work]
+Plan --> Fix[Request missing evidence] --> Evidence
+Verify -->|Yes| Risk[Evaluate risk signals]
+Risk --> Review{Officer needed?}
+Review -->|Yes| Officer[Review exceptions]
+Review -->|No| Finish[Record journey outcome]
+Officer --> Finish
