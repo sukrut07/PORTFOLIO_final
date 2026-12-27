@@ -1,0 +1,6 @@
+flowchart LR
+Catalog[Browse physics domains] --> Lab[Open experiment] --> Controls[Set variables] --> Compute[Compute measurements]
+Compute --> Scene[Update 3D view] & Plot[Plot readings]
+Scene & Plot --> Compare[Compare results]
+Compare -->|Change variable| Controls
+Compare -->|Another lab| Catalog
