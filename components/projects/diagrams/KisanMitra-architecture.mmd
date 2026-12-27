@@ -1,0 +1,43 @@
+flowchart TB
+    subgraph Clients["Client Surfaces (Next.js 16 App Router)"]
+        Web["Public Editorial Site (/, /[locale]/*) - Three.js + GSAP"]
+        Farmer["Farmer Mobile PWA (/[locale]/farmer) - IndexedDB + Service Worker"]
+        Scanner["QR Mobile Crop Scanner (/[locale]/scan) - Camera + Upload"]
+        Dash["Expert & FPO Dashboard (/[locale]/dashboard) - Leaflet + Recharts"]
+    end
+
+    subgraph Proxy["Routing & Security Layer"]
+        Vercel["Vercel Services / Next.js API Rewrite (/api/*)"]
+        Auth["Session Cookie Auth + Firebase RS256 + Org/Owner Scoping"]
+    end
+
+    subgraph Backend["FastAPI Modular Monolith (backend/app)"]
+        API["REST + SSE API (main.py, routes_v2.py)"]
+        Agro["Deterministic Agronomy (FAO-56, 26-Crop Catalog, Calendars)"]
+        NLP["NLP Query Extractor + Grounded Assistant (nlp.py, agents.py)"]
+        Vision["ONNX Leaf Triage (ConCaPlant MobileNetV3, >= 0.85 Gate)"]
+        Voice["Voice Pipeline (Web Speech / 16kHz WAV / Optional BHASHINI)"]
+        Surv["Haversine DBSCAN Surveillance + Impact Telemetry"]
+    end
+
+    subgraph Data["Persistence & External Providers"]
+        DB[("SQLite WAL / PostgreSQL + Alembic")]
+        OpenMeteo["Open-Meteo Weather & ET0 API"]
+        LLM["Optional Gemini / Groq Synthesis + Reviewed Knowledge"]
+    end
+
+    Web --> Vercel
+    Farmer --> Vercel
+    Scanner --> Vercel
+    Dash --> Vercel
+    Vercel --> Auth --> API
+    API --> Agro
+    API --> NLP
+    API --> Vision
+    API --> Voice
+    API --> Surv
+    Agro --> DB
+    NLP --> LLM
+    NLP --> Agro
+    API --> OpenMeteo
+    Surv --> DB
