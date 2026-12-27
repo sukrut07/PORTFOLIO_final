@@ -1,0 +1,44 @@
+sequenceDiagram
+    autonumber
+    actor Customer as Customer
+    participant UI as Reroute Frontend UI
+    participant Orch as Journey Orchestrator
+    participant DocAI as Document AI (OCR / VLM)
+    participant Verifier as Verification Engine
+    participant Reroute as Reroute Engine
+    participant Risk as Risk & AML Engine
+    actor Officer as Human Review Officer
+
+    Note over Customer,UI: Stage 1: Goal Intake & Policy Verification
+    Customer->>UI: "I want to claim my hospital expenses for appendicitis"
+    UI->>Orch: POST /api/journey/start (Goal Intent)
+    Orch->>UI: Journey Identified: Health Claim (POL-2026-1024, ₹5L Sum Insured)
+    
+    Note over Customer,UI: Stage 2: Evidence Collection & Extraction
+    Customer->>UI: Uploads Hospital Bill, Discharge Summary, Aadhaar Card
+    UI->>DocAI: Send Artifacts for Multi-Modal Layout & OCR Extraction
+    DocAI-->>UI: Extracted Fields (Confidence 96%): Patient, Hospital, Amount ₹84,500, DOB
+    
+    Note over UI,Verifier: Stage 3: Cross-Document Reconciliation
+    UI->>Verifier: Run Cross-Document Verification Matrix
+    Verifier-->>UI: DISCREPANCY DETECTED: Policy and invoice dates of birth differ
+    
+    Note over UI,Reroute: Stage 4: Dynamic Rerouting (Signature Moment)
+    UI->>Reroute: Evaluate Blocker (DOB Mismatch, Evidence: 2 Docs, Confidence: 92%)
+    Reroute-->>UI: Action: RESOLVE_CONFLICT (Target: Date of Birth)
+    UI->>Customer: REROUTE PROMPT: "We've rerouted your journey. Confirm your legal birth date."
+    Customer->>UI: Clicks "Why did Reroute flag this?"
+    UI-->>Customer: Explainer: Verification Rule VER-RULE-2026-V1 & Policy Section 4.2
+    Customer->>UI: Selects "Confirm verified birth date"
+    
+    Note over UI,Risk: Stage 5: In-Place Re-verification & Risk Screening
+    UI->>Verifier: Re-verify single field with customer confirmation
+    Verifier-->>UI: Re-verification Passed (100% Agreement)
+    UI->>Risk: Execute Deterministic Risk Screening
+    Risk-->>UI: Risk Score: 42/100 (Medium), Signals: DOB Mismatch (+35), Amount Var (+7)
+    
+    Note over UI,Officer: Stage 6: Human Review Packet & Completion
+    UI->>Orch: Assemble Case Dossier (CASE #R-1024)
+    Orch->>Officer: Queue Review Dossier (Audit Trail, Confirmed Value, OCR Evidence)
+    UI-->>Customer: "Your journey is complete. Status: Ready for final human review."
+    Officer->>Orch: Officer clicks "Approve Next Step"
