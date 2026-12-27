@@ -1,0 +1,132 @@
+.game-launch {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(14px,1.6vw,28px);
+}
+.game-launch:has(.pulling) {position:relative;z-index:22}
+.sling-label {font-size:clamp(12px,1vw,15px);color:var(--yellow);white-space:nowrap}
+.sling-button {position:relative;width:35px;height:35px;flex:none;z-index:1}
+.sling-fx {position:absolute;inset:-27.5px;width:90px;height:90px;overflow:visible;opacity:0;pointer-events:none}
+.sling-fx :is(path,.charge) {fill:none;stroke:#f5f5f5;stroke-width:3;stroke-linecap:round}
+.sling-fx .band {stroke:#52525b}
+.armed .sling-fx :is(path,.charge) {stroke-width:4.5}
+.sling-pad {
+  position:relative;display:grid;place-items:center;
+  width:100%;height:100%;border:0;border-radius:50%;padding:0;
+  background:#f5f5f5;color:#18181b;cursor:grab;touch-action:none;
+  user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.sling-pad svg {pointer-events:none}
+@media (pointer:coarse) { .sling-pad::after {content:"";position:absolute;inset:-5px;border-radius:50%} }
+.sling-pad:focus-visible,.ttt :focus-visible {outline:2px solid var(--yellow);outline-offset:3px}
+.sling-pad:hover {box-shadow:0 0 0 5px #fff2}
+.pulling .sling-pad {cursor:grabbing}
+.sling-dot {position:absolute;left:calc(50% - 3px);top:calc(50% - 3px);border-radius:50%;width:6px;height:6px;background:white;pointer-events:none}
+body:has(.ttt[open]) {overflow:hidden}
+.ttt {
+  width:min(390px,94vw);max-width:none;max-height:94dvh;margin:auto;
+  padding:clamp(16px,4vw,24px);border:1px solid #505050;border-radius:22px;
+  color:#faf9f4;background:#101010;box-shadow:0 22px 85px #0008;
+  font:300 15px/1.2 Manrope,sans-serif;font-variant-numeric:tabular-nums;
+  --lemon:#f9e880;--mint:#64dfac;--rose:#ff7775;
+}
+.ttt::backdrop {background:#0009;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ttt[open] {animation:game-appear .24s ease-out}
+@keyframes game-appear {from {opacity:0;transform:translateY(8px) scale(.97)}}
+.ttt [hidden] {display:none!important}
+.ttt button,.ttt a {font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;padding:0;background:none;border:0}
+.game-heading,.game-actions {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#game-title {font-size:24px;letter-spacing:-.045em;font-weight:400}
+.ttt .game-close {display:grid;place-items:center;border:1px solid #494949;border-radius:50%;width:34px;height:34px}
+.ttt-score {display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0;gap:6px}
+.ttt-score span {display:flex;gap:8px;align-items:center;justify-content:center;background:#222;padding:9px 0;border-radius:9px;font-size:14px}
+.ttt-score b {font-weight:500;font-size:18px}
+.ttt-score span:first-child b {color:var(--mint)}
+.ttt-score span:nth-child(2) b {color:var(--lemon)}
+.ttt-score span:last-child b {color:var(--rose)}
+.ttt-board {
+  display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));
+  width:min(90%,35dvh);margin:0 auto;aspect-ratio:1;
+}
+.ttt-board button {display:grid;place-items:center;background:#101010;outline-offset:-3px!important}
+.ttt-board button:nth-child(3n+2) {border-inline:1px solid #777}
+.ttt-board button:nth-child(n+4):nth-child(-n+6) {border-block:1px solid #777}
+.ttt-board button[aria-disabled=true] {cursor:default}
+.ttt-board svg {width:58%;height:58%}
+.ttt-board .won {background:#242424}
+.ttt-board .won[data-mark=X] {color:var(--mint)}
+.ttt-board .won[data-mark=O] {color:var(--rose)}
+@media (hover:hover) {
+  .ttt-board [data-mark=X]:hover {color:#51ffdf}
+  .ttt-board [data-mark=O]:hover {color:#ff65c8}
+  .ttt-board button:hover svg {filter:drop-shadow(0 0 4px currentColor)}
+  .ttt-board button:not([aria-disabled=true]):hover,.ttt .game-close:hover {background:#292929}
+}
+.ttt output,.ticket-hint {display:block;text-align:center;margin:18px 0;color:var(--lemon)}
+.game-actions > * {display:grid;place-items:center;min-height:42px;border-radius:10px;font-size:14px!important;white-space:nowrap;flex:1}
+.ttt .game-actions > * {background:#292929}
+.ttt .game-actions .primary-action {background:var(--lemon);color:#101010;font-weight:500;flex:1.3}
+.ttt .game-actions .reset {flex:0 0 42px}
+.game-actions > :hover {filter:brightness(1.2)}
+.ttt:has(.game-result:not([hidden])) {width:min(510px,94vw)}
+/* The two pieces share a 460 × 250 print, with the hinge at x=310. */
+.ttt:has(.game-result:not([hidden])) {overflow-x:hidden;--lemon:#e5e6eb}
+.game-result {overflow:clip;overflow-clip-margin:14px}
+.tear-ticket {
+  margin:36px auto 32px;perspective:950px;user-select:none;container-type:inline-size;
+  --light:25%;--pitch:0deg;--yaw:0deg;--roll:-1.8deg;
+}
+.ticket-plane {
+  display:flex;aspect-ratio:460/250;transform-style:preserve-3d;
+  transform:rotateX(var(--pitch)) rotateY(var(--yaw)) rotateZ(var(--roll));
+  transition:translate .64s cubic-bezier(.22,1,.36,1),transform .22s ease-out;
+}
+.ticket-print,.ttt .ticket-stub {
+  position:relative;height:100%;
+  filter:drop-shadow(0 1px 0 #777980) drop-shadow(0 3px 0 #18191c) drop-shadow(0 12px 9px #0009);
+}
+.ticket-print {width:67.3913%}
+.ticket-print canvas {display:block;width:100%;height:100%}
+.ticket-print::after {
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:3cqw 0 0 3cqw;
+  background:linear-gradient(115deg,transparent calc(var(--light) - 28%),#fff1 var(--light),transparent calc(var(--light) + 25%));
+  mix-blend-mode:screen;
+}
+.ttt .ticket-stub {
+  width:32.6087%;cursor:grab;touch-action:none;border-radius:0 3cqw 3cqw 0;
+  -webkit-tap-highlight-color:transparent;transform-origin:left center;
+}
+.ticket-stub canvas {position:absolute;inset:0 auto auto 0;width:160%;max-width:none;height:100%;pointer-events:none}
+.ttt .ticket-stub:focus-visible {outline:2px solid white;outline-offset:-5px}
+.ttt .ticket-stub:active {cursor:grabbing}
+.ttt .ticket-stub:disabled {pointer-events:none}
+.tear-ticket.torn {--roll:0deg}
+.tear-ticket.torn .ticket-plane {translate:16.30435% 0;transform-origin:33.69565% center}
+.tear-ticket.torn .ticket-stub {display:none}
+.ticket-hint {font-size:14px;color:#ccc}
+.ttt .game-result .save-card {background:#ededef}
+@media (prefers-reduced-motion:no-preference) {
+  .game-result:not([hidden]) .tear-ticket {animation:ticket-in .58s cubic-bezier(.2,.86,.3,1.16)}
+  .ttt .ticket-stub:hover canvas {filter:brightness(1.12)}
+  .tear-ticket.torn .ticket-print {animation:ticket-recoil .6s ease-out}
+}
+@keyframes ticket-in {
+  from {opacity:0;transform:translateY(20px) perspective(720px) rotateX(24deg) rotateZ(4deg) scale(.91)}
+  to {opacity:1;transform:none}
+}
+@keyframes ticket-recoil {
+  0% {transform:rotateY(0)}
+  22% {transform:translateX(-3%) rotateY(12deg) rotateZ(-2deg)}
+  58% {transform:rotateY(-5deg)}
+  100% {transform:none}
+}
+@media(max-height:520px) and (min-width:580px) {
+  .ttt:not(:has(.game-result:not([hidden]))) {width:540px;padding:14px 20px}
+  .game-round {display:grid;grid-template-columns:44% 1fr;column-gap:16px;align-items:center}
+  .ttt-board {grid-area:1/1/4/2;width:min(100%,60dvh)}
+  .ttt-score span {flex-direction:column;gap:3px}
+  .ttt-score {margin:8px 0}
+  .game-result .tear-ticket {width:min(100%,84dvh);margin-block:10px}
+  .ticket-hint {margin:8px 0}
+}
