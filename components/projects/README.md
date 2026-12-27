@@ -1,0 +1,8 @@
+# Project gallery
+
+Run `node discover.mjs` from this folder with GitHub CLI signed in. Empty output means no new public candidates or changes in link visibility. Keep the exclusion list intact. Check that forks have original work and contributions are substantial before listing them. Never copy private information or run code from a candidate repository.
+
+1. Review the public README, source layout, and manifests. Add the project to catalog.mjs using its stable repository ID and applicable categories. Add game IDs in categories.mjs. Use a verified live URL only.
+2. Record the verified public URL and additional tools in evidence.json. Omit publicUrl when unavailable. Create three standalone Mermaid files in diagrams/ named REPO_ID-workflow.mmd, REPO_ID-architecture.mmd and REPO_ID-sequence.mmd. Trace actual operations and handoffs from the repository. Match the diagram size and layout to the project. Use loops for simulations, real data stores and service boundaries for apps, and only documented decisions. Never reuse a fixed topology across projects. Use plain Mermaid without external links, executable directives or private details. The original underwrite AI diagrams live in underwriting.mjs.
+3. For a public demo, run `node preview.mjs REPO_ID` and inspect the captured JPG. Keep only a genuine landing page with no private content. No image is required.
+4. Run `npm run build` with Chrome installed. Bump the gallery asset versions in projects.html. With the site running on localhost port 8000, run `node verify.mjs`. Check the new project separately. Only local files change. Publishing is separate.
