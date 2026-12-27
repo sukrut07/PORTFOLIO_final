@@ -9,7 +9,7 @@ while(queue.length){
  const res=await tab.goto(p.demo,{timeout:20000,waitUntil:'domcontentloaded'});
  await tab.waitForTimeout(3500);
  console.log(p.id,res.status(),(await tab.title()).slice(0,40),(await tab.locator('body').innerText()).trim().slice(0,50).replaceAll('\n',' '));
- if(res.ok())await tab.screenshot({path:'../../assets/project-previews/'+p.id+'.jpg',quality:78,timeout:7000});
+ if(res.ok())await tab.screenshot({path:'../../public/assets/project-previews/'+p.id+'.jpg',quality:78,timeout:7000});
  }catch(e){console.log(p.id,e.message.slice(0,60))}
  await tab.close();
 }

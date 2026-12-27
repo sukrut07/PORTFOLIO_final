@@ -8,7 +8,8 @@ from pathlib import Path
 from urllib.request import urlopen
 
 FEED = 'https://www.pinterest.com/sukrut_07/feed.rss'
-snapshot = Path(__file__).resolve().parents[1] / 'assets/pins.json'
+PUBLIC = Path(__file__).resolve().parents[1] / 'public'
+snapshot = PUBLIC / 'assets/pins.json'
 cached = None
 expires = 0
 
@@ -51,6 +52,7 @@ class handler(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
+    from functools import partial
     from hearts import handler as Hearts
 
     class LocalSite(SimpleHTTPRequestHandler):
@@ -77,4 +79,4 @@ if __name__ == '__main__':
                 super().do_GET()
 
     import os
-    ThreadingHTTPServer(('127.0.0.1', int(os.getenv('PORT', '8000'))), LocalSite).serve_forever()
+    ThreadingHTTPServer(('127.0.0.1', int(os.getenv('PORT', '8000'))), partial(LocalSite, directory=str(PUBLIC))).serve_forever()

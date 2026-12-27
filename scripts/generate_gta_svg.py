@@ -16,24 +16,14 @@ svg_template = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" 
   <text x="70" y="354" font-family="Space Grotesk, Arial, sans-serif" font-size="22" font-weight="700" fill="#111">Year: {year}</text>
 </svg>"""
 
-parts = [
-    ("part-datathon.svg", "Datathon preview", "#B892FF", "HACKATHON", "Datathon", "", "Event: Data-centric Hackathon", "2024"),
-    ("part-velora.svg", "Velora preview", "#DDF247", "HACKATHON", "Velora", "", "Event: Velora Hackathon", "2024"),
-    ("part-ignition.svg", "Ignition Hackverse preview", "#FFB3D1", "HACKATHON", "Ignition", "Hackverse", "Achievement: Winner", "2024"),
-    ("part-techsprint.svg", "Techsprint preview", "#58D9C9", "HACKATHON", "Techsprint", "", "Event: Techsprint Hackathon", "2024"),
-    ("part-fund-arcade.svg", "Fund Arcade preview", "#B892FF", "COMPETITION", "Fund Arcade", "", "Event: Fund Arcade Competition", "2024")
-]
-
-for filename, alt_text, bg_color, badge_text, line1, line2, issuer, year in parts:
-    with open(f"assets/{filename}", "w") as f:
-        f.write(svg_template.format(
-            alt_text=alt_text,
-            bg_color=bg_color,
-            badge_text=badge_text,
-            line1=line1,
-            line2=line2,
-            issuer=issuer,
-            year=year
-        ))
-
-print("Created 5 SVGs in assets/")
+with open("public/assets/part-gtamegajam.svg", "w") as f:
+    f.write(svg_template.format(
+        alt_text="GTA Megajam preview",
+        bg_color="#FFB3D1",
+        badge_text="GAME JAM",
+        line1="GTA Megajam",
+        line2="",
+        issuer="Organizer: NIT Rourkela",
+        year="2024"
+    ))
+print("Created public/assets/part-gtamegajam.svg")

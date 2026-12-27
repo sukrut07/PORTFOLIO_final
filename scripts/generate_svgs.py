@@ -30,7 +30,7 @@ certs = [
 ]
 
 for filename, alt_text, bg_color, line1, line2, issuer, year in certs:
-    with open(f"assets/{filename}", "w") as f:
+    with open(f"public/assets/{filename}", "w") as f:
         f.write(svg_template.format(
             alt_text=alt_text,
             bg_color=bg_color,
@@ -40,4 +40,4 @@ for filename, alt_text, bg_color, line1, line2, issuer, year in certs:
             year=year
         ))
 
-print("Created 10 SVGs in assets/")
+print("Created 10 SVGs in public/assets/")

@@ -1,25 +1,18 @@
 .DS_Store
-*.DS_Store
 Thumbs.db
 Certifications copy/
-
-.hearts.sqlite3*
-
-components/projects/node_modules/
-
-Sukrut_Certificates.zip
-Credential_Sources.md
-
-# Local tooling and test output
-.freebuff/
+node_modules/
 __pycache__/
 *.py[cod]
 .env
 .env.*
 !.env.example
-performance-results/
+.freebuff/
 
-# Local source video and superseded encodes (see README)
-assets/sukrut-garden-hd.mp4
-assets/optimized/sukrut-garden-hd.mp4
-assets/optimized/sukrut-garden-hd.webp
+# Private files and local runtime data
+/local/
+.hearts.sqlite3*
+Sukrut_Certificates.zip
+Credential_Sources.md
+performance-results/
+.vercel/

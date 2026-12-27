@@ -53,4 +53,4 @@ Lighthouse 13.9.1 ran once per route and profile per revision in headless Chrome
 
 The TV bundle still costs about 802 kB uncompressed. The lanyard cost moves to entry and can compete with the zoom on slow connections. The badge wall and garden still have the highest mobile TBT. The contact redirect loads the underlying home scene, and Experience depends on React rendering folder content. Prioritize measuring those paths on the compressed deployment and collecting field INP before making further changes to the animation sequence.
 
-The local evidence archive (`performance-results/audit.zip`) includes Lighthouse JSON, comparison screenshots, test logs and measurement scripts. The archive is excluded from Git and Vercel deployment. Build instructions are in README.md.
+The local evidence archive (`local/performance-results/audit.zip`) includes Lighthouse JSON, comparison screenshots, test logs and measurement scripts. The archive is excluded from Git and Vercel deployment. Build instructions are in README.md.

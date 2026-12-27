@@ -6,7 +6,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
 const evidence = JSON.parse(await readFile('evidence.json','utf8'));
-const root = '../../assets/project-diagrams';
+const root = '../../public/assets/project-diagrams';
 await mkdir(root,{recursive:true});
 const resources = {};
 const browser = process.argv.includes("--reuse-diagrams") ? null : await chromium.launch({channel:process.env.CHROME_CHANNEL || 'chrome'});
@@ -26,7 +26,7 @@ try {
     const info=evidence[p.id] || {};
     const diagrams=detail(p);
     resources[p.id]={widths:{},charts:Object.keys(diagrams),github:info.publicUrl===p.github?p.github:null,
-      preview:existsSync('../../assets/project-previews/'+p.id+'.jpg'),tools:info.tools||[]};
+      preview:existsSync('../../public/assets/project-previews/'+p.id+'.jpg'),tools:info.tools||[]};
     for(const [key,src] of Object.entries(diagrams)){
       const svg=!page ? await readFile(`${root}/${p.id}-${key}.svg`,"utf8") : await page?.evaluate(async src=>{
         const {svg}=await mermaid.render('diagram',src);
@@ -52,10 +52,10 @@ const result = await build({
     credentials:'Credentials.jsx', 'badge-wall':'BadgeBoard.jsx'
   },
   bundle:true, format:'esm', splitting:true, chunkNames:'chunks/[name]-[hash]',
-  jsx:'automatic', minify:true, outdir:'../../assets', write:false,
+  jsx:'automatic', minify:true, outdir:'../../public/assets', write:false,
   define:{PROJECT_DIAGRAMS:JSON.stringify(resources)}
 });
-await mkdir('../../assets/chunks',{recursive:true});
+await mkdir('../../public/assets/chunks',{recursive:true});
 for (const file of result.outputFiles) {
   // Both galleries use project-gallery.css. Preserve the handcrafted badge-wall.css.
   if (file.path.endsWith('/experience-gallery.css')) continue;
@@ -65,7 +65,7 @@ for (const file of result.outputFiles) {
 // Let the HTML scanner discover static imports without waiting for each module.
 // Contact and other dynamically imported tools stay on demand.
 for (const name of ['projects','portfolio','qualifications','skills','certifications','participations','about']) {
-  const path = '../../'+name+'.html';
+  const path = '../../public/'+name+'.html';
   const html = (await readFile(path,'utf8')).replace(/  <!-- bundle preload -->[\s\S]*?  <!-- end preload -->\n/, '');
   const imports = new Set();
   for (const file of result.outputFiles) {
@@ -80,11 +80,11 @@ for (const name of ['projects','portfolio','qualifications','skills','certificat
 }
 
 await build({entryPoints:['cover-worker.js'], bundle:true, format:'esm', minify:true,
-  outfile:'../../assets/cover-worker.js'});
+  outfile:'../../public/assets/cover-worker.js'});
 
 // Keep root-relative asset references and classic script bindings intact.
 for (const [name, loader] of [['style','css'], ['script','js']]) {
-  const source = await readFile('../../'+name+'.'+loader, 'utf8');
+  const source = await readFile('../'+name+'.'+loader, 'utf8');
   const {code} = await transform(source, {loader, minify:true});
-  await writeFile('../../'+name+'.min.'+loader, code);
+  await writeFile('../../public/'+name+'.min.'+loader, code);
 }

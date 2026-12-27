@@ -115,17 +115,18 @@ def main():
         base_name += ext
 
     target_dir = "competitions" if detected_type == "competition" else "certifications"
+    target_dir = os.path.join("public", target_dir)
     os.makedirs(target_dir, exist_ok=True)
-    os.makedirs("assets", exist_ok=True)
+    os.makedirs("public/assets", exist_ok=True)
 
     dest_file = os.path.join(target_dir, base_name)
     shutil.copy2(args.file, dest_file)
     print(f"[+] Saved archive copy: {dest_file}")
 
-    # Generate preview thumbnail in assets/
+    # Generate preview thumbnail in public/assets/
     preview_name = os.path.splitext(base_name)[0] + ("_preview.png" if ext == ".pdf" else ext)
-    assets_preview = os.path.join("assets", preview_name)
-    assets_doc = os.path.join("assets", base_name)
+    assets_preview = os.path.join("public/assets", preview_name)
+    assets_doc = os.path.join("public/assets", base_name)
     shutil.copy2(dest_file, assets_doc)
 
     if ext == ".pdf":

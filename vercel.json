@@ -1,4 +1,8 @@
 {
+  "outputDirectory": "public",
+  "functions": {
+    "api/pins.py": { "includeFiles": "public/assets/pins.json" }
+  },
   "headers": [
     {
       "source": "/assets/chunks/(.*)",
