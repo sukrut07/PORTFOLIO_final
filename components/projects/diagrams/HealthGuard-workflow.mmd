@@ -1,0 +1,4 @@
+flowchart LR
+Choose[Select symptoms] --> Ask[Follow-up interview] --> Complete{More questions?}
+Complete -->|Yes| Ask
+Complete -->|No| Encode[Map answers to features] --> Rank[Rank candidate classes] --> Explain[Show triage summary and explanation]
