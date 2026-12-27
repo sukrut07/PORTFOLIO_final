@@ -1,0 +1,18 @@
+sequenceDiagram
+autonumber
+participant A as Meal form
+participant B as Food analysis
+participant C as Nutrition tables
+participant D as Forecast API
+participant E as Report
+A->>B: Meal details
+B->>C: Look up Indian food composition
+C-->>B: Nutrient values
+B-->>A: Portion estimates
+opt Correction
+A->>A: Revise serving size
+end
+A->>D: Meal and glucose context
+D->>D: Build forecast features
+D-->>A: Prediction and confidence
+A->>E: Save reviewed report
