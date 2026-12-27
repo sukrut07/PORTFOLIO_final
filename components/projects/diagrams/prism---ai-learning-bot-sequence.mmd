@@ -1,0 +1,23 @@
+sequenceDiagram
+autonumber
+participant A as Student
+participant B as React notebook
+participant C as Practice API
+participant D as Skill history
+participant E as Canvas worker
+alt Local recall
+A->>B: Submit trial answer
+B->>B: Update browser history
+B->>C: Request trial grading
+C-->>B: Next practice prompt
+else Signed in
+A->>B: Complete checkpoint
+B->>C: Record response
+C->>D: Update skill evidence
+D-->>C: Current mastery
+C-->>B: Recommended exercise
+opt Canvas job
+E-->>D: Claim queued work
+E-->>D: Save generated result
+end
+end
