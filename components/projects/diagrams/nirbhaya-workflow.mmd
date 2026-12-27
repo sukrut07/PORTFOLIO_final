@@ -1,0 +1,11 @@
+flowchart LR
+    A[Describe a route condition] --> B{Draft method}
+    B -->|Manual entry| C[Review observation and unknowns]
+    B -->|Gemini configured| D[Text and optional image]
+    D --> E[Validate structured draft]
+    E --> C
+    C -->|Commuter submits| F[Sandbox report queue]
+    F --> G[Moderator review]
+    G --> H[Neighbour confirmation]
+    H --> I[Officer records corrective action]
+    I --> J[Independent closure review]
