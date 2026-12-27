@@ -1,0 +1,18 @@
+sequenceDiagram
+autonumber
+participant A as Player
+participant B as Input filter
+participant C as Game engine
+participant D as Three.js
+participant E as Telemetry
+A->>B: Calibrate controls
+loop Physics tick
+A->>B: Hand movement
+B->>C: Filtered paddle position
+C->>C: Resolve contact and bounce
+C->>D: Ball and paddle transforms
+opt Point scored
+C->>E: Match event
+end
+end
+E-->>A: Match summary
