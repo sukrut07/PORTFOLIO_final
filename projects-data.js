@@ -6,50 +6,6 @@
 
 const projectsData = [
   {
-    id: "sentinel-ai",
-    title: "Sentinel AI",
-    tagline: "AI-powered fraud detection and risk intelligence platform.",
-    category: "ai-ml",
-    categoryLabel: "AI / Machine Learning",
-    featured: true,
-    achievementBadge: "🛡️ AI Risk Intelligence",
-    shortDescription: "An intelligent fraud detection and investigation platform built to detect complex financial anomalies and provide automated decision support.",
-    problem: "Modern financial networks face sophisticated fraudulent schemes, synthetic identity manipulation, and anomalous behavioral patterns that traditional static rule-based systems routinely fail to flag in real time.",
-    solution: "Designed and engineered an end-to-end fraud intelligence pipeline combining unsupervised anomaly detection with supervised risk scoring. The system surfaces suspicious transaction patterns with explainable risk indicators, empowering investigators to make informed decisions rapidly.",
-    architecture: [
-      "Data Ingestion: Streaming and batch ingestion of transactional records with schema validation via FastAPI.",
-      "Feature Engineering: Real-time calculation of velocity metrics, geolocation deviations, and behavioral embeddings.",
-      "Model Pipeline: Ensemble architecture combining Isolation Forest for outlier detection and XGBoost for calibrated probability scoring.",
-      "Investigation Interface: Interactive dashboard presenting transaction timelines, confidence factors, and explainable risk breakdowns."
-    ],
-    technologies: ["Python", "Scikit-learn", "Anomaly Detection", "XGBoost", "FastAPI", "Pandas", "NumPy"],
-    githubUrl: "https://github.com/sukrut07/sentinel",
-    liveUrl: null,
-    badgeColor: "var(--lime)"
-  },
-  {
-    id: "sanchay",
-    title: "SANCHAY",
-    tagline: "AI-powered MPLADS Risk Intelligence & Audit Platform.",
-    category: "ai-ml",
-    categoryLabel: "AI / Multi-Agent Systems",
-    featured: true,
-    achievementBadge: "🏛️ Multi-Agent Audit Engine",
-    shortDescription: "An AI-powered public governance audit platform detecting financial anomalies, procurement irregularities, and duplicate works in MPLADS projects.",
-    problem: "The Members of Parliament Local Area Development Scheme (MPLADS) oversees extensive public development funds. Detecting duplicate/ghost projects, cost inflation, and procurement irregularities across disparate district reports has historically been slow, opaque, and manual.",
-    solution: "Developed with Team Agastya as a comprehensive risk audit engine using multi-agent orchestration (LangGraph), retrieval-augmented generation (RAG), and geospatial cross-validation to audit projects, cross-examine contractor histories, and flag compliance irregularities automatically.",
-    architecture: [
-      "Document Ingestion: Multi-modal OCR and parsing of Detailed Project Reports (DPRs), sanction orders, and bills.",
-      "Multi-Agent Audit: Specialized AI agents (Compliance, Financial Discrepancy, Geolocation Verification) coordinated via LangGraph.",
-      "Knowledge Retrieval: RAG pipeline indexing historical project records and official cost schedules.",
-      "Explainable Scorecard: Transparent audit reports detailing specific regulatory clauses violated with verifiable audit-trail evidence."
-    ],
-    technologies: ["Python", "LangChain", "LangGraph", "RAG", "Multi-Agent Systems", "NLP", "FastAPI", "React"],
-    githubUrl: null,
-    liveUrl: null,
-    badgeColor: "var(--purple)"
-  },
-  {
     id: "sml-code-optimiser",
     title: "SML-Code-Optimiser",
     tagline: "AI-powered code analysis and structural optimization platform.",
@@ -116,7 +72,7 @@ const projectsData = [
   },
   {
     id: "the-debuggers-underwriting",
-    title: "Automated Risk & Underwriting Platform",
+    title: "underwrite AI",
     tagline: "AI-driven predictive risk evaluation for insurance underwriting.",
     category: "ai-ml",
     categoryLabel: "FinTech & AI",
@@ -258,22 +214,6 @@ const projectsData = [
     liveUrl: null,
     badgeColor: "var(--electric-blue)"
   },
-  {
-    id: "manim-butterfly-curve",
-    title: "Butterfly Curve Chaos Animation",
-    tagline: "Mathematical visualization of parametric dynamics and chaos behavior.",
-    category: "tools",
-    categoryLabel: "Simulation & Math",
-    featured: false,
-    achievementBadge: "📐 Creative Computing",
-    shortDescription: "Programmatic mathematical animation visualizing Temple H. Fay's transcendental butterfly curve using the Manim animation engine.",
-    problem: "Abstract mathematical curves and differential dynamics are difficult to intuit without precise geometric and motion rendering.",
-    solution: "Used Python and Manim to render parametric transformations, demonstrating vector trajectories and harmonic oscillations smoothly.",
-    technologies: ["Python", "Manim Engine", "Mathematical Modeling", "Simulation"],
-    githubUrl: "https://github.com/sukrut07/Temple-Fay-s-Butterfly-curve-using-Manim",
-    liveUrl: null,
-    badgeColor: "var(--pink)"
-  }
 ];
 
 if (typeof module !== "undefined" && module.exports) {
