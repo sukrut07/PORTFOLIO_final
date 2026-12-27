@@ -1,0 +1,11 @@
+flowchart TD
+Upload[Upload media] --> Type{Media type}
+Type -->|Video| Sample[Sample frames]
+Type -->|Photo| Frame[Decode image]
+Sample & Frame --> Detect[Locate faces] --> Found{Faces found?}
+Found -->|No| Skip[Report missing face evidence]
+Found -->|Yes| Crop[Extract face crops]
+Crop --> RGB[RGB features] & Freq[Frequency features]
+RGB & Freq --> Predict[Classify and calibrate]
+Predict --> Aggregate[Aggregate across faces and frames] & Heat[Grad-CAM localization]
+Heat & Aggregate --> Report[Show confidence and visual evidence]
