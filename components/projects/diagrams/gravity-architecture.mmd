@@ -1,0 +1,5 @@
+flowchart TB
+Manager[Godot game manager] --> Player[Ship movement] & Difficulty[Difficulty manager] & Score[Score manager]
+Difficulty --> Hazards[Obstacle spawning] --> Player
+Player --> Camera[Camera tracking] & FX[Audio and explosions]
+Player -->|Distance and pickups| Score --> Save[(Saved highs)]
