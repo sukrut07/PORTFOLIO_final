@@ -1,0 +1,52 @@
+flowchart TD
+    subgraph Client["Frontend Layer (Next.js 16 + TypeScript + Tailwind)"]
+        Landing["Public Landing Page (/) & 3D Hero"]
+        Dashboard["Operations Dashboard (/dashboard & /overview)"]
+        Copilot["Copilot Multi-Modal Chat (/copilot)"]
+        GenUI["Generative UI Renderers (12 Types)"]
+        Tree["Asset Connectivity Graph (3-Tier Nodes)"]
+    end
+
+    subgraph API["Backend Gateway (FastAPI + Python 3.12/3.14)"]
+        Router["API Gateway (/api/*)"]
+        Orchestrator["Agent Orchestrator"]
+        Planner["Validated Query Planner"]
+        ToolRegistry["16 Typed Analytical & Retrieval Tools"]
+        ConflictEngine["Conflict Detection Engine"]
+    end
+
+    subgraph Engines["Deterministic Core Calculation Engines"]
+        DowntimeEngine["Downtime Engine (7d / 14d / Thermal Differentials)"]
+        SpillEngine["Spill Compliance Engine (5 bbl / 24h Deadline)"]
+        MemoryService["Dual Memory Service (Shared vs Private)"]
+        RetrievalService["Hybrid RAG & Document Chunk Matcher"]
+    end
+
+    subgraph Intelligence["LLM & Analytical Providers"]
+        ProviderInterface["Provider Abstraction Layer"]
+        DeterministicProvider["Deterministic Provider (Offline Default, $0.00)"]
+        GeminiProvider["Google Gemini 2.5 / Flash (Cloud Fallback)"]
+    end
+
+    subgraph Storage["Persistence Layer (SQLite / PostgreSQL + pgvector)"]
+        RelationalDB[("Structured Records (Wells, Inspections, Repairs, Spills)")]
+        DocChunks[("Vector/Text Store (Operating Manuals, Environmental SOPs)")]
+        CorrectionsLog[("Immutable Raw Records & Audited Overrides")]
+        MemoryStore[("Shared Well Knowledge & Private User Sessions")]
+    end
+
+    Landing --> Dashboard
+    Dashboard --> Copilot
+    Copilot --> Router
+    Router --> Orchestrator
+    Orchestrator --> MemoryService
+    Orchestrator --> ProviderInterface
+    ProviderInterface --> DeterministicProvider
+    ProviderInterface --> GeminiProvider
+    ProviderInterface --> ToolRegistry
+    ToolRegistry --> Engines
+    Engines --> Storage
+    Engines --> ConflictEngine
+    ConflictEngine --> Orchestrator
+    Orchestrator -->|Answer + Citations + Validated GenUI Spec| Router
+    Router --> GenUI
