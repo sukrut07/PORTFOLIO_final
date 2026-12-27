@@ -1,0 +1,12 @@
+flowchart TD
+    Sow["Farm Registered + Crop Sown Date"] --> Stage["Compute Growth Stage & Kc (26-Crop Catalog)"]
+    Stage --> Forecast["Fetch Open-Meteo 7-Day Forecast & ET0"]
+    Forecast --> Check{"Heavy Rain (>12mm) or Heat Stress?"}
+    Check -->|No| Keep["Keep Scheduled Irrigation & Field Tasks"]
+    Check -->|Yes| Propose["Create Pending Calendar Revision + Evidence"]
+    Propose --> Choice{"Farmer Decision"}
+    Choice -->|Confirm| Shift["Update Action Due Date + Log Reason"]
+    Choice -->|Reject| KeepOrig["Keep Original Schedule"]
+    Shift --> Track["Compute On-Time Completion Rate (PS 03 Telemetry)"]
+    Keep --> Track
+    KeepOrig --> Track
