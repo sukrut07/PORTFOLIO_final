@@ -1,0 +1,7 @@
+flowchart TD
+Farm[Select farm and field] --> Soil[Enter soil measurements] & Region[Select regional context]
+Soil --> Features[Prepare model features] --> ML[ONNX crop scoring]
+Region --> Rules[Agronomic constraints]
+ML & Rules --> Hybrid[Combine suitability scores] --> Rank[Rank crop options]
+Rank --> Explore[Compare crop profiles] & Rotate[Plan rotation]
+Explore & Rotate --> Feedback[Record farmer feedback]
