@@ -1,0 +1,7 @@
+flowchart TB
+Root[Campaign] --> Stage[Stage] --> Room[Chamber]
+Room --> Player[Player controller] & Plate[Property plates] & Boss[Guardian]
+Player --> Compiler[Compiler abilities] --> Effects[Action effects]
+Effects -->|Transfer property| Plate
+Plate -->|Movement rules| Player
+Boss -->|Attacks| Player
