@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Featured engineering projects by Sukrut Dusane: Sentinel AI, SANCHAY, SML-Code-Optimiser, Gravity, and Paperloop with architectural breakdowns and live repositories." />
+  <meta name="description" content="Featured engineering projects by Sukrut Dusane: underwrite AI, SML-Code-Optimiser, Gravity, and Paperloop with architectural breakdowns and live repositories." />
   <meta name="author" content="Sukrut Dusane" />
   <link rel="canonical" href="https://portfoliosukrut.vercel.app/projects.html" />
 
@@ -15,166 +15,88 @@
   <meta property="og:url" content="https://portfoliosukrut.vercel.app/projects.html" />
 
   <title>Projects | Sukrut Dusane</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=2.5" />
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="assets/optimized/favicon.png" />
+  <link rel="stylesheet" href="style.min.css?v=109" />
+  <link rel="stylesheet" href="assets/projects-hero.css?v=14" />
+  <link rel="stylesheet" href="assets/project-gallery.css?v=104" />
+  <link rel="stylesheet" href="assets/widgets/widgets.css?v=6" />
+  <link rel="stylesheet" href="assets/record/island.css?v=4" />
+  <link rel="stylesheet" href="assets/contact-stack.css?v=3">
+  <!-- bundle preload -->
+  <link rel="modulepreload" href="assets/project-gallery.js?v=103">
+  <link rel="modulepreload" href="assets/chunks/chunk-LSXOTWRR.js">
+  <link rel="modulepreload" href="assets/chunks/chunk-VS5RSQXV.js">
+  <link rel="modulepreload" href="assets/chunks/chunk-PDT6CVFM.js">
+  <link rel="modulepreload" href="assets/chunks/chunk-NPB5IAM4.js">
+  <link rel="modulepreload" href="assets/chunks/chunk-MN5JJLLX.js">
+  <link rel="modulepreload" href="assets/chunks/chunk-M5B5QRPP.js">
+  <link rel="modulepreload" href="assets/chunks/chunk-NBXT3XRR.js">
+  <!-- end preload -->
 </head>
 
-<body data-page="projects">
+<body class="dark" data-page="projects">
   <header class="navbar" aria-label="Primary navigation">
-    <a class="brand" href="index.html">Portfolio</a>
-    <nav class="menu-bar" aria-label="Portfolio pages">
+    <a class="wordmark" href="index.html" aria-label="Sukrut Dusane home">SD<span>.</span></a>
+    <nav class="primary" aria-label="Portfolio pages">
       <a href="index.html" data-nav="home">Home</a>
-      <a href="about.html" data-nav="about">About</a>
       <a href="projects.html" data-nav="projects">Projects</a>
-      <a href="skills.html" data-nav="skills">Skills</a>
       <a href="qualifications.html" data-nav="experience">Experience</a>
-      <a href="participations.html" data-nav="achievements">Competitions</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="skills.html" data-nav="skills">Skills</a>
       <a href="certifications.html" data-nav="certifications">Certifications</a>
+      <a href="participations.html" data-nav="achievements">My Badges</a>
       <a href="contact.html" data-nav="contact">Contact</a>
+      <details class="more">
+        <summary><b>Menu</b></summary>
+        <div></div>
+      </details>
     </nav>
-    <button class="spotify-nav-btn" id="spotify-nav-btn" type="button" aria-label="Music Player - Timeless" aria-expanded="false" aria-haspopup="dialog" title="Music Player - Timeless">
-      <svg class="nav-vinyl-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" fill="#18181b" stroke="currentColor" stroke-width="2"/>
-        <circle cx="12" cy="12" r="6.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1.5" opacity="0.65"/>
-        <circle cx="12" cy="12" r="3.2" fill="#1db954" stroke="currentColor" stroke-width="1"/>
-        <circle cx="12" cy="12" r="1" fill="#18181b"/>
-      </svg>
-    </button>
-    <button class="touch-button" type="button" data-open-modal>Get in Touch</button>
+    <button class="touch-button" type="button" data-open-modal>Let's talk</button>
   </header>
 
-  <main class="page-shell cert-page-grid">
-    <section class="card page-hero project-page-hero reveal">
-      <span class="panel-label">Engineering Portfolio</span>
-      <h1>Projects</h1>
-      <p>A curated showcase of intelligent systems, practical full-stack architectures, computer vision tools, and hackathon prototypes built from first principles.</p>
-      
-      <div class="filter-bar" aria-label="Project category filter">
-        <button type="button" class="filter-pill active" data-category-filter="all">All Projects</button>
-        <button type="button" class="filter-pill" data-category-filter="ai-ml">AI / ML</button>
-        <button type="button" class="filter-pill" data-category-filter="full-stack">Full Stack</button>
-        <button type="button" class="filter-pill" data-category-filter="computer-vision">Computer Vision</button>
-        <button type="button" class="filter-pill" data-category-filter="tools">Developer Tools</button>
+  <main>
+    <section class="projects-cover" aria-labelledby="hero-title">
+      <div class="banner">
+        <h1 id="hero-title">
+          <svg role="img" aria-label="Projects" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 916 136" fill="#ceff00" fill-rule="evenodd">
+            <title>Projects</title>
+            <path d="M17 7Q18 1 27 3C50 5 112 25 111 34C109 44 66 93 53 92C48 92 39 77 36 79L34 107C33 116 8 133 5 129C1 124 12 23 17 7ZM69 40C66 37 52 62 54 67Q57 74 73 43Q75 38 69 40Z"/>
+            <path transform="translate(129)" d="M8 9C11 -1 84 0 88 35Q90 57 49 63C62 73 114 113 111 122Q109 131 68 129C58 129 38 83 34 83C29 83 37 114 33 120C26 128 6 137 3 129C-2 115 3 23 8 9ZM45 25C42 24 24 48 26 51Q30 56 46 29Q48 26 45 25Z"/>
+            <path transform="translate(245)" d="M65 4C75 -1 115 113 108 126C101 139 3 105 2 92C1 85 49 11 65 4ZM47 64C44 62 25 90 28 92Q32 97 48 68Q49 65 47 64Z"/>
+            <path transform="translate(355)" d="M45 5C54 -2 106 68 103 83C101 95 49 130 38 130C28 130 0 91 2 84Q3 78 30 65C42 59 40 91 46 87C50 82 40 9 45 5Z"/>
+            <path transform="translate(464)" d="M3 65C6 42 77 1 85 3C94 5 86 48 80 54C75 60 34 57 37 63C39 66 76 58 79 64Q83 75 80 81C77 84 38 80 41 85C44 89 75 85 79 91C83 99 89 131 82 131C70 132 -1 85 3 65Z"/>
+            <path transform="translate(556)" d="M3 105C1 85 51 4 64 5C72 6 97 39 92 46C89 51 38 70 42 74C45 76 91 51 98 56C108 63 88 126 77 129C66 133 5 119 3 105Z"/>
+            <path transform="translate(661)" d="M1 20Q1 12 18 5C26 2 118 2 120 5Q121 7 105 22L72 25C70 28 105 69 104 77C103 90 57 132 53 128L46 26C42 23 1 28 1 20Z"/>
+            <path transform="translate(783)" d="M20 27C26 20 106 1 109 3Q111 6 98 22L59 34C80 33 121 22 129 33C139 47 75 128 64 131C48 135 1 92 1 84C2 76 80 54 77 48C74 43 35 57 30 52Q20 44 20 27Z"/>
+          </svg>
+        </h1>
+        <div class="blob-box">
+          <div class="blob-cursor" aria-hidden="true"></div>
+          <div class="blob-palette" role="group" aria-label="Blob cursor color" hidden>
+            <button type="button" aria-label="Blue" aria-pressed="true" value="#3B82F6"></button>
+            <button type="button" aria-label="Mint" aria-pressed="false" value="#61DCA3"></button>
+            <button type="button" aria-label="Neon green" aria-pressed="false" value="#CEFF00"></button>
+            <button type="button" aria-label="Coral" aria-pressed="false" value="#FF6574"></button>
+            <button type="button" aria-label="Silver" aria-pressed="false" value="#E2E5F0"></button>
+          </div>
+        </div>
       </div>
-    </section>
-
-    <!-- Unified Project KPI Grid — all projects, data-driven -->
-    <section class="projects-kpi-section" aria-label="All Projects">
-      <div id="projects-kpi-grid" class="projects-kpi-grid" aria-live="polite">
-        <!-- Rendered dynamically by script.js from projectsData -->
+      <div class="portrait-stage">
+        <div id="project-gallery"></div>
       </div>
     </section>
   </main>
 
-  <!-- Consistent Site Footer -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="footer-bio">
-      <h3>Sukrut Dusane</h3>
-      <p>AI/ML Engineer & Full-Stack Developer • Pune, India</p>
-    </div>
-    <div class="footer-links">
-      <a href="https://github.com/sukrut07" target="_blank" rel="noreferrer" class="footer-link">GitHub</a>
-      <a href="https://www.linkedin.com/in/sukrut-dusane-b44813386/" target="_blank" rel="noreferrer" class="footer-link">LinkedIn</a>
-      <a href="mailto:sukrutdusane@gmail.com" class="footer-link">Email</a>
-      <a href="assets/resume.pdf" target="_blank" rel="noreferrer" class="footer-link">Resume</a>
-      <button type="button" class="footer-link" data-open-modal style="cursor: pointer;">Contact</button>
-    </div>
-    <div class="footer-copyright">
-      <span>© 2026 Sukrut Dusane. All rights reserved.</span>
-    </div>
-  </footer>
-
-  <!-- Case Study & Architecture Modal with Visual Pipeline -->
-  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="case-study-title" hidden>
-    <div class="modal-backdrop" data-close-modal></div>
-    <section class="modal-panel project-modal-panel" tabindex="-1">
-      <button class="modal-close" type="button" data-close-modal aria-label="Close project modal">×</button>
-      <div id="case-study-badge" class="case-study-badge"></div>
-      <h2 id="case-study-title" class="case-study-title">Project Title</h2>
-      <p id="case-study-tagline" class="case-study-tagline">Project Tagline</p>
-
-      <!-- Visual Pipeline Diagram -->
-      <div class="case-study-section">
-        <h4>Architecture Pipeline</h4>
-        <div class="case-study-pipeline-wrap">
-          <div id="case-study-pipeline" class="pipeline-nodes-container" aria-label="Pipeline workflow diagram"></div>
-        </div>
-      </div>
-
-      <div class="case-study-section">
-        <h4>Problem Statement</h4>
-        <p id="case-study-problem">Problem description.</p>
-      </div>
-
-      <div class="case-study-section">
-        <h4>Engineered Solution</h4>
-        <p id="case-study-solution">Solution overview.</p>
-      </div>
-
-      <div class="case-study-section">
-        <h4>Pipeline Stages & Technical Implementation</h4>
-        <ul id="case-study-architecture" class="case-study-list">
-          <!-- Populated dynamically -->
-        </ul>
-      </div>
-
-      <div class="case-study-section">
-        <h4>Technologies & Frameworks</h4>
-        <div id="case-study-stack" class="tech-pills" style="margin-bottom: 0;"></div>
-      </div>
-
-      <div id="case-study-actions" class="project-actions" style="margin-top: 20px;">
-        <!-- Populated dynamically -->
-      </div>
-    </section>
-  </div>
-
   <!-- Contact Modal -->
-  <div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
-    <div class="modal-backdrop" data-close-modal></div>
-    <section class="modal-panel" tabindex="-1">
-      <button class="modal-close" type="button" data-close-modal aria-label="Close contact modal">×</button>
-      <span class="panel-label">Contact</span>
-      <h2 id="contact-modal-title">Let's build something intelligent.</h2>
-      <p>Reach out for AI/ML engineering, full-stack systems, computer vision prototypes, or hackathon collaborations.</p>
-      <div class="modal-actions-list">
-        <a href="mailto:sukrutdusane@gmail.com" class="modal-action-row btn-lime">
-          <span>Email Sukrut</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/sukrut-dusane-b44813386/" target="_blank" rel="noreferrer" class="modal-action-row btn-purple">
-          <span>LinkedIn</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-            <rect x="2" y="9" width="4" height="12"></rect>
-            <circle cx="4" cy="4" r="2"></circle>
-          </svg>
-        </a>
-        <a href="https://github.com/sukrut07" target="_blank" rel="noreferrer" class="modal-action-row btn-dark">
-          <span>GitHub</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-          </svg>
-        </a>
-        <a href="tel:9175117543" class="modal-action-row btn-white">
-          <span>+91 91751 17543</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-          </svg>
-        </a>
-      </div>
-    </section>
-  </div>
+  
 
-  <script src="projects-data.js?v=2.5"></script>
-  <script src="script.js?v=2.5"></script>
+  <script src="script.min.js?v=107"></script>
+  <script type="module" src="assets/project-gallery.js?v=103"></script>
+  <script type="module" src="assets/project-letters.js"></script>
+  <script type="module" src="assets/blob-loader.js?v=102"></script>
+  <script type="module" src="assets/widgets/launcher.js?v=101"></script>
+  <script type="module" src="assets/record/island.js?v=5"></script>
 </body>
 
 </html>
