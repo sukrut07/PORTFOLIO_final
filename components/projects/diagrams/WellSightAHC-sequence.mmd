@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    actor Operator as Field Operator
+    participant Client as Next.js Web App
+    participant Orch as Agent Orchestrator
+    participant Mem as Dual Memory Service
+    participant Plan as Query Planner
+    participant Tools as Tool Registry
+    participant Engine as Deterministic Engines
+    participant Conflict as Conflict Engine
+    participant DB as Relational & Doc DB
+
+    Operator->>Client: "Which wells in Area A had the longest downtime this summer, and show me as a table?"
+    Client->>Orch: POST /api/copilot/chat (user_id, message, conversation_id)
+    Orch->>Mem: Load private user history & verified shared well tags
+    Mem-->>Orch: Context loaded (isolated to Operator)
+    Orch->>Plan: Formulate structured Query Plan
+    Plan-->>Orch: Plan: execute calculate_well_downtime(area="Area A", date_range="Summer 2026")
+    Orch->>Tools: Invoke calculate_well_downtime
+    Tools->>Engine: Run 7d/14d consecutive non-producing rule with thermal thresholds
+    Engine->>DB: Query inspections and active accepted corrections
+    DB-->>Engine: Raw inspection records + sensor corrections
+    Engine-->>Tools: Ranked results (WELL-0007: 14d, WELL-0003: 14d...) with citations
+    Tools-->>Orch: Structured calculation response
+    Orch->>Conflict: Check results for contradictions or missing evidence
+    Conflict-->>Orch: Integrity verified (no conflicts)
+    Orch->>Plan: Construct validated Generative UI spec (type: "data_table")
+    Plan-->>Orch: Validated Data Table Spec
+    Orch->>Mem: Persist conversation turn in private memory
+    Orch-->>Client: Return JSON response (text, citations, data_table spec)
+    Client-->>Operator: Render interactive table with clickable inspection badges
