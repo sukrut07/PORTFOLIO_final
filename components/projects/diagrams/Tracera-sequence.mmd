@@ -1,0 +1,45 @@
+sequenceDiagram
+    autonumber
+    actor Client as Client / Staff
+    actor Auditor as Reviewer / Auditor
+    actor Admin as Platform Admin
+    participant System as TRACERA Engine (Next.js & SQLite)
+    participant Vault as File Storage Vault
+    participant Ledger as Immutable Audit Trail
+
+    Note over Client, System: Phase 1: Document Upload & Registration
+    Client->>System: Upload Audit Document (e.g. Bank Statement)
+    System->>Vault: Persist physical file with unique UUID
+    System->>System: Create Document Record (status: SUBMITTED, version: v1)
+    System->>Ledger: Append DOCUMENT_UPLOADED event (actor: Client, v1)
+    System-->>Admin: Real-time sync: 1 New Request in Ledger (SUBMITTED)
+
+    Note over Auditor, System: Phase 2: Review Initiation
+    Auditor->>System: Open Document in Review Workspace
+    System->>System: Update status: SUBMITTED → UNDER_REVIEW
+    System->>Ledger: Append REVIEW_STARTED event (actor: Auditor)
+    System-->>Admin: Real-time sync: Status updated to UNDER_REVIEW
+
+    alt Scenario A: Correction Requested
+        Note over Auditor, Client: Branch A: Correction Required Cycle
+        Auditor->>System: Request Correction (Reason: "Page 3 missing transactions")
+        System->>System: Update status: UNDER_REVIEW → CORRECTION_REQUIRED
+        System->>Ledger: Append CORRECTION_REQUESTED event (with mandatory reason)
+        System-->>Admin: Real-time sync: Request marked CORRECTION_REQUIRED
+        Client->>System: Inspect Reviewer Notes & Upload Revised File
+        System->>Vault: Persist revised file with new UUID
+        System->>System: Increment version: v2 created (v1 preserved, status: SUBMITTED)
+        System->>Ledger: Append CORRECTION_UPLOADED event (version: v2)
+        System-->>Admin: Real-time sync: Re-submitted for review
+    else Scenario B: Document Approval
+        Note over Auditor, System: Branch B: Statutory Sign-Off
+        Auditor->>System: Approve Document (Statutory Sign-Off)
+        System->>System: Update status: UNDER_REVIEW → APPROVED (Document Locked)
+        System->>Ledger: Append DOCUMENT_APPROVED event (actor: Auditor)
+        System-->>Admin: Real-time sync: Request marked APPROVED
+    end
+
+    Note over Auditor, Client: Phase 3: Statutory Audit Certification
+    Auditor->>System: Request Section 143(3) Statutory Report
+    System->>System: Compile verification metadata & tamper-evident audit history
+    System-->>Auditor: Deliver Signed Audit PDF Report (jsPDF)
