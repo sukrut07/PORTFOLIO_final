@@ -1,0 +1,7 @@
+flowchart TB
+School[School] & Partner[Recycler] & NGO[NGO] --> Portal[Next.js portal]
+Portal --> Auth[Express authentication]
+Firebase[Firebase Admin] -.-> Auth
+Auth --> Roles[Role middleware]
+Roles --> Rooms[Room controller] & Batches[Batch controller]
+Rooms & Batches --> DB[(MongoDB)]
