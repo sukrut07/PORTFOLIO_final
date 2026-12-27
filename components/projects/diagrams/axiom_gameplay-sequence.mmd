@@ -1,0 +1,18 @@
+sequenceDiagram
+autonumber
+participant A as Player
+participant B as Compiler
+participant C as Plate
+participant D as Chamber
+A->>B: Select Physics Theft
+B->>C: Read active property
+C-->>B: Transfer to carrier
+C->>D: Deactivate plate
+A->>B: Cast at destination
+B->>D: Apply carried property
+loop Physics steps
+D-->>A: Updated movement rules
+end
+opt Exit reached
+D-->>A: Load next chamber
+end
