@@ -1,0 +1,13 @@
+sequenceDiagram
+autonumber
+participant A as Caller
+participant B as Rust API
+participant C as Word cursor
+A->>B: Request Double Metaphone
+B->>C: Normalize input
+loop While characters remain
+B->>C: Read surrounding letters
+C-->>B: Character context
+B->>B: Accumulate phonetic codes
+end
+B-->>A: Primary and alternate encodings
