@@ -1,0 +1,8 @@
+flowchart TB
+subgraph Offline training
+Dataset[Training examples] --> Train[train_model.py] --> Bundle[(Model, encoder and schema)]
+end
+subgraph Assessment
+Select[SymptomSelector] --> Interview[DynamicInterview] --> API[FastAPI server] --> Map[feature_mapper.py] --> Predict[Model inference] --> Labels[Ranked labels]
+end
+Bundle -.-> Map & Predict
