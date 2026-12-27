@@ -32,7 +32,7 @@ canvas{position:absolute;left:0;top:0}
 /* C plant: the green glass */
 #wC{background-color:#1e9b57;background-image:linear-gradient(160deg,#a6f7c4,#44d481 46%,#1e9b57);color:var(--ink);box-shadow:var(--glass-out),0 0 80px rgba(77,255,142,.35)}
 #wC::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 50px rgba(160,255,200,.35),inset 0 -40px 60px -30px rgba(0,50,20,.6)}
-#cImg{left:92px;top:-2px;width:300px;height:311px;object-fit:cover;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 56px);mask-image:linear-gradient(90deg,transparent 0,#000 56px)}
+#cImg{transform-origin:50% 100%;left:92px;top:-2px;width:300px;height:311px;object-fit:cover;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 56px);mask-image:linear-gradient(90deg,transparent 0,#000 56px)}
 #cT{left:24px;top:24px}
 #cT b{display:block;font-size:17px;line-height:22px;font-weight:500}
 #cT span{display:block;font-size:12px;line-height:16px;color:rgba(6,33,15,.72);margin-top:2px}
@@ -43,7 +43,16 @@ canvas{position:absolute;left:0;top:0}
 #cPl{position:absolute;left:0;top:32px;font-size:11px;line-height:16px;color:rgba(6,33,15,.72);letter-spacing:.3px}
 #cBtn{left:24px;top:236px;width:108px;height:40px;border-radius:16px;background:var(--ink);color:var(--text);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 16px -4px rgba(0,40,15,.55)}
 #cBtn span{position:absolute;left:0;top:0;width:108px;height:40px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;line-height:20px;font-weight:500;will-change:transform,opacity}
-#cBtn #cb1{color:var(--ink)}
+#cM .filled{background:var(--ink)}
+#cBtn #cb1,#cBtn[aria-disabled=true] #cb0{display:none}
+#cBtn[aria-disabled=true]{background:var(--g);color:var(--ink)}
+#cBtn[aria-disabled=true] #cb1{display:flex}
+#cDrops{left:162px;top:123px;display:flex;gap:10px;pointer-events:none}
+#cDrops i{width:7px;height:7px;border-radius:0 50% 50% 50%;background:#c5fffc;opacity:0;box-shadow:0 0 6px #74ffec}
+@media(prefers-reduced-motion:no-preference){
+  #cM i,#cBtn{transition:background-color .32s,scale .15s}
+  #cBtn:active{scale:.95}
+}
 #cBtn .ic{width:16px;height:16px;color:var(--g)}
 /* D local clock */
 #wD{background-image:radial-gradient(60% 58% at 50% 38%,#27945a42,transparent 74%),var(--glass)}
@@ -74,7 +83,6 @@ canvas{position:absolute;left:0;top:0}
 #fBtn .ic{width:20px;height:20px}
 #fp .ic{color:#b5b9b6}
 #fpl .ic{color:var(--ink)}
-.cursor{position:absolute;left:0;top:0;width:22px;height:30px;pointer-events:none;z-index:70;transform-origin:0 0;will-change:transform;filter:drop-shadow(0 4px 5px rgba(0,0,0,.6))}
 }
 
 .six-widgets {
@@ -154,22 +162,23 @@ canvas{position:absolute;left:0;top:0}
   cursor:zoom-out;
   box-shadow:0 0 0 1px #aaffc680,0 18px 60px #000a;
 }
-.tile[aria-expanded=true] #cBtn {cursor:pointer}
-.six-widgets #washer-toggle{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in}
-.six-widgets #washer-toggle[aria-expanded=true]{cursor:zoom-out}
-.six-widgets #washer-controls{pointer-events:none}
-.six-widgets #washer-controls:not([inert]) :is(button,canvas){pointer-events:auto;cursor:pointer}
-.six-widgets #washer-controls[inert] button{pointer-events:none}
+.six-widgets :is(#washer-toggle,#plant-toggle){position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in}
+.six-widgets :is(#washer-toggle,#plant-toggle)[aria-expanded=true]{cursor:zoom-out}
+.six-widgets :is(#washer-controls,#plant-controls){pointer-events:none}
+.six-widgets :is(#washer-controls,#plant-controls):not([inert]) :is(button,canvas){pointer-events:auto;cursor:pointer}
+.six-widgets :is(#washer-controls,#plant-controls)[inert] button{pointer-events:none}
 .six-widgets #fReset{left:178px;top:232px;width:46px;height:48px;display:grid;place-items:center;color:var(--muted);border-radius:16px}
 .six-widgets #fReset:hover{color:white;background:#ffffff10}
 .six-widgets #wF[data-running=false] #fBtn{background-color:var(--g);box-shadow:inset 0 1px 0 #ffffff88,0 0 24px #4dff8e55}
 .six-widgets #wF[data-running=false] #fp,.six-widgets #wF[data-running=true] #fpl{display:none}
-.six-widgets #washer-controls button:active{scale:.94}
+.six-widgets :is(#washer-controls,#plant-controls) button:active{scale:.94}
 .six-widgets #wF button:focus-visible{outline:2px solid var(--g);outline-offset:-3px}
-.six-widgets #washer-toggle:focus-visible{border-radius:44px}
+.six-widgets :is(#washer-toggle,#plant-toggle):focus-visible{border-radius:44px}
 
 @media (max-width:760px) and (orientation:portrait) {
   .portrait-stage .snapshot {left:66%;top:61%;width:15vw}
   .portrait-stage .pins {left:67%;top:14%;width:14vw}
   .portrait-stage h1 {font-size:19vw}
 }
+.six-widgets #plant-controls #cBtn[aria-disabled=true]{cursor:default}
+.six-widgets #wC button:focus-visible{outline:2px solid #fff;outline-offset:-3px}

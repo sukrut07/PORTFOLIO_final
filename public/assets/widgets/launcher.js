@@ -26,7 +26,6 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
 let render, weather, clockTimer;
 let drag, moved, selected, position, frame;
-let wateredAt;
 let elapsed = reduced.matches ? 3 : 0, last;
 if (!home) try { position = JSON.parse(localStorage.getItem("widgetPosition")); } catch {}
 
@@ -98,11 +97,11 @@ function layout() {
 
 function setExpanded(tile, expanded) {
   tile.setAttribute("aria-expanded", String(expanded));
-  const toggle = tile.querySelector("#washer-toggle");
+  const toggle = tile.querySelector("[aria-controls]");
   if (!toggle) return;
   toggle.setAttribute("aria-expanded", String(expanded));
   if (!expanded && tile.contains(document.activeElement)) toggle.focus({preventScroll:true});
-  tile.querySelector("#washer-controls").inert = !expanded;
+  document.getElementById(toggle.getAttribute("aria-controls")).inert = !expanded;
 }
 
 function select(tile) {
@@ -124,7 +123,7 @@ function playback() {
   clearTimeout(clockTimer);
   if (!render || document.hidden || panel.inert) return;
   last = performance.now();
-  render(elapsed, wateredAt);
+  render(elapsed);
   if (!reduced.matches) frame = requestAnimationFrame(tick);
   else clockTimer = setTimeout(playback, 1000 - Date.now() % 1000);
 }
@@ -133,7 +132,7 @@ function tick(now) {
   if (now > last) {
     elapsed += (now - last) / 1000;
     last = now;
-    render(elapsed, wateredAt);
+    render(elapsed);
   }
   frame = requestAnimationFrame(tick);
 }
@@ -160,14 +159,15 @@ async function refreshStreak() {
 
 async function initWidgets() {
   const [{createSixWidgets}, {localWeather}] = await Promise.all([
-    import('./demo.js?v=7'), import('./weather.js?v=1')
+    import('./demo.js?v=8'), import('./weather.js?v=1')
   ]);
   render = createSixWidgets(rail, playback);
   const names = ["Local weather — use my location","Departures","Monstera","Local time","GitHub streak","Washer"];
 rail.querySelectorAll(".w").forEach((card,i) => {
   const slot = document.createElement("div");
   slot.className = "widget-slot";
-  const tile = document.createElement(i === 5 ? "div" : "button");
+  const toggle = card.querySelector("[aria-controls]");
+  const tile = document.createElement(toggle ? "div" : "button");
   tile.className = "tile";
   tile.setAttribute("aria-label",names[i]);
   tile.setAttribute("aria-expanded","false");
@@ -175,16 +175,8 @@ rail.querySelectorAll(".w").forEach((card,i) => {
   slot.append(tile);
   tile.append(card);
   if (i === 0) weather = localWeather(tile, playback);
-  if (i === 5) {
-    card.querySelector("#washer-toggle").onclick = () => select(tile);
-    return;
-  }
-  tile.onclick = event => {
-    if (selected === tile && event.target.closest("#cBtn")) {
-      wateredAt = elapsed;
-      playback();
-    } else select(tile);
-  };
+  const trigger = toggle || tile;
+  trigger.onclick = () => select(tile);
 });
 
   layout();

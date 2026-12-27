@@ -17,12 +17,15 @@ stage.innerHTML = `      <div class="w" id="wA">
         <div class="a mono" id="bBot">Then <b>9 min</b> · 14 min</div>
       </div>
       <div class="w" id="wC">
-      <svg class="cursor" viewBox="0 0 22 30"><path d="M2 2v22l5.5-5.5 4 8.5 3.6-1.7-4-8.3H19z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <button id="plant-toggle" type="button" aria-label="Monstera" aria-expanded="false" aria-controls="plant-controls"></button>
+        <div id="plant-controls" inert>
         <img class="a" id="cImg" src="assets/widgets/monstera.jpg" alt="" />
         <div class="a" id="cT"><b>Monstera</b><span>Living room</span></div>
         <div class="a" id="cM"></div>
-        <div class="a" id="cP"><div id="cPct" class="roll"></div><div id="cPl" class="mono">SOIL</div></div>
-        <div class="a" id="cBtn"><span id="cb0"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.09723L7.05025 8.04697C4.31658 10.7806 4.31658 15.2128 7.05025 17.9465C9.78392 20.6801 14.2161 20.6801 16.9497 17.9465C19.6834 15.2128 19.6834 10.7806 16.9497 8.04697L12 3.09723ZM12 0.268799L18.364 6.63276C21.8787 10.1475 21.8787 15.846 18.364 19.3607C14.8492 22.8754 9.15076 22.8754 5.63604 19.3607C2.12132 15.846 2.12132 10.1475 5.63604 6.63276L12 0.268799Z"/></svg>Water</span><span id="cb1">Watered</span></div>
+        <div class="a" id="cP"><div id="cPct" aria-live="polite"></div><div id="cPl" class="mono">SOIL</div></div>
+        <button type="button" class="a" id="cBtn" aria-describedby="cPct"><span id="cb0"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.09723L7.05025 8.04697C4.31658 10.7806 4.31658 15.2128 7.05025 17.9465C9.78392 20.6801 14.2161 20.6801 16.9497 17.9465C19.6834 15.2128 19.6834 10.7806 16.9497 8.04697L12 3.09723ZM12 0.268799L18.364 6.63276C21.8787 10.1475 21.8787 15.846 18.364 19.3607C14.8492 22.8754 9.15076 22.8754 5.63604 19.3607C2.12132 15.846 2.12132 10.1475 5.63604 6.63276L12 0.268799Z"/></svg>Water</span><span id="cb1">Watered</span></button>
+        <div class="a" id="cDrops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
       </div>
       <div class="w" id="wD">
         <svg class="a" id="dDial" viewBox="-104 -104 208 208" aria-hidden="true" stroke-linecap="round">
@@ -70,11 +73,8 @@ const EZ=BZ(.45,0,.15,1),EF=BZ(.3,0,.2,1),EB=BZ(.3,0,.25,1.15);
 const SIN=t=>(1-Math.cos(Math.PI*cl(t)))/2;
 const sty=(el,p,v)=>{const c=el.__s||(el.__s={});if(c[p]!==v){c[p]=v;el.style[p]=v;}};
 const txt=(el,v)=>{if(el.__t!==v){el.__t=v;el.textContent=v;}};
-function roller(el,items,times,H,dur=.5){el.innerHTML=items.map(s=>`<span>${s}</span>`).join('');const sp=[...el.children];
-  return u=>{let idx=0;while(idx<times.length&&u>=times[idx])idx++;const k=idx>0?EZ(lin(times[idx-1],times[idx-1]+dur,u)):1;
-    sp.forEach((s,i)=>{let y=H,o=0;if(i===idx){y=(1-k)*H;o=k;}else if(i===idx-1){y=-k*H;o=1-k;}sty(s,'transform',`translate3d(0,${y.toFixed(2)}px,0)`);sty(s,'opacity',o.toFixed(3));});};}
 const rnd=(()=>{let s=7;return()=>{s=(s*16807)%2147483647;return s/2147483647;};})();
-const press=(t,u)=>1-.06*Math.sin(Math.PI*lin(t,t+.26,u));
+
 
 /* ---------- A: local weather ---------- */
 const aG=$('aCv').getContext('2d');aG.scale(2,2);
@@ -135,17 +135,67 @@ function drawB(u){bG.clearRect(0,0,268,136);const x0=10,y1=14,y2=78;
   tr(p,fade);if(u>7.5)tr(0,nIn);}
 
 /* ---------- C: plant watering ---------- */
-const cM=$('cM');for(let i=0;i<8;i++){const e=document.createElement('i');e.style.top=(110-i*15)+'px';cM.appendChild(e);}const bars=[...cM.children];
-const WT=1.6,DR=6.9;
-const rPct=roller($('cPct'),['18%','74%','18%'],[WT+.35,DR+.35],32,.55);
-function drawC(u){const lvl=(i)=>{const on=i<2?1:i<6?EF(lin(WT+.15+i*.08,WT+.4+i*.08,u))*(1-EF(lin(DR+(7-i)*.05,DR+.3+(7-i)*.05,u))):0;return on;};
-  bars.forEach((b,i)=>{const k=lvl(i);sty(b,'background',`rgba(6,33,15,${mix(i<2?.5:.14,1,k).toFixed(3)})`);
-    if(i<2)sty(b,'background',u>=WT+.15?`rgb(6,33,15)`:'rgba(6,33,15,.5)');});
-  rPct(u);
-  const b=EZ(lin(WT+.05,WT+.5,u))*(1-EZ(lin(DR+.2,DR+.65,u)));const btn=$('cBtn');sty(btn,'transform',`scale(${press(WT,u).toFixed(4)})`);
-  sty($('cb0'),'transform',`translate3d(0,${(-40*b).toFixed(2)}px,0)`);sty($('cb0'),'opacity',(1-b).toFixed(3));sty($('cb1'),'transform',`translate3d(0,${(40*(1-b)).toFixed(2)}px,0)`);sty($('cb1'),'opacity',b.toFixed(3));
-  sty(btn,'background',`rgb(${Math.round(mix(6,77,b))},${Math.round(mix(33,255,b))},${Math.round(mix(15,142,b))})`);
-  const lean=Math.sin(TAU*u/L*2)*.6;sty($('cImg'),'transform',`rotate(${lean.toFixed(3)}deg)`);sty($('cImg'),'transformOrigin','50% 100%');}
+const meter = $('cM'), water = $('cBtn'), moisture = $('cPct'), plant = $('cImg');
+const storageKey = 'monstera.moisture';
+const dryInterval = 10 * 60 * 1000;
+const bars = Array.from({length:8}, (_, i) => {
+  const bar = document.createElement('i');
+  bar.style.bottom = (i * 15) + 'px';
+  meter.appendChild(bar);
+  return bar;
+});
+
+// Virtual soil dries by one percentage point every ten minutes, even between visits.
+function restorePlant() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Number.isInteger(saved?.level) && saved.level >= 18 && saved.level <= 74 &&
+        Number.isFinite(saved.at) && saved.at <= Date.now()) return saved;
+  } catch {}
+  return {level:18, at:Date.now()};
+}
+
+let soil = restorePlant();
+let shownLevel;
+function updateSoil() {
+  const loss = Math.max(0, Math.floor((Date.now() - soil.at) / dryInterval));
+  const level = Math.max(18, soil.level - loss);
+  if (shownLevel === level) return;
+  shownLevel = level;
+  txt(moisture, level + '%');
+  bars.forEach((bar, i) => bar.classList.toggle('filled', i < Math.round(level * 8 / 100)));
+  water.setAttribute('aria-disabled', String(level >= 74));
+  water.title = level >= 74 ? 'Soil is moist' : 'Water Monstera';
+}
+
+water.onclick = () => {
+  updateSoil();
+  if (shownLevel >= 74) return;
+  soil = {level:Math.min(74, shownLevel + 14), at:Date.now()};
+  try { localStorage.setItem(storageKey, JSON.stringify(soil)); } catch {}
+  updateSoil();
+  if (still.matches) return;
+  $('cDrops').querySelectorAll('i').forEach((drop, i) => {
+    drop.getAnimations().forEach(animation => animation.cancel());
+    drop.animate([
+      {opacity:0, transform:'translateY(0) rotate(45deg)'},
+      {opacity:1, offset:.2},
+      {opacity:0, transform:'translateY(76px) rotate(45deg)'}
+    ], {duration:600, delay:i*65, easing:'ease-in'});
+  });
+  plant.animate([{rotate:'0deg'}, {rotate:'-3deg'}, {rotate:'1.5deg'}, {rotate:'0deg'}],
+    {duration:850, easing:'ease-in-out'});
+};
+window.addEventListener('storage', event => {
+  if (event.key === storageKey) {
+    soil = restorePlant();
+    updateSoil();
+  }
+});
+function drawC(u) {
+  updateSoil();
+  sty(plant,'transform',`rotate(${(Math.sin(TAU*u/L*2)*.6).toFixed(3)}deg)`);
+}
 
 /* ---------- D: local analog and digital clock ---------- */
 const hourHand=$('dHour'), minuteHand=$('dMinute'), secondHand=$('dSecond');
@@ -260,16 +310,8 @@ function drawF(){
   fG.strokeStyle='rgba(184,255,210,.35)';fG.lineWidth=3;fG.lineCap='round';fG.beginPath();fG.arc(c,c,56,-2.5,-1.7);fG.stroke();
 }
 
-const plantPointer = $('wC').querySelector('.cursor');
-function point(el, x, t, u) {
-  const distance = Math.min(1, Math.abs(u - t) / .65);
-  el.style.opacity = 1 - distance ** 3;
-  el.style.transform = `translate(${x + 42 * distance}px,${256 + 56 * distance}px) scale(${1.3 * press(t,u)})`;
-}
-return function render(time, wateredAt) {
+return function render(time) {
   const u = time % L;
-  const plantTime = wateredAt == null ? u : (time - wateredAt + WT) % L;
-  drawA(u); drawB(u); drawC(plantTime); updateClock(); drawE(u); drawF();
-  point(plantPointer, 78, WT, plantTime);
+  drawA(u); drawB(u); drawC(u); updateClock(); drawE(u); drawF();
 };
 }
