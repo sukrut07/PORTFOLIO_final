@@ -1,0 +1,7 @@
+flowchart LR
+UI[Streamlit] --> Pipe[Pipeline orchestrator]
+Pipe --> Face[Face detection] --> Model[ArcFace encoder]
+Pipe --> Search[Reverse image search] --> Candidates[Candidate images]
+Candidates --> Model
+Model --> Match[Embedding comparison] --> Score[Evidence score]
+Score --> Record[Evidence record] --> Hash[Integrity digest]
