@@ -1,0 +1,5 @@
+flowchart TD
+Image[Image] & Video[Video file] & Cam[Webcam] --> Frame[Read frame] --> Resize[Resize and prepare tensor] --> Infer[Run YOLOv8] --> Confidence[Filter low confidence detections] --> NMS[Suppress overlapping boxes] --> Render[Draw boxes and labels]
+Render --> More{Next frame?}
+More -->|Yes| Frame
+More -->|No| Done[Finish]
