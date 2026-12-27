@@ -7,7 +7,7 @@ controls.before(scene);
 async function init() {
   if (!reduced.matches) {
     try {
-      const {mount} = await import('./lanyard-3d.js?v=102');
+      const {mount} = await import('./lanyard-3d.js?v=103');
       const dispose = mount(scene, controls);
       if (dispose) {
         scene.firstChild.addEventListener('webglcontextlost', () => {
