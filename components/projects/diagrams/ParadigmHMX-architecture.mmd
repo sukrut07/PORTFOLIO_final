@@ -1,0 +1,6 @@
+flowchart TB
+Dashboard[Investigation dashboard] --> API[FastAPI]
+API --> Accounts[Accounts and employees] & Alerts[Detection and alerts] & Cases[Case management]
+Accounts & Alerts & Cases <--> Database[(PostgreSQL)]
+Database --> Links[Entity graph] & Evidence[Evidence records]
+Links & Evidence --> Investigation[Case review]
