@@ -1,0 +1,7 @@
+flowchart LR
+UI[React study interface] --> API[FastAPI]
+API --> Intent[Intent parser] & Engine[Deterministic learner engine]
+Intent --> AI[Gemini or Ollama]
+Engine --> BKT[Bayesian mastery] & Time[Clock and behavior features]
+BKT & Time --> Planner[Scheduler] --> Records[(MongoDB learner state)]
+Planner -->|Selected topic| Author[Lesson authoring] --> AI
