@@ -1,0 +1,17 @@
+sequenceDiagram
+autonumber
+participant A as School
+participant B as Room API
+participant C as Batch records
+participant D as Recycler
+participant E as NGO
+A->>B: Create batch in room
+B->>C: Save shipment
+C-->>B: Batch ID
+D-->>B: Retrieve shipments
+B->>D: Pending batches
+D-->>B: Confirm receipt
+B->>C: Update status
+E-->>B: Request room progress
+B->>C: Read current batches
+B->>E: Recycling progress
