@@ -1,0 +1,7 @@
+flowchart LR
+Editor[React anchor editor] --> API[FastAPI benchmark route] --> Pipeline[pipeline.py]
+Pipeline --> Sim[simulator.py] --> Solve[solvers.py]
+Solve --> Track[tracking.py]
+Solve & Track --> Metrics[metrics.py]
+Sim -->|Ground truth| Metrics
+Metrics --> Charts[Recharts comparison]
