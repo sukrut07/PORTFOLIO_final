@@ -1,0 +1,49 @@
+flowchart TD
+    subgraph Client ["Client Browser (React + Three.js + MediaPipe)"]
+        Cam[Webcam Feed] --> MP[MediaPipe Hand Landmarker]
+        MP --> Filter[EMA Jitter Filter & Calibration]
+        Filter --> Paddle[Paddle Controller]
+        Paddle --> Physics[Deterministic Physics Loop 60Hz]
+        Keyboard[WASD / Arrow Keys Fallback] --> Physics
+        Physics --> Scene[Three.js Arena Rendering]
+        Physics --> EventCollector[Authoritative Match Telemetry]
+    end
+
+    subgraph Server ["Node.js Multiplayer Authority"]
+        EventCollector --> Socket[Socket.IO Server 60Hz Tick]
+        Socket --> RoomMgr[Room Code & Player Lifecycle]
+        Socket --> Adapter[AI Orchestrator Adapter]
+    end
+
+    subgraph AIOrchestrator ["Python AI Orchestration Service (FastAPI :8000)"]
+        Adapter --> FastAPIRoute["POST /v1/coach/match"]
+        FastAPIRoute --> LangGraphEngine[LangGraph 11-Stage StateGraph]
+        
+        subgraph GraphStages ["LangGraph Workflow"]
+            S1[validate_request] --> S2[load_match_evidence]
+            S2 --> S3[compute_metrics]
+            S3 --> S4[route_request]
+            S4 --> S5[retrieve_rules_if_needed]
+            S5 --> S6[run_approved_analytics_tool]
+            S6 --> S7[select_model]
+            S7 --> S8[generate_analysis]
+            S8 --> S9[validate_analysis]
+            S9 --> S10[retry_or_fallback]
+            S10 --> S11[finalise_report]
+        end
+        
+        LangGraphEngine --> RulesDB[(ITTF 2026 Statutes RAG)]
+        LangGraphEngine --> Checkpointer[(MemorySaver Run State)]
+    end
+
+    subgraph LocalOllama ["Local Ollama Runtime (:11434)"]
+        S7 -.-> |AUTO_BY_TASK| E2B["Gemma 4 E2B (Fast Classification & Summaries)"]
+        S7 -.-> |AUTO_BY_TASK| E4B["Gemma 4 E4B (Deep Coaching & Multi-Metric Analysis)"]
+    end
+
+    subgraph MLPipeline ["ML Pipeline Workspace (ml/)"]
+        Dataset[Session-Partitioned Landmark Sequences] --> Norm[Wrist-Origin Normalizer]
+        Norm --> Feat[126-dim Temporal Velocity Features]
+        Feat --> MLP[Temporal Gesture Classifier]
+        MLP --> Checkpoint[(gesture_mlp_v1.joblib)]
+    end
