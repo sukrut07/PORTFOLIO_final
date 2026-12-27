@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> SUBMITTED: Client Uploads Document (v1 Created)
+    SUBMITTED --> UNDER_REVIEW: Reviewer Begins Examination
+    
+    UNDER_REVIEW --> CORRECTION_REQUIRED: Reviewer Requests Correction (Reason Mandatory)
+    UNDER_REVIEW --> APPROVED: Reviewer Approves Document
+    
+    CORRECTION_REQUIRED --> SUBMITTED: Client Uploads Revised File (v2 Created, v1 Preserved)
+    
+    APPROVED --> [*]: Statutory Sign-off Complete (Document Locked)
