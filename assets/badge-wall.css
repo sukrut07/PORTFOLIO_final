@@ -1,0 +1,78 @@
+#experience-heading.badge-heading{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size}
+.badge-heading video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:invert(1);opacity:.55}
+.badge-heading #hero-title{display:block;height:auto;aspect-ratio:688/112;width:min(100%,48dvh);margin:0;padding:0;line-height:0}
+.badge-heading #hero-title img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 3px #0009)}
+.badge-wall{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr);color:#eee;font:400 14px Manrope,sans-serif}
+.badge-wall a{color:#ccc;text-decoration:none}
+.badge-stage{position:relative;overflow:hidden;isolation:isolate;background-color:#09090b;}
+.winter-rig,.winter-pass{position:absolute;z-index:10000;pointer-events:none}
+.winter-rig b{
+  position:absolute;bottom:0;left:-.95em;width:8em;height:1.9em;
+  transform-origin:.95em 50%;transform:translateY(50%) rotate(-119deg);
+  font:800 .35em/1.9 Manrope,sans-serif;text-align:center;letter-spacing:.06em;
+  color:white;background:repeating-linear-gradient(90deg,#fff1 0 1px,#0001 1px 2px),
+    linear-gradient(#42268e,var(--strap) 32%,#8866ea 78%,#352173);
+  box-shadow:0 2px 4px #0008
+}
+.winter-rig b+b{transform:translateY(50%) rotate(-61deg)}
+.winter-rig span{
+  position:absolute;left:-.55em;top:-.55em;width:1.1em;height:1.1em;border-radius:50%;
+  background:radial-gradient(circle,#141323 26%,#8666eb 28% 32%,transparent 34%),
+    conic-gradient(#aaa,#252535,#ddd,#30303a,#eee,#373747,#aaa);
+  box-shadow:inset 0 0 0 .08em #171720,0 2px 4px #0009
+}
+.winter-rig i{position:absolute;left:-1px;width:2px;height:1px;background:linear-gradient(90deg,#515364,#eee);transform-origin:top}
+.badge-stage .winter-pass{
+  padding:0;border:0;background:transparent;cursor:grab;pointer-events:auto;touch-action:none;
+  transform-origin:50% 0;user-select:none;will-change:transform;border-radius:5%;
+  box-shadow:0 6px 10px #0008
+}
+.winter-pass:active{cursor:grabbing}
+.winter-pass img{display:block;width:100%;height:100%;pointer-events:none}
+.winter-pass i{position:absolute;inset:0;overflow:hidden;border-radius:5%;clip-path:polygon(0 7%,50% 7%,50% 2%,100% 2%,100% 93%,90% 100%,10% 100%,0 93%)}
+.winter-pass i::after{content:"";position:absolute;inset:0;transform:translateX(var(--shine));background:linear-gradient(118deg,transparent 26%,#fff2 42%,#fff1 49%,transparent 55%)}
+.winter-pass::after{content:"";position:absolute;top:-8%;height:16%;width:8%;left:46%;border-radius:3px;background:linear-gradient(90deg,#444651,#edf1fc 28%,#999ba6 65%,#30303b);box-shadow:0 1px 2px #000a}
+
+.badge-banner {position:relative;isolation:isolate;min-width:0;overflow:hidden;background:#0b0b0c}
+#badge-waves {position:absolute;inset:0;z-index:-1}
+
+@media (prefers-reduced-motion:no-preference) {
+  .winter-rig :is(b,span){pointer-events:auto;touch-action:none;cursor:grab;user-select:none}
+  .winter-rig:active :is(b,span){cursor:grabbing}
+}
+.badge-desk,.badge-particles,.badge-particles-canvas{position:absolute;inset:0;width:100%;height:100%}
+.badge-position{position:absolute;top:0;left:0;line-height:0;transition:transform .52s cubic-bezier(.22,1,.36,1)}
+.badge-position[data-active]{z-index:5}
+.badge-desk .badge-float__folder{transition:opacity .3s}
+.badge-desk[data-browsing] .badge-float__folder{opacity:.1}
+.badge-desk[data-browsing] [data-active] .badge-float__folder{opacity:.2}
+.badge-desk .badge-float__front{padding:6% 9%;gap:4px}
+.badge-desk .badge-float__label{font-size:clamp(11px,calc(var(--ff-w)*.107),19px);line-height:1.15;font-weight:600}
+.badge-desk .badge-float__sub{font-size:clamp(10px,calc(var(--ff-w)*.08),13px);line-height:1.1}
+.badge-desk .badge-float__items{top:50%;z-index:6}
+.badge-desk .badge-float__items:before{display:none}
+.badge-desk .badge-float__item{background:none;padding:0;box-shadow:none}
+.badge-desk .badge-float__drift,.badge-desk .badge-float__item img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.badge-desk button:focus-visible{outline:2px solid white;outline-offset:3px}
+#badge-preview{margin:auto;padding:0;border:none;width:min(500px,90vw,146dvh);overflow:visible;background:transparent;color:white;font:500 16px/1.2 Manrope,sans-serif}
+#badge-preview::backdrop{background:#030306ec;backdrop-filter:blur(8px)}
+#badge-preview>button{position:absolute;right:0;top:-54px;width:38px;height:38px;display:grid;place-items:center;padding:0 0 2px;background:#1c1c1f;border:1px solid #ffffff38;border-radius:50%;color:#f4f4f6;font-size:21px;line-height:1;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+#badge-preview>button:hover{background:#2a2a2e;border-color:#ffffff66}
+.ticket-caption{position:absolute;inset:auto 14px 16px 14px;display:flex;align-items:baseline;gap:10px;justify-content:space-between;font-size:14px}
+.ticket-caption__title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;letter-spacing:-.02em;color:#f4f4f6}
+.ticket-caption a{flex:none;white-space:nowrap;font-size:13px;font-weight:500;color:#e7c873;letter-spacing:-.01em;transition:color .15s ease}
+.ticket-caption a:hover{color:#fff3c4}
+.ticket-caption__tag{flex:none;white-space:nowrap;font-size:12.5px;font-weight:450;color:#9898a2}
+.badge-stub{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:22px 16px 16px 20px}
+.badge-stub__head{display:flex;flex-direction:column;gap:4px}
+.badge-stub strong{font-size:17px;font-weight:600;line-height:1.15;letter-spacing:-.025em;color:#f5f5f7;overflow-wrap:anywhere}
+.badge-stub__meta,.badge-stub__hint{font-size:12.5px;line-height:1.35;color:#94949d;font-weight:450}
+.badge-stub__hint{margin-top:2px;color:#b4b4bd}
+.badge-barcode{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;color:#e8e8ec;padding-top:4px}
+.badge-barcode svg{display:block;width:100%;height:34px}
+.badge-barcode span{font-size:10.5px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.26em;padding-left:.26em;color:#c7c7d0}
+@media(prefers-reduced-motion:no-preference){
+  #badge-preview[open] .ticket-slot{animation:ticket-in .45s cubic-bezier(.2,1.38,.4,1)}
+  @keyframes ticket-in{from{opacity:0;transform:translateY(32px) rotate(-7deg) scale(.68)}}
+}
+@media(prefers-reduced-motion:reduce){.badge-position{transition:none}}
