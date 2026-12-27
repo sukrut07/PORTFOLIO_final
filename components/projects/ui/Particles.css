@@ -1,0 +1,17 @@
+.particles-container.skills-stars {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  pointer-events:none;
+}
+.skills-stars .particles-canvas {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+}
+[data-page="skills"] #experience-heading {position:relative;isolation:isolate}
+[data-page="skills"] .skills-wordmark {position:relative}
