@@ -1,21 +1,15 @@
-/**
- * Experience & Education Data Model — Sukrut Dusane
- * Structured, verifiable, outcome-oriented timeline records directly synchronized with LinkedIn.
- * 
- * Verified LinkedIn Roles:
- * 1. Founding Engineer — OBLIQ-in (Sep 2026 – Present)
- * 2. Junior Animator — Vertex GDNA (Sep 2025 – Present)
- * 3. Analyst — VANKADEL (Sep 2026 – Present)
- * 4. Contributor - OSCI '26 — Open Source Connect (Sep 2026 – Present)
- * 5. Management Team — E-Cell MITAOE (Sep 2025 – Present)
- * 6. Summer Intern @VLED Labs — Vicharanashala (Lab for Education Design) (May 2026 – Jul 2026)
- */
+// LinkedIn Experience display order, including concurrent roles.
+const linkedinOrder = [
+  "founding-engineer", "open-source-swoc", "junior-animator", "apprentice-nsri",
+  "analyst-vankadel", "management-ecell", "contributor-osci", "member-amd",
+  "ambassador-launched", "intern-vled-labs"
+];
 
 const experienceItems = [
   {
     id: "founding-engineer",
     date: "Sep 2026 – Present",
-    period: "Sep 2026 – Present · 2 mos",
+    period: "Sep 2026 – Present · 4 mos",
     mode: "Remote",
     type: "FOUNDING ROLE",
     typeLabel: "Founding Role",
@@ -32,9 +26,32 @@ const experienceItems = [
     link: null
   },
   {
+    id: "open-source-swoc",
+    date: "Nov 2026 – Present",
+    period: "Nov 2026 – Present · 2 mos",
+    mode: "Remote",
+    type: "OPEN SOURCE",
+    typeLabel: "Open Source",
+    badgeColor: "var(--green)",
+    title: "Open Source Developer",
+    organization: "Social Winter of Code (SWOC)",
+    summary: "Contributing features, bug fixes, and pull requests across open-source repositories as part of Social Winter of Code.",
+    bullets: [
+      "Implementing modular enhancements and resolving tracked issues across active open-source codebases.",
+      "Collaborating with project mentors and maintainers on code reviews, architecture, and documentation.",
+      "Delivering tested pull requests following upstream open-source engineering workflows."
+    ],
+    tags: ["Open-Source Software", "Open-Source Development", "Git & GitHub", "Code Reviews", "Collaborative Engineering"],
+    link: {
+      url: "https://github.com/sukrut07",
+      label: "GitHub Profile",
+      external: true
+    }
+  },
+  {
     id: "junior-animator",
     date: "Sep 2025 – Present",
-    period: "Sep 2025 – Present · 1 yr 2 mos",
+    period: "Sep 2025 – Present · 1 yr 4 mos",
     mode: "On-site",
     type: "ANIMATION & DESIGN",
     typeLabel: "Full-time",
@@ -53,7 +70,7 @@ const experienceItems = [
   {
     id: "analyst-vankadel",
     date: "Sep 2026 – Present",
-    period: "Sep 2026 – Present · 2 mos",
+    period: "Sep 2026 – Present · 4 mos",
     mode: "Remote",
     type: "ANALYST",
     typeLabel: "Analyst",
@@ -70,9 +87,28 @@ const experienceItems = [
     link: null
   },
   {
+    id: "management-ecell",
+    date: "Sep 2025 – Present",
+    period: "Sep 2025 – Present · 1 yr 4 mos",
+    mode: "On-site",
+    type: "LEADERSHIP & OPERATIONS",
+    typeLabel: "Management",
+    badgeColor: "var(--neon-orange)",
+    title: "Management Team",
+    organization: "E-Cell MITAOE",
+    summary: "Serving in the core Management Team at the Entrepreneurship Cell of MIT Academy of Engineering, driving campus innovation and venture building.",
+    bullets: [
+      "Coordinating campus entrepreneurship development initiatives, pitch competitions, and startup workshops.",
+      "Managing end-to-end event logistics, industry speaker relations, and cross-functional student operations teams.",
+      "Fostering collegiate founder networks and connecting aspiring student entrepreneurs with incubation resources."
+    ],
+    tags: ["Entrepreneurship", "Entrepreneurship Development", "Event Operations", "Leadership", "Stakeholder Management"],
+    link: null
+  },
+  {
     id: "contributor-osci",
     date: "Sep 2026 – Present",
-    period: "Sep 2026 – Present · 2 mos",
+    period: "Sep 2026 – Present · 4 mos",
     mode: "Remote",
     type: "OPEN SOURCE",
     typeLabel: "Open Source",
@@ -93,22 +129,41 @@ const experienceItems = [
     }
   },
   {
-    id: "management-ecell",
-    date: "Sep 2025 – Present",
-    period: "Sep 2025 – Present · 1 yr 2 mos",
-    mode: "On-site",
-    type: "LEADERSHIP & OPERATIONS",
-    typeLabel: "Management",
-    badgeColor: "var(--neon-orange)",
-    title: "Management Team",
-    organization: "E-Cell MITAOE",
-    summary: "Serving in the core Management Team at the Entrepreneurship Cell of MIT Academy of Engineering, driving campus innovation and venture building.",
+    id: "member-amd",
+    date: "Nov 2026 – Present",
+    period: "Nov 2026 – Present · 2 mos",
+    mode: "Remote",
+    type: "DEVELOPER COMMUNITY",
+    typeLabel: "Community Member",
+    badgeColor: "var(--accent)",
+    title: "AMD AI Developer Community Member",
+    organization: "AMD",
+    summary: "Participating in the AMD AI Developer Community, exploring GPU-accelerated AI compute, inference optimization, and developer tooling.",
     bullets: [
-      "Coordinating campus entrepreneurship development initiatives, pitch competitions, and startup workshops.",
-      "Managing end-to-end event logistics, industry speaker relations, and cross-functional student operations teams.",
-      "Fostering collegiate founder networks and connecting aspiring student entrepreneurs with incubation resources."
+      "Exploring GPU-accelerated machine learning pipelines, model inference workflows, and compute performance.",
+      "Engaging with developer technical sessions and resources focused on modern AI hardware and software stacks.",
+      "Applying hardware-aware optimization concepts to applied AI and computer vision experiments."
     ],
-    tags: ["Entrepreneurship", "Entrepreneurship Development", "Event Operations", "Leadership", "Stakeholder Management"],
+    tags: ["Artificial Intelligence (AI)", "Graphics Processing Unit", "AI Compute"],
+    link: null
+  },
+  {
+    id: "ambassador-launched",
+    date: "Nov 2026 – Present",
+    period: "Nov 2026 – Present · 2 mos",
+    mode: "Pune District, Maharashtra, India",
+    type: "AMBASSADORSHIP",
+    typeLabel: "Campus Ambassador",
+    badgeColor: "var(--pink)",
+    title: "Campus Ambassador",
+    organization: "LaunchED Global",
+    summary: "Representing LaunchED Global across campus in Pune, connecting peers with industry-focused learning programs and technical initiatives.",
+    bullets: [
+      "Leading campus outreach and student community engagement across Pune District cohorts.",
+      "Facilitating communication between student participants and LaunchED Global technical workshops.",
+      "Promoting peer participation in career readiness, project sprints, and upskilling programs."
+    ],
+    tags: ["Campus Outreach", "Community Building", "Leadership", "Student Engagement"],
     link: null
   },
   {
@@ -133,6 +188,25 @@ const experienceItems = [
 ];
 
 const trainingItems = [
+  {
+    id: "apprentice-nsri",
+    date: "Nov 2026 – Present",
+    period: "Nov 2026 – Present · 2 mos",
+    mode: "Remote",
+    type: "APPRENTICESHIP",
+    typeLabel: "Apprenticeship",
+    badgeColor: "var(--yellow)",
+    title: "Artificial Intelligence Researcher",
+    organization: "National Student Research Institution (NSRI) · Apprenticeship",
+    summary: "Conducting applied research on intelligent agents, reasoning architectures, and experimental AI systems as an NSRI apprentice.",
+    bullets: [
+      "Investigating intelligent agent frameworks, multi-step reasoning pipelines, and applied AI architectures.",
+      "Designing reproducible research prototypes and evaluating model behavior across structured benchmarks.",
+      "Collaborating with research peers on literature synthesis, problem formulation, and technical reporting."
+    ],
+    tags: ["Intelligent Agents", "Artificial Intelligence (AI)", "Research", "Python"],
+    link: null
+  },
   {
     id: "training-cisco",
     date: "2025 – 2026",
@@ -209,6 +283,7 @@ const careerTimelineItems = [...experienceItems, ...trainingItems];
 
 // Expose globally for both static and script usage
 if (typeof window !== "undefined") {
+  window.linkedinOrder = linkedinOrder;
   window.experienceItems = experienceItems;
   window.trainingItems = trainingItems;
   window.educationItems = educationItems;
