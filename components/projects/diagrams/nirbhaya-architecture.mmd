@@ -1,0 +1,8 @@
+flowchart TD
+    Web[React frontend] --> Demo[Civic sandbox]
+    Web --> Product[Personal and institutional workspaces]
+    Demo -->|Sandbox session cookie| Civic[Isolated civic API]
+    Civic --> Store[Memory or dedicated prototype Firestore]
+    Civic -->|Optional draft request| AI[Gemini]
+    Product -->|Firebase Auth token| API[Product API]
+    API --> DB[Product Firestore]
