@@ -1,0 +1,5 @@
+flowchart LR
+Profile[Enter personal context] --> Meal[Describe meal] --> Foods[Review foods and portions] --> Carbs[Estimate carbohydrates] --> Risk[Review forecast and uncertainty] --> Dashboard[Inspect glucose trajectory]
+Dashboard --> Journal[Add journal context] --> Report[Prepare report] --> Save[(Saved reports)]
+Save -->|Reassess| Profile
+Foods -->|Correct portion| Meal
