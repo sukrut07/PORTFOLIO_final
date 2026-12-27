@@ -1,0 +1,5 @@
+flowchart LR
+Scripts[Image, video and webcam scripts] --> CV[OpenCV] --> Wrapper[YOLOv8.py]
+Weights[(ONNX model)] --> Runtime[ONNX Runtime]
+Wrapper <--> Runtime
+Wrapper --> Utils[Box and drawing utilities] --> Output[Annotated frame]
