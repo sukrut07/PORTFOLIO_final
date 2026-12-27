@@ -1,0 +1,6 @@
+flowchart TB
+React[React shell] --> Guard[Route guards] --> Context[AuthContext]
+Context <--> Auth[Firebase Auth]
+Guard --> Group[useWorkspaceGroup] --> Live[useLiveSubscription]
+Live <--> Data[(Firebase data)]
+Live --> UI[Workspace components]
