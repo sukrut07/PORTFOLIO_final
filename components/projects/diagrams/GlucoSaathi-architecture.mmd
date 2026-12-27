@@ -1,0 +1,44 @@
+flowchart TB
+    subgraph UI_LAYER [Frontend Application - React 19 + Vite]
+        LANDING[Landing Page & Canvas Grid]
+        STEPPER[Pipeline Stepper Navbar]
+        INPUT_S[01 Patient Input Stage]
+        MEAL_S[02 AI Meal Analysis Stage]
+        RISK_S[03 Risk Check & Trajectory Stage]
+        DASH_S[04 Health Dashboard Stage]
+        JOURNAL_S[05 Health Journal Stage]
+        REPORT_M[06 Doctor Report Modal]
+        SAVED_PAGE[Saved Reports Archive]
+        STATE[Central PatientState Engine]
+    end
+
+    subgraph BACKEND_SERVICES [Application & Storage Layer]
+        EXPRESS[Express.js API Gateway :3001]
+        STORAGE[reportStorage.js Abstraction Layer]
+        FORECAST[forecastEngine.js Dynamic Trajectory]
+        ZOD[Zod Schema Validator]
+    end
+
+    subgraph ML_MICROSERVICE [Python FastAPI Microservice :8000]
+        FASTAPI[FastAPI Gateway]
+        FEAT[24-Signal Feature Engineering]
+        LGBM[Calibrated LightGBM Classifier]
+        CONF[Conformal Forecaster]
+    end
+
+    subgraph KNOWLEDGE_BASE [Nutritional Ground-Truth]
+        IFCT[(ICMR-NIN IFCT 2017 DB)]
+        GEMINI[Google Gemini 1.5 Flash]
+    end
+
+    LANDING -->|Start Assessment| INPUT_S
+    INPUT_S --> MEAL_S --> RISK_S --> DASH_S --> JOURNAL_S --> REPORT_M
+    REPORT_M -->|Save & View Reports| SAVED_PAGE
+    SAVED_PAGE -->|Reassess| INPUT_S
+
+    INPUT_S & MEAL_S & RISK_S & DASH_S & JOURNAL_S & REPORT_M <--> STATE
+    STATE <--> STORAGE
+    RISK_S <--> FORECAST
+    MEAL_S <--> GEMINI & IFCT
+    RISK_S <--> FASTAPI
+    FASTAPI --> FEAT --> LGBM & CONF
