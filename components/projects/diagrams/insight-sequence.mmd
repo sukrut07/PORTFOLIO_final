@@ -1,0 +1,20 @@
+sequenceDiagram
+autonumber
+participant A as Camera
+participant B as Tracker
+participant C as Sign models
+participant D as Gemma vision
+participant E as Language engine
+loop Until stable
+A->>B: Capture frame
+B->>C: Normalized landmarks
+C->>C: Combine static and temporal evidence
+end
+C->>D: Stable sign candidate
+A->>D: Sampled frame
+alt Consistent
+D->>E: Validated token
+E-->>A: Sentence and speech output
+else Disagreement
+D-->>A: Request human review
+end
