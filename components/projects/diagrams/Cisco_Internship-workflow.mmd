@@ -1,0 +1,7 @@
+flowchart TD
+Traffic[Collect network traffic] --> Parse[Normalize observed records] --> Rule{Detection rule matched?}
+Rule -->|No| Traffic
+Rule -->|Yes| Evidence[Collect supporting records] --> Provider[Request grounded summary] --> Check{Citations supported?}
+Check -->|Yes| Summary[Show evidence-linked summary]
+Check -->|No| Inspect[Review original records]
+Summary & Inspect --> Operator[Operator review]
