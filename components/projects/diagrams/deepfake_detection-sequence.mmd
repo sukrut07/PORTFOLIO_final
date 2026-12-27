@@ -1,0 +1,21 @@
+sequenceDiagram
+autonumber
+participant A as Scanner
+participant B as Prediction API
+participant C as Face extractor
+participant D as Classifier
+participant E as Grad-CAM
+A->>B: Upload media
+loop Sampled frames
+B->>C: Find face regions
+C-->>B: Face crops
+loop Detected faces
+B->>D: Evaluate crop
+D-->>B: Calibrated prediction
+opt Heatmap requested
+D->>E: Localize features
+E-->>B: Activation map
+end
+end
+end
+B-->>A: Aggregate evidence
