@@ -1,0 +1,12 @@
+sequenceDiagram
+autonumber
+participant A as Visitor
+participant B as React portal
+participant C as Device form
+A->>B: Browse buyback prices
+B-->>A: Category estimates
+A->>B: Choose sell option
+B->>C: Open device form
+A->>C: Enter item information
+C->>C: Validate details
+C-->>A: Pickup request summary
