@@ -1,0 +1,12 @@
+flowchart TD
+Q[Ask about a field or well] --> Resolve{Asset and period clear?}
+Resolve -->|No| Clarify[Request asset or date range] --> Q
+Resolve -->|Yes| Query[Select field records]
+Query --> Inspect[Weekly inspections] & Status[Maintenance and shut-in records]
+Inspect & Status --> Check{Planned standby?}
+Check -->|Yes| Standby[Exclude standby from downtime]
+Check -->|No| Delta[Compare wellhead and ambient temperature]
+Delta --> Lift[Apply lift-specific threshold]
+Lift --> Classification[Classify production status]
+Standby & Classification --> Rollup[Aggregate downtime for requested period]
+Rollup --> Evidence[Show result with input lineage]
