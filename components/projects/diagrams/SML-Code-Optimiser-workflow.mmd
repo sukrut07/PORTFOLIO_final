@@ -1,0 +1,10 @@
+flowchart TD
+Code[Submit original code] --> Parse[Identify language and syntax tree] --> Base{Baseline runs?}
+Base -->|No| Diagnostics[Return compiler diagnostics]
+Base -->|Yes| AI[Request optimized candidate]
+AI --> Verify[Execute both versions on shared inputs]
+Verify --> Same{Equivalent output?}
+Same -->|No| Reject[Show mismatched results]
+Same -->|Yes| Runs[Repeat benchmark runs]
+Runs --> Time[Median and P95 latency] & Memory[Peak resident memory]
+Time & Memory --> Report[Compare with baseline]
