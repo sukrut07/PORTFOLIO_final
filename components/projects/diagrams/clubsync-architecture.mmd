@@ -1,0 +1,5 @@
+flowchart LR
+App[React dashboard] --> API[Express app]
+API --> Auth[Authentication] & Event[Events] & Member[Registrations] & Updates[Announcements]
+Event & Member & Updates --> Data[(MongoDB)]
+Member --> Attendance[Participation records] --> Data
