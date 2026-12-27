@@ -1,0 +1,20 @@
+sequenceDiagram
+autonumber
+participant A as Learner
+participant B as Study API
+participant C as Language model
+participant D as Mastery engine
+participant E as Scheduler
+A->>B: State goal
+B->>C: Parse intent
+C-->>B: Structured topic goal
+loop Practice cycle
+A->>B: Answer and timing
+B->>D: Update topic belief
+D->>E: Mastery and behavior
+E->>E: Select activity and record reason
+E-->>B: Activity decision
+B->>C: Phrase chosen lesson
+C-->>B: Lesson text
+B-->>A: Present activity
+end
