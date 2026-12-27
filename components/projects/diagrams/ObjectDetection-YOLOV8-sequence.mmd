@@ -1,0 +1,15 @@
+sequenceDiagram
+autonumber
+participant A as Source
+participant B as OpenCV
+participant C as ONNX Runtime
+participant D as Box filter
+loop Input frames
+A->>B: Decode frame
+B->>C: Prepared tensor
+C-->>B: Raw detections
+B->>D: Confidence scores and boxes
+D->>D: Apply non-maximum suppression
+D-->>B: Selected boxes
+B-->>A: Annotated output
+end
