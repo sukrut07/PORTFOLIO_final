@@ -1,0 +1,18 @@
+sequenceDiagram
+autonumber
+participant A as Organizer
+participant B as Express
+participant C as MongoDB
+participant D as Student
+A->>B: Publish event
+B->>C: Store club and event
+D-->>B: Browse upcoming events
+B->>C: Query listings
+B->>D: Event details
+D-->>B: Register
+B->>C: Link student to event
+B-->>A: Registration list
+opt Attendance
+A->>B: Record participation
+B->>C: Save attendance
+end
