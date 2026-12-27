@@ -1,0 +1,20 @@
+sequenceDiagram
+autonumber
+participant A as Investigator
+participant B as Detection
+participant C as Alerts
+participant D as Cases
+participant E as Evidence
+A->>B: Run checks
+loop Matching rules
+B->>C: Link finding and account
+end
+C-->>A: Alert queue
+opt Escalation
+A->>D: Open case
+D-->>C: Resolve related alerts
+C->>D: Linked entities
+D->>E: Gather evidence
+E-->>D: Supporting records
+D-->>A: Case report
+end
