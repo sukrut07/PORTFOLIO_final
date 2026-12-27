@@ -1,0 +1,18 @@
+sequenceDiagram
+autonumber
+participant A as Patient
+participant B as Interview
+participant C as API
+participant D as Model
+A->>B: Select symptoms
+loop Follow-up questions
+B-->>A: Next question
+A->>B: Answer
+end
+B->>C: Submit answers
+C->>C: Map to feature schema
+C->>D: Encoded features
+D-->>C: Class probabilities
+C->>C: Decode ranked labels
+C-->>B: Triage summary
+B-->>A: Display explanation
